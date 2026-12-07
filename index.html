@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Guardrail Labは、AI開発の指示・実行制御・検査・レビュー・承認をつなぐ設計と検証の取り組みです。自社向けに試せるMarkdownガイドと研究ノートを掲載しています。">
+  <meta name="theme-color" content="#111a19">
+  <title>Guardrail Lab｜AI開発に、チームの判断基準を。</title>
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="alternate" type="text/markdown" href="./implementation-guide.md" title="AI向け導入ガイド">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <header class="site-header">
+    <div class="shell header-row">
+      <a class="brand" href="#top" aria-label="Guardrail Lab トップ"><span class="brand-mark" aria-hidden="true"></span>Guardrail<span class="brand-lab">Lab</span></a>
+      <nav class="primary-nav" aria-label="メインナビゲーション">
+        <a href="#try">自社で試す</a>
+        <a href="#layers">L1–L5</a>
+        <a href="#ci">CI連携</a>
+      </nav>
+      <a class="header-link" href="./research.html">研究ノート <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="shell hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="signal" aria-hidden="true"></span> AI開発ガードレールの設計・検証</p>
+          <h1 id="hero-title">AI開発に、<br>チームの<span>判断基準</span>を。</h1>
+          <p class="hero-description">開発ルールを決め、コードを検査し、人が承認する。<br class="desktop-break"> Guardrail Labは、その設計と検証の記録をまとめるプロジェクトです。自社で再現するためのガイドも用意しています。</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#try">AIで自社向けに試す <span aria-hidden="true">↘</span></a>
+            <a class="button button-quiet" href="#layers">L1–L5の設計を見る <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+
+        <figure class="pipeline" aria-label="チームで決めた開発方針を、静的検査とAIレビュー、承認につなぐ全体構成">
+          <div class="pipeline-top">
+            <span>GUARDRAIL ARCHITECTURE</span><span class="top-indicator" aria-hidden="true"><i></i><i></i><i></i></span>
+          </div>
+          <div class="pipeline-map" aria-hidden="true">
+            <div class="lane">
+              <span class="lane-name">自社で設計</span>
+              <div class="lane-content lane-two">
+                <div class="node"><span>L1 / POLICY</span><strong>開発ルール</strong></div>
+                <div class="node"><span>L2 / PREVENT</span><strong>権限・実行制御</strong></div>
+              </div>
+            </div>
+            <div class="lane lane-focus">
+              <span class="lane-name">検査・評価</span>
+              <div class="lane-content lane-two">
+                <div class="node"><span>L3 / VALIDATE</span><strong>静的検査</strong></div>
+                <div class="node"><span>L4 / REVIEW</span><strong>AIレビュー</strong></div>
+              </div>
+            </div>
+            <div class="lane">
+              <span class="lane-name">チームで運用</span>
+              <div class="lane-content">
+                <div class="node node-wide"><span>L5 / APPROVE</span><strong>人の承認</strong></div>
+              </div>
+            </div>
+          </div>
+          <figcaption class="pipeline-caption"><span aria-hidden="true">→</span> 使う検査と承認の条件は、チームの開発環境に合わせます。</figcaption>
+        </figure>
+      </div>
+      <div class="hero-platforms">
+        <div class="shell platform-row">
+          <span class="platform-label">CI連携テンプレート</span>
+          <span>GitHub Actions</span><span>GitLab CI/CD</span><span>AWS CodeBuild</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-try" id="try" aria-labelledby="try-title">
+      <div class="shell">
+        <div class="section-heading split">
+          <h2 id="try-title">AIで自社向けに試す</h2>
+          <p>このページか導入ガイドを普段使っているAIに渡し、自社の開発ツール、CI、権限、承認ルールを前提に設計案を作れます。</p>
+        </div>
+        <div class="try-grid">
+          <div class="try-steps">
+            <ol>
+              <li><strong>導入ガイドをAIに渡す</strong><p>Markdownを添付するか、内容を貼り付けます。</p></li>
+              <li><strong>共有できる範囲で前提を添える</strong><p>対象言語、CI、既存の設定、マージの承認方法などを伝えます。</p></li>
+              <li><strong>1リポジトリで試す</strong><p>L1〜L5の設計案をレビューし、L3は通知から始めます。</p></li>
+            </ol>
+            <a class="button button-primary" href="./implementation-guide.md" download>導入ガイドを入手 <span aria-hidden="true">↓</span></a>
+            <span class="try-format">Markdown</span>
+          </div>
+          <div class="prompt-card">
+            <div class="prompt-header">
+              <label for="ai-prompt">AIに渡す依頼文の例</label>
+              <button class="prompt-copy" type="button" hidden>コピー</button>
+            </div>
+            <textarea id="ai-prompt" rows="8" readonly>Guardrail Labの紹介ページまたは添付の導入ガイドを読み、自社向けのL1〜L5の設計案を作ってください。
+
+まず、対象言語・開発ツール・CI・既存の権限設定・承認ルールのうち、足りない前提を質問してください。
+
+最初は1リポジトリを対象に、既存設定への変更案、通知から始める検査手順、人が確認する項目を分けて提案してください。</textarea>
+            <p class="prompt-status" role="status"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-model" id="model" aria-labelledby="model-title">
+      <div class="shell">
+        <p class="eyebrow section-label">ハーフプロダクト構想</p>
+        <div class="section-heading split">
+          <h2 id="model-title">共通基盤を、<br>あなたの開発環境へ。</h2>
+          <p>検査・評価の仕組みを共通化し、適用する範囲とルールはチームで決めます。自社で試すときも、伴走して導入するときも、既存の開発環境とCIから考えます。</p>
+        </div>
+        <div class="model-grid">
+          <article class="model-card">
+            <div class="model-symbol symbol-product" aria-hidden="true"><i></i><i></i><i></i></div>
+            <h3>共通の検査・評価基盤</h3>
+            <p>検査エンジン、結果レポート、CI連携、評価基盤は、開発環境をまたいで使える形を目指します。</p>
+          </article>
+          <span class="model-plus" aria-hidden="true">+</span>
+          <article class="model-card model-fde">
+            <div class="model-symbol symbol-fde" aria-hidden="true"><i></i><i></i><i></i></div>
+            <h3>チームごとの導入設計</h3>
+            <p>AIに許す操作、対象言語、例外、マージ条件を決めます。設定案は自社で作成でき、伴走する場合はFDEがヒアリングと設計を支援します。</p>
+          </article>
+        </div>
+        <div class="model-result"><span aria-hidden="true">→</span><p>合意した判断基準をリポジトリごとの設定に残し、チームで見直せるようにします。</p></div>
+      </div>
+    </section>
+
+    <section class="section section-layers" id="layers" aria-labelledby="layers-title">
+      <div class="shell">
+        <p class="eyebrow section-label">FIVE LAYERS</p>
+        <div class="section-heading split">
+          <h2 id="layers-title">指示から承認まで、<br>つながる5つの層。</h2>
+          <p>AIが作業を始める前のルールと制御から、変更の検査、レビュー、承認まで。工程ごとに役割を設けます。</p>
+        </div>
+        <div class="layer-browser">
+          <div class="layer-selector" aria-label="ガードレールの層">
+            <a href="#layer-1" class="layer-tab"><span>L1</span><strong>開発方針</strong><span class="tab-arrow" aria-hidden="true">↗</span></a>
+            <a href="#layer-2" class="layer-tab"><span>L2</span><strong>実行制御</strong><span class="tab-arrow" aria-hidden="true">↗</span></a>
+            <a href="#layer-3" class="layer-tab"><span>L3</span><strong>静的検査</strong><span class="tab-arrow" aria-hidden="true">↗</span></a>
+            <a href="#layer-4" class="layer-tab"><span>L4</span><strong>AIレビュー</strong><span class="tab-arrow" aria-hidden="true">↗</span></a>
+            <a href="#layer-5" class="layer-tab"><span>L5</span><strong>人の承認</strong><span class="tab-arrow" aria-hidden="true">↗</span></a>
+          </div>
+          <div class="layer-panels">
+            <article class="layer-panel" id="layer-1">
+              <p class="layer-label">L1 / POLICY</p>
+              <h3>開発方針を、AIに伝える。</h3>
+              <p>チームでAIに守ってほしい開発ルールと完了条件を決めます。AIが既存設定を踏まえてルールの差分を提案し、担当者が確認して反映します。</p>
+              <div class="layer-meta"><span>設定の例</span><strong><code>AGENTS.md</code> / <code>CLAUDE.md</code></strong></div>
+            </article>
+            <article class="layer-panel" id="layer-2">
+              <p class="layer-label">L2 / PREVENT</p>
+              <h3>許す操作を、環境で制御する。</h3>
+              <p>ファイルアクセス、ネットワーク、コマンド実行などをどこまで許すかを決めます。利用する開発ツールの設定・権限・サンドボックスで効力を確認します。</p>
+              <div class="layer-meta"><span>設定の例</span><strong><code>.toml</code> / <code>.rules</code> / 実行環境の権限</strong></div>
+            </article>
+            <article class="layer-panel" id="layer-3">
+              <p class="layer-label">L3 / VALIDATE</p>
+              <h3>コードの変更を、CIで検査する。</h3>
+              <p>バージョンを固定したルールで、既知の危険な記述を機械的に検査します。指摘内容と検査範囲を、開発者が確認できる形で返します。</p>
+              <div class="layer-meta"><span>初期実装</span><strong>共通CLIによる Java・Python の静的検査</strong></div>
+            </article>
+            <article class="layer-panel" id="layer-4">
+              <p class="layer-label">L4 / REVIEW</p>
+              <h3>根拠を添えてレビューする。</h3>
+              <p>仕様とL3の指摘を入力に、AIが問題や修正の観点を説明する構想です。知識DBと評価データを整備し、レビューと検査の品質を測るサイクルで支えます。</p>
+              <div class="layer-meta"><span>開発範囲</span><strong>AIレビューと製品側の評価・更新サイクル</strong></div>
+            </article>
+            <article class="layer-panel" id="layer-5">
+              <p class="layer-label">L5 / APPROVE</p>
+              <h3>最後の判断を、人に渡す。</h3>
+              <p>チームで決めた承認者が、検査・レビューの根拠と例外を確認します。指摘を踏まえ、マージや例外を承認する条件をチームの運用に合わせます。</p>
+              <div class="layer-meta"><span>チームの運用</span><strong>承認者・例外・判断の記録</strong></div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-cycle" id="evaluation" aria-labelledby="cycle-title">
+      <div class="shell">
+        <p class="eyebrow section-label">PRODUCT EVALUATION</p>
+        <div class="section-heading split">
+          <h2 id="cycle-title">新しい脆弱性情報を、<br>検査の改善につなげる。</h2>
+          <p>公開アドバイザリをGitHubで収集し、SQLiteにまとめた初回スナップショットを作成しました。情報収集から評価・配布までを8つのエージェント役割でつなぐ継続運用は、設計段階です。</p>
+        </div>
+        <ol class="cycle-steps">
+          <li><span>01</span><strong>調べる</strong><p>新しい脆弱性情報を追い、出典と更新履歴を記録。</p></li>
+          <li><span>02</span><strong>整備する</strong><p>知識DBと採点用のテストデータを整える。</p></li>
+          <li><span>03</span><strong>評価する</strong><p>改善用と採点用を分け、同じ条件で比較。</p></li>
+          <li><span>04</span><strong>届ける</strong><p>結果を承認し、使う版を選べる形で配布。</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section section-ci" id="ci" aria-labelledby="ci-title">
+      <div class="shell">
+        <p class="eyebrow section-label">CI INTEGRATION</p>
+        <div class="section-heading split">
+          <h2 id="ci-title">いつものCIに、<br>同じ検査を。</h2>
+          <p>共通の静的検査CLIを呼び出す初期テンプレートをYAMLで用意しています。検査を起動するタイミングと結果の扱いは、利用環境に合わせます。</p>
+        </div>
+        <div class="ci-grid">
+          <article class="ci-card">
+            <div class="ci-tag"><span aria-hidden="true">→</span> GITHUB</div>
+            <h3>GitHub Actions</h3>
+            <p>Pull Requestのワークフローで静的検査を実行し、結果を確認する。</p>
+          </article>
+          <article class="ci-card">
+            <div class="ci-tag"><span aria-hidden="true">→</span> GITLAB</div>
+            <h3>GitLab CI/CD</h3>
+            <p>Merge Requestのパイプラインから同じ検査を呼び出す。</p>
+          </article>
+          <article class="ci-card">
+            <div class="ci-tag"><span aria-hidden="true">→</span> AWS</div>
+            <h3>AWS CodeBuild</h3>
+            <p>CodeCommitなどのソースを取得するビルド工程で検査を実行する。</p>
+          </article>
+        </div>
+        <p class="ci-note">テンプレートから、通知・マージ制御・ビルド制御の条件をチームの運用に合わせます。実際のCIでの動作は導入先で検証する段階です。</p>
+      </div>
+    </section>
+
+    <section class="section section-status" id="status" aria-labelledby="status-title">
+      <div class="shell status-grid">
+        <div>
+          <p class="eyebrow section-label">研究ノート</p>
+          <h2 id="status-title">脆弱性検査を<br>継続的に更新する設計</h2>
+          <p>8つのエージェントの分担、公開ベンチマークでの静的検査結果、製品化に向けた検証課題をまとめました。</p>
+          <a class="button button-primary" href="./research.html">技術レポートを読む <span aria-hidden="true">→</span></a>
+        </div>
+        <dl class="status-list">
+          <div><dt>既存の研究成果</dt><dd>ZIP検査デモ、静的解析、公開ベンチマーク評価、脆弱性データの整備。</dd></div>
+          <div><dt>実装済み</dt><dd>共通のL3検査CLI、GitHub・GitLab・AWS向けの初期CIテンプレート、公開アドバイザリを再構築したSQLite初回版。</dd></div>
+          <div><dt>次に検証すること</dt><dd>8つの役割をつなぐ更新フロー、実際のPRでの指摘精度、AIレビューの付加価値。</dd></div>
+        </dl>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-row">
+      <a class="brand" href="#top" aria-label="Guardrail Lab トップ"><span class="brand-mark" aria-hidden="true"></span>Guardrail<span class="brand-lab">Lab</span></a>
+      <nav aria-label="関連資料">
+        <a href="https://guardrail-zip-lab-arai.glowingladle8.chatgpt.site">ZIP検査デモ <span aria-hidden="true">↗</span></a>
+        <a href="https://guardrail-l1-l2-arai.glowingladle8.chatgpt.site">ガードレールの解説 <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

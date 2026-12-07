@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="新たに公開された脆弱性情報を追い、静的検査とAIレビューの更新を評価する設計。Guardrail Labの8役割とJava・Pythonの公開評価を紹介します。">
+  <meta name="theme-color" content="#111a19">
+  <title>公開脆弱性情報を追う検査更新の設計｜Guardrail Lab</title>
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./research.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <header class="site-header">
+    <div class="shell header-row paper-header">
+      <a class="brand" href="./index.html" aria-label="Guardrail Lab トップ"><span class="brand-mark" aria-hidden="true"></span>Guardrail<span class="brand-lab">Lab</span></a>
+      <a class="header-link" href="./index.html#status"><span aria-hidden="true">←</span> プロダクト概要</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <article aria-labelledby="paper-title">
+      <div class="paper-masthead">
+        <div class="shell paper-title-wrap">
+          <p class="eyebrow section-label">GUARDRAIL LAB / 技術レポート</p>
+          <h1 id="paper-title">公開脆弱性情報を追う<br>検査更新の設計</h1>
+          <p class="paper-deck">8つのエージェント役割と、Java・Pythonの公開ベンチマーク評価</p>
+          <dl class="paper-metadata">
+            <div><dt>対象</dt><dd>静的検査・AIレビューの品質改善</dd></div>
+            <div><dt>記録</dt><dd>更新プロトコルの設計と過去の実測</dd></div>
+          </dl>
+        </div>
+      </div>
+
+      <div class="shell paper-layout">
+        <aside class="paper-aside">
+          <nav aria-label="技術レポートの目次">
+            <p>目次</p>
+            <ol>
+              <li><a href="#abstract">要旨</a></li>
+              <li><a href="#method">更新の設計</a></li>
+              <li><a href="#sources">脆弱性情報の収集元</a></li>
+              <li><a href="#roles">8つの役割</a></li>
+              <li><a href="#results">公開評価の結果</a></li>
+              <li><a href="#limitations">限界と次の評価</a></li>
+              <li><a href="#references">これまでの取り組み</a></li>
+            </ol>
+          </nav>
+        </aside>
+
+        <div class="paper-content">
+          <section class="paper-section paper-abstract" id="abstract" aria-labelledby="abstract-title">
+            <h2 id="abstract-title">要旨</h2>
+            <p>新たに公開された脆弱性情報から、既存の検査で扱うべき項目を見つけ、根拠と評価結果を追跡できる形で更新する。Guardrail Labでは、情報収集、知識DBの整備、評価ケースの選定、レビュー、採点を8つの役割に分ける構想を検討している。</p>
+            <p>既存の静的検査器 v2.1 は、Java・Pythonの公開確認セット1,181件で検出率96.18%、誤検知率9.67%を記録した。この成績は更新サイクルを検討するための既存の実測であり、8役割を用いた継続運用は設計段階にある。 <a class="paper-cite" href="#ref-evaluation" aria-label="文献3">[3]</a></p>
+          </section>
+
+          <section class="paper-section" id="method" aria-labelledby="method-title">
+            <h2 id="method-title">更新の設計</h2>
+            <p>公開アドバイザリを定期的に確認し、公表日、最終更新日、参照元、対象の言語やパッケージ、影響を受けるバージョン範囲を記録する。修正情報や対象範囲が後から変わる場合に備え、差分を追跡する。検査候補は顧客の利用環境と照合し、適用可能性を判断する。</p>
+            <ol class="paper-flow" aria-label="検査更新の流れ">
+              <li>収集・整理</li>
+              <li>ケース選定・検証</li>
+              <li>独立した採点</li>
+              <li>審査・配布</li>
+            </ol>
+            <p>変更候補は、改善に使ったケースから分けた評価セットで現行版と比較する。入力の版、検査器の版、評価対象、未採点の理由を記録し、人が結果を確認したうえで配布する。顧客のCIでは、選択した承認済みの版を用いてPRを検査する。 <a class="paper-cite" href="#ref-protocol" aria-label="文献4">[4]</a></p>
+          </section>
+
+          <section class="paper-section" id="sources" aria-labelledby="sources-title">
+            <h2 id="sources-title">脆弱性情報の収集元</h2>
+            <p>旧固定版の収録範囲と、GitHubで再構築した版の収録元を示す。情報源によって、公表された識別子、重大度、影響バージョン、悪用実績など、収録できる項目が異なる。情報源別の原票を保持し、同じ脆弱性を参照する記録は識別子や明示された別名で照合する。 <a class="paper-cite" href="#ref-db" aria-label="文献2">[2]</a> <a class="paper-cite" href="#ref-rebuild" aria-label="文献5">[5]</a></p>
+            <dl class="source-list">
+              <div><dt>CVE Program</dt><dd>CNA（CVE採番機関）が公開するCVE原票。識別子、公開・更新日、影響範囲を照合する。<span class="source-scope">収録範囲　CISA KEV・Vul4Jに対応する1,865件。</span></dd></div>
+              <div><dt>NIST NVD</dt><dd>CVE原票に重大度や分類などの分析項目を加えるデータベース。分類や対処優先度の補足に使う。<span class="source-scope">確認範囲　公式APIの1件から選択項目を収録。</span></dd></div>
+              <div><dt>CISA KEV</dt><dd>実際の悪用が確認された脆弱性の公式カタログ。掲載情報から既知の悪用実績を確認し、対応の優先順位を付ける際に参照する。<span class="source-scope">再構築版　公開カタログから1,814件。旧固定版は1,790件。</span></dd></div>
+              <div><dt>GitHub Advisory Database</dt><dd>GitHubが公表・集約するアドバイザリ。GHSA識別子で照合し、依存パッケージ、影響バージョン範囲、修正情報を確認する。<span class="source-scope">収録範囲　レビュー済みの2024年1月分293件。撤回分を含む。</span></dd></div>
+              <div><dt>OSV（Open Source Vulnerabilities）</dt><dd>複数の上流データベースを横断する集約サービス。パッケージ名、バージョン範囲、別名照合に使う。<span class="source-scope">確認範囲　上流のOSS-Fuzzから1件を収録。集約APIの完全レコードは未取得。</span></dd></div>
+              <div><dt>PyPA Advisory Database</dt><dd>Pythonパッケージのアドバイザリを公開する上流データベース。PyPIのパッケージ名と影響バージョンを確認する。<span class="source-scope">再構築版　上流から7,943件。</span></dd></div>
+              <div><dt>Go Vulnerability Database</dt><dd>Goチームの脆弱性データベース。影響を受けるモジュールやバージョン範囲を確認する。<span class="source-scope">再構築版　上流から4,889件。</span></dd></div>
+              <div><dt>RustSec Advisory Database</dt><dd>Rustのcrate向けアドバイザリを集める上流データベース。対象crateと修正済み・影響を受けないバージョンを確認する。<span class="source-scope">再構築版　上流から1,597件。</span></dd></div>
+            </dl>
+            <h3 class="paper-subheading">評価・知識の補助資料</h3>
+            <p><strong>OWASP Benchmark Java・Python</strong> は採点に使う公開ベンチマーク。<strong>Vul4J、PrimeVul、NIST SARD／Juliet</strong> は今後の評価範囲を検討する資料で、今回の実測の採点対象外。<strong>MITRE CWE</strong> は弱点の分類、<strong>OWASP Cheat Sheet Series</strong> は対策の参照先として扱う。CVEfixes、SAP Project KB、Big-Vul、PySecDB、Meta CyberSecEval、OWASP Juice Shop、OWASP WebGoatはソース台帳に記録し、評価用途や利用条件の確認対象とする。 <a class="paper-cite" href="#ref-db" aria-label="文献2">[2]</a> <a class="paper-cite" href="#ref-rebuild" aria-label="文献5">[5]</a></p>
+          </section>
+
+          <section class="paper-section" id="roles" aria-labelledby="roles-title">
+            <h2 id="roles-title">8つのエージェント役割</h2>
+            <p>役割ごとに成果物と判断の根拠を残す設計案。 <a class="paper-cite" href="#ref-prototypes" aria-label="文献1">[1]</a> 陽性・陰性のケースは、出典と扱いを確認できる既存の評価資料から選び、ソースを静的な入力データとして利用する。</p>
+            <ol class="role-list">
+              <li><h3>ソース収集</h3><p>公開アドバイザリや修正情報を確認し、出典、取得日、更新履歴を記録する。</p></li>
+              <li><h3>DB構築・更新</h3><p>識別子、対象範囲、出典を整理する。知識用データと採点用データを分ける。</p></li>
+              <li><h3>テスト設計</h3><p>不足している言語や検査項目を特定し、対象と採点条件を定義する。</p></li>
+              <li><h3>陽性ケース整備</h3><p>対象の弱点がラベル付けされた既存の評価ケースを選び、出典と適用条件を残す。</p></li>
+              <li><h3>陰性ケース整備</h3><p>同じ検査項目について弱点がないと確認されている既存ケースを選び、誤検知の確認に備える。</p></li>
+              <li><h3>検証</h3><p>利用条件、ラベル根拠、重複、対象範囲を確認し、不確かなラベルは採点から保留する。</p></li>
+              <li><h3>レビュー</h3><p>採点用の正解ラベルを伏せた入力をレビューし、指摘と根拠を所定の形式にまとめる。</p></li>
+              <li><h3>評価</h3><p>結果をラベルと照合し、検出、見逃し、誤検知、解析エラーを分けて集計する。</p></li>
+            </ol>
+          </section>
+
+          <section class="paper-section" id="results" aria-labelledby="results-title">
+            <h2 id="results-title">公開ベンチマークの実測</h2>
+            <p>既存評価では、Java・Pythonの公開データ3,970件を改善用2,789件と確認用1,181件に分割し、エンジンを固定した後に確認セットを採点した。表は v2.1 の確認セットの結果を示す。</p>
+            <table class="results-table">
+              <caption>表1. v2.1 公開確認セット（1,181件）</caption>
+              <thead><tr><th scope="col">指標</th><th scope="col">内訳</th><th scope="col">割合</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">検出率</th><td>陽性550件中529件検出</td><td>96.18%</td></tr>
+                <tr><th scope="row">誤検知率</th><td>陰性631件中61件誤検知</td><td>9.67%</td></tr>
+              </tbody>
+            </table>
+            <p class="table-note">陽性の見逃しは21件。陰性を正しく判定した件数は570件。結果の詳細と評価条件は改善レポートに記録されている。 <a class="paper-cite" href="#ref-evaluation" aria-label="文献3">[3]</a></p>
+          </section>
+
+          <section class="paper-section" id="limitations" aria-labelledby="limitations-title">
+            <h2 id="limitations-title">限界と次の評価</h2>
+            <p>公開コーパスは過去の評価で利用されているため、この結果の適用範囲は当該セットでの静的検査に限る。未知の弱点、顧客の実コード、ほかの言語、AIレビューの有効性は、それぞれ別の測定が必要になる。</p>
+            <p>次の検証では、新規公表情報のうち検査との関連を確認できた範囲、候補化から配布までの所要時間、固定セット上の回帰、顧客CIでの誤検知と未検査範囲を記録する。</p>
+          </section>
+
+          <section class="paper-section paper-references" id="references" aria-labelledby="references-title">
+            <h2 id="references-title">これまでの取り組み</h2>
+            <ol>
+              <li id="ref-prototypes">Guardrail Lab. <cite>初期ZIP検査デモとL1〜L5の設計</cite>。ZIPの静的検査、開発ガードレールの層構成、検査の評価・更新を担う役割を整理した初期の取り組み。</li>
+              <li id="ref-db">Guardrail Lab. <cite>AI駆動開発ガードレール向け脆弱性データベース</cite>。固定スナップショット 2026-11-22.1。情報源レコード4,439件の統合、弱点知識と採点用データの分離、情報源ごとの取得範囲と利用条件を収録。</li>
+              <li id="ref-evaluation">Guardrail Lab. <cite>v2.1 反復改善レポート</cite>。Java・Pythonの公開確認セット1,181件に対する検出率、誤検知率、改善経過と評価上の制約を記録。</li>
+              <li id="ref-protocol">Guardrail Lab. <cite>公開評価のプロトコルと更新手順</cite>。採点対象の条件、モデル向け入力と正解の分離、固定した版の評価と更新の手順を整理。</li>
+              <li id="ref-rebuild">Guardrail Lab. <cite>公開アドバイザリDBの再構築</cite>。初回版。25件のソース台帳を作成し、CISA KEV・PyPA・Go・RustSecから16,243件の原票を取得。旧版から引き継いだ3,804件と区分し、入力の版とファイルの整合性を確認できる形で保存。</li>
+            </ol>
+          </section>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-row">
+      <a class="brand" href="./index.html" aria-label="Guardrail Lab トップ"><span class="brand-mark" aria-hidden="true"></span>Guardrail<span class="brand-lab">Lab</span></a>
+      <nav aria-label="関連ページ"><a href="./index.html#evaluation">評価サイクルの概要 <span aria-hidden="true">↗</span></a></nav>
+    </div>
+  </footer>
+</body>
+</html>
