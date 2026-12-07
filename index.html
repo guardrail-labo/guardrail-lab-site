@@ -3,9 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Guardrail Labは、AI開発の指示・実行制御・検査・レビュー・承認を研究するプロジェクトです。設計、評価結果、自社向けの導入ガイドを公開しています。">
+  <meta name="description" content="AIにどこまで任せ、どこを人が見るか。Guardrail Labは、チームの開発に合ったルールと検査の入れ方を考える取り組みです。">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="AIにどこまで任せる？｜Guardrail Lab">
+  <meta property="og:description" content="使い始めたAIをチームの開発にどう組み込むか。ルール、コードレビュー、自動チェックの始め方を整理しています。">
+  <meta property="og:url" content="https://guardrail-labo.github.io/guardrail-lab-site/">
   <meta name="theme-color" content="#ecf8f5">
-  <title>Guardrail Lab｜AI開発を支えるガードレールの研究</title>
+  <title>AIにどこまで任せる？｜Guardrail Lab</title>
   <link rel="stylesheet" href="./assets/style.css">
   <link rel="alternate" type="text/markdown" href="./implementation-guide.md" title="AI向け導入ガイド">
 </head>
@@ -15,9 +19,9 @@
     <div class="shell header-row">
       <a class="brand" href="./index.html" aria-label="Guardrail Lab トップ"><span class="brand-mark" aria-hidden="true"></span>Guardrail<span class="brand-lab">Lab</span></a>
       <nav class="primary-nav" aria-label="メインナビゲーション">
-        <a href="#layers">L1〜L5</a>
-        <a href="#research">研究と公開データ</a>
-        <a href="#foundation">検査基盤</a>
+        <a href="#consult">相談したい方へ</a>
+        <a href="#layers">進め方</a>
+        <a href="#research">分かったこと</a>
         <a href="#try">自社で試す</a>
       </nav>
     </div>
@@ -27,20 +31,20 @@
     <section class="hero" id="top" aria-labelledby="hero-title">
       <div class="shell hero-grid">
         <div class="hero-copy">
-          <p class="eyebrow">AI駆動開発のオープンな研究プロジェクト</p>
-          <h1 id="hero-title">AI開発に、<br><span>ガードレール</span>を。</h1>
-          <p class="hero-description">AIに伝えるルールから、人が変更を承認するところまで。Guardrail Labでは、開発の流れに安全策を組み込む方法を試し、その設計と評価結果を公開しています。</p>
+          <p class="eyebrow">チームでAI開発を始めた方へ</p>
+          <h1 id="hero-title">AIにどこまで任せる？<br><span>どこから人が見る？</span></h1>
+          <p class="hero-description">AIにコードを書いてもらうようになったけれど、確認することが増えた。Guardrail Labでは、チームで守るルール、自動でチェックする範囲、人が判断するところを、ふだんの開発の流れに合わせて考えています。</p>
           <div class="hero-actions">
-            <a class="button button-primary" href="#try">自社で試す <span aria-hidden="true">↓</span></a>
-            <a class="button button-quiet" href="./report.html">研究レポートを読む <span aria-hidden="true">→</span></a>
+            <a class="button button-primary" href="#consult">相談できることを見る <span aria-hidden="true">↓</span></a>
+            <a class="button button-quiet" href="#try">自分のチームで試す <span aria-hidden="true">→</span></a>
           </div>
         </div>
         <figure class="hero-document">
-          <figcaption>開発フローの中のガードレール</figcaption>
+          <figcaption>こんな場面で迷ったことはありませんか？</figcaption>
           <ol class="hero-document-flow">
-            <li class="hero-document-step"><span>L1–L2</span><strong>指示・実行制御</strong><small>AIに伝えること、任せることを決める</small></li>
-            <li class="hero-document-step"><span>L3–L4</span><strong>検査・レビュー</strong><small>コードを調べ、変更の根拠を確かめる</small></li>
-            <li class="hero-document-step"><span>L5</span><strong>人の承認</strong><small>マージと例外の最終判断を記録する</small></li>
+            <li class="hero-document-step"><span>権限</span><strong>AIに許可していい操作はどこまで？</strong><small>ファイルの編集やコマンドの実行に、チームで共通の線引きをしたい</small></li>
+            <li class="hero-document-step"><span>検査</span><strong>どのチェックから自動化すればいい？</strong><small>今のCIに、まず一つ検査を足して試したい</small></li>
+            <li class="hero-document-step"><span>レビュー</span><strong>マージ前に人が見るべきところは？</strong><small>自動チェックの結果を、最終判断にどう使うか決めたい</small></li>
           </ol>
         </figure>
       </div>
@@ -49,8 +53,8 @@
     <section class="section section-why" id="why" aria-labelledby="why-title">
       <div class="shell">
         <div class="section-heading split">
-          <h2 id="why-title">なぜガードレールが必要か</h2>
-          <p>AIが提案する変更には、仕様から外れた処理や、想定を超える権限の利用が入り込むことがあります。そこで、操作の制御、コードの検査、人の判断をどの段階に置くと問題を見つけやすいかを、開発の流れに沿って検証しています。</p>
+          <h2 id="why-title">チームの開発にどう組み込むか</h2>
+          <p>AIが出す変更には、仕様から外れた処理や、想定外の権限の利用が入ることがあります。そこで、作業前に決めること、自動で確認できること、人が最後に判断することを分けて考えます。</p>
         </div>
         <ul class="intro-points">
           <li><strong>作業前に</strong><p>チームの方針とAIに許す操作を決めます。</p></li>
@@ -60,10 +64,20 @@
       </div>
     </section>
 
+    <section class="section section-consult" id="consult" aria-labelledby="consult-title">
+      <div class="shell">
+        <div class="consult-panel">
+          <h2 id="consult-title">今のチームで困っていることを、一つ聞かせてください</h2>
+          <p>AIに許す操作を決めたい、レビューの負担を減らしたい、CIにどんな検査を足せるか知りたい。気になっているところから、今の開発に無理なく入れられる対策を一緒に考えます。</p>
+          <p><strong>Facebookなどの投稿から来た方へ</strong>。投稿者にメッセージで、使っているAIツールと、今迷っていることを一つ教えてください。</p>
+        </div>
+      </div>
+    </section>
+
     <section class="section section-layers" id="layers" aria-labelledby="layers-title">
       <div class="shell">
         <div class="section-heading split">
-          <h2 id="layers-title">開発を支える5つの層</h2>
+          <h2 id="layers-title">開発のどこで、何を確認するか</h2>
           <p>各層で確認することを決め、次の工程に判断材料を渡します。使うツールや運用ルールはチームごとに選べます。</p>
         </div>
         <ol class="layer-list">
@@ -94,7 +108,7 @@
     <section class="section section-research" id="research" aria-labelledby="research-title">
       <div class="shell">
         <div class="section-heading split" id="status">
-          <h2 id="research-title">研究と公開データ</h2>
+          <h2 id="research-title">試して分かったこと</h2>
           <p>公開ベンチマークで検査結果を測り、公開アドバイザリを追って検査を更新できる設計を検討しています。</p>
         </div>
         <dl class="metric-grid" aria-label="静的検査器 v2.1の公開確認セットの結果">
@@ -114,7 +128,7 @@
     <section class="section section-foundation" id="foundation" aria-labelledby="foundation-title">
       <div class="shell">
         <div class="section-heading split" id="ci">
-          <h2 id="foundation-title">誰でも試せる検査基盤の設計</h2>
+          <h2 id="foundation-title">試している仕組み</h2>
           <p>L3の検査をCIに組み込むところから検証を進めています。実装の構成と、自社で同じ考え方を試すための手順をガイドにまとめました。</p>
         </div>
         <div class="foundation-grid">

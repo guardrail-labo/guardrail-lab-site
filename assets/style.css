@@ -67,6 +67,9 @@ code { font: .9em ui-monospace, monospace; overflow-wrap: anywhere; }
 
 .section { padding-block: clamp(3.2rem, 6.5vw, 6rem); border-bottom: 1px solid var(--line); }
 .section:nth-of-type(odd):not(.hero) { background: var(--canvas); }
+.consult-panel { padding: clamp(1.3rem, 3.5vw, 2.4rem); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: .3rem; background: var(--wash); }
+.consult-panel h2 { max-width: 46rem; font-size: clamp(1.55rem, 3vw, 2.25rem); }
+.consult-panel p { margin-top: .75rem; max-width: 49rem; }
 .section-heading { margin-bottom: clamp(1.5rem, 3vw, 2.4rem); }
 .section-heading.split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .85fr); gap: 1rem 2.5rem; align-items: end; }
 .section h2, .section-heading h2 { font-size: clamp(1.9rem, 3.6vw, 3rem); font-weight: 800; letter-spacing: -.045em; }
