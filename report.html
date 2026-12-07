@@ -38,7 +38,7 @@
             <li><a href="#l4">3.1 L4の設計</a></li>
             <li><a href="#method">4. 脆弱性更新</a></li>
             <li><a href="#implementation">5. 実装</a></li>
-            <li><a href="#results">6. L3静的検査の評価</a></li>
+            <li><a href="#results">6. 評価</a></li>
             <li><a href="#limitations">7. 考察</a></li>
             <li><a href="#future-work">8. 今後の課題</a></li>
             <li><a href="#references">参考文献</a></li>
@@ -48,8 +48,9 @@
         <div class="paper-content">
           <section class="paper-section paper-abstract" id="abstract" aria-labelledby="abstract-title">
             <h2 id="abstract-title">抄録</h2>
-            <p>本稿は、AI駆動開発における多層ガードレールを提案する。L4では、変更内容を根拠付きでレビューし、その知識と品質を継続的に見直す仕組みを設計する。公開脆弱性情報の収集、評価ケースの整備、レビューと採点を8つの役割に分ける構想であり、継続運用と実モデルによる性能評価は未実施である。初回のSQLiteデータベースは原票20,047件を保持する。 <a class="paper-cite" href="#ref-rebuild">[8]</a></p>
-            <p>実測したのはL3の静的検査である。検査器 v2.1 は公開確認セット1,181件で検出率96.18%（529/550）、誤検知率9.67%（61/631）を記録した。 <a class="paper-cite" href="#ref-evaluation">[13]</a></p>
+            <p>本稿は、AI駆動開発における多層ガードレールを提案する。L4では、変更内容を根拠付きでレビューし、その知識と品質を継続的に見直す仕組みを設計する。公開脆弱性情報の収集、評価ケースの整備、レビューと採点を8つの役割に分ける構想であり、継続運用は未実施である。初回のSQLiteデータベースは原票20,047件を保持する。 <a class="paper-cite" href="#ref-rebuild">[8]</a></p>
+            <p>実測の中心はL3の静的検査である。検査器 v2.1 は公開確認セット1,181件で検出率96.18%（529/550）、誤検知率9.67%（61/631）を記録した。 <a class="paper-cite" href="#ref-evaluation">[13]</a></p>
+            <p>L4は、同じ確認セットから抽出した200件で、実モデルによる初回の測定を1回行った。L3が見逃した3件をL4はすべて指摘し、L3が指摘しなかった陰性99件に対する新たな誤検知は0件であった。公開ベンチマーク上の結果であり、モデルが学習時に同じコードと正解に接している可能性がある。 <a href="#l4-measurement">6.4節</a></p>
             <p>別の実プロジェクトの運用記録では、同じコミットでL3の合格とL4の合否を確認できた56件のプルリクエストのうち、6件でL4がマージ前の修正を求めた。 <a href="#l4-case">L4の運用事例</a></p>
           </section>
 
@@ -77,7 +78,7 @@
                   <tr><th scope="row">L1</th><td>開発方針</td><td>作業規則と完了条件を <code>AGENTS.md</code> や <code>CLAUDE.md</code> に記述する。</td><td><span class="badge badge--design">設計中</span></td></tr>
                   <tr><th scope="row">L2</th><td>実行制御</td><td>権限設定とサンドボックスで、ファイル、ネットワーク、コマンドへの操作を制御する。</td><td><span class="badge badge--design">設計中</span></td></tr>
                   <tr><th scope="row">L3</th><td>静的検査</td><td>版を固定した共通CLIで検査し、所見と検査対象を記録する。</td><td><span class="badge badge--implemented">実装済み</span></td></tr>
-                  <tr><th scope="row">L4</th><td>AIレビュー</td><td>変更差分、仕様、L3の所見、確認済みの脆弱性知識を照合し、問題と確認すべき点をL5へ渡す。<a href="#l4">評価と更新の流れ</a>でレビューの品質を見直す。</td><td><span class="badge badge--design">設計中</span></td></tr>
+                  <tr><th scope="row">L4</th><td>AIレビュー</td><td>変更差分、仕様、L3の所見、確認済みの脆弱性知識を照合し、問題と確認すべき点をL5へ渡す。<a href="#l4">評価と更新の流れ</a>でレビューの品質を見直す。</td><td><span class="badge badge--design">設計中（単体レビューは初回測定済み）</span></td></tr>
                   <tr><th scope="row">L5</th><td>人による承認</td><td>承認者が所見と例外を確認し、マージや例外の判断を記録する。</td><td><span class="badge badge--planned">計画中</span></td></tr>
                 </tbody>
               </table>
@@ -146,11 +147,11 @@
             <p>ブラウザのZIP検査と静的検査器を実装した。共通CLIは、第6節で評価した検査器 v2.1 をディレクトリに対して実行し、指摘、検査できたファイル、検査できなかったファイルと理由、終了状態を1つのレポートに記録する。CLIが読み込む検査器のハッシュが評価時のものと一致することをテストで照合している。先行する初期版（v0.1）のCLIは別の検査器を使う別の成果物である。</p>
             <p>GitHub Actions、GitLab CI/CD、AWS CodeBuild向けの初期テンプレートは、承認した固定コミットから検査器を取得し、同じコマンドを呼び出す。GitLab CI/CDとAWS CodeBuildのテンプレートに記述したコマンド列は、変数を模擬したローカル環境で実行し、終了状態とレポートを確認した。GitHub Actionsは検査コマンドだけをローカルで実行した。3つのCIサービス上での実行は未実施である。CLIとテンプレートのソースは非公開のリポジトリで管理している。実際のマージやビルドの扱いは、導入先での検証と承認を経て設定する。 <a class="paper-cite" href="#ref-prototypes">[7]</a> <a class="paper-cite" href="#ref-ci">[12]</a></p>
             <h3>5.2 評価・更新の基盤とL4の試作</h3>
-            <p>評価・更新の基盤として、公開脆弱性情報のSQLiteデータベースの初回版をGitHub Actionsで生成した。Guardrail Labの試作では、L4の接続アダプターを模擬応答で確認した。知識DBを接続した変更レビューや、8つの役割をつないだ継続運用は今後の検証対象である。別の実プロジェクトにおけるL4の稼働記録は<a href="#l4-case">第7節</a>に示す。 <a class="paper-cite" href="#ref-rebuild">[8]</a> <a class="paper-cite" href="#ref-evaluation">[13]</a></p>
+            <p>評価・更新の基盤として、公開脆弱性情報のSQLiteデータベースの初回版をGitHub Actionsで生成した。Guardrail Labの試作では、ソースファイル1つを入力とするL4の接続アダプターを実装し、模擬応答によるテストの後、実モデルで初回の測定を行った（<a href="#l4-measurement">6.4節</a>）。変更差分、仕様、知識DBを接続した変更レビューや、8つの役割をつないだ継続運用は今後の検証対象である。別の実プロジェクトにおけるL4の稼働記録は<a href="#l4-case">第7節</a>に示す。 <a class="paper-cite" href="#ref-rebuild">[8]</a> <a class="paper-cite" href="#ref-evaluation">[13]</a></p>
           </section>
 
           <section class="paper-section" id="results" aria-labelledby="results-title">
-            <h2 id="results-title">6. L3静的検査の評価</h2>
+            <h2 id="results-title">6. 評価</h2>
             <h3>6.1 現段階の研究対象</h3>
             <p>現段階ではJavaとPythonを研究対象とし、L3の共通CLIを試作している。既存評価では、OWASP Benchmarkの公開データ3,970件を、改善用2,789件と確認用1,181件に分けた。類似したコードが両方に入るのを抑えるため、構文トークンを正規化して作ったグループを単位として分割した。確認用セットの採点は、検査器の版を固定した後に一度実施した。 <a class="paper-cite" href="#ref-benchmark-java">[10]</a> <a class="paper-cite" href="#ref-benchmark-python">[11]</a> <a class="paper-cite" href="#ref-evaluation">[13]</a></p>
             <h3>6.2 静的検査の評価手順</h3>
@@ -175,6 +176,21 @@
             <p>改善に使用した2,789件での値は、検出率95.67%（1,260/1,317）、誤検知率10.80%（159/1,472）であり、確認セットとほぼ同じである。確認セットは同じベンチマークから分けた問題であり、表3は別種のコードに対する性能を示すものではない。</p>
             <p>結果は弱点によって偏る。見逃し21件は、弱い暗号アルゴリズム（CWE-327、7件）、弱いハッシュ（CWE-328、13件）、パストラバーサル（CWE-22、1件）の3分類に集中した。誤検知は、クロスサイトスクリプティング（CWE-79）で陰性69件中19件、XPathインジェクション（CWE-643）で42件中11件、パストラバーサル（CWE-22）で74件中13件であった。陰性が10件に満たない分類もあり、分類別の割合は参考値である。採点は各ケースに指定された弱点だけを対象とし、指定外の弱点への指摘は誤検知に数えていない。 <a class="paper-cite" href="#ref-evaluation">[13]</a></p>
             <p>ベンチマーク以外の入力として、試作に同梱したデモ用ZIPを検査した。用意した問題3箇所のうち、検出したのは証明書検証の無効化1箇所で、SQLとコマンド実行の2箇所は検出しなかった。この2箇所は呼び出し元を含まない関数の引数に依存しており、検査器はそれを外部入力として追跡しない。</p>
+            <h3 id="l4-measurement">6.4 L4 AIレビューの初回測定</h3>
+            <p>確認セット1,181件から、言語、弱点分類、正解ラベルの比率に沿って200件を抽出し、L4の接続アダプターでレビューした。モデルは Claude Opus 5.5（<code>claude-opus-5-5</code>）で、1ファイルごとに言語とコードだけを渡した。ケースID、正解、対象の弱点分類、出典は渡していない。採点はL3と同じ方法で、全レビューの終了後に行った。実行は2026年12月7日の1回である。 <a class="paper-cite" href="#ref-l4">[19]</a></p>
+            <div class="table-wrap">
+              <table>
+                <caption>表4. 同じ200件でのL3とL4の結果</caption>
+                <thead><tr><th scope="col">対象</th><th scope="col">検出率</th><th scope="col">誤検知率</th><th scope="col">未採点</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">L3 静的検査器 v2.1</th><td>96.77%（90/93）</td><td>7.48%（8/107）</td><td>0件</td></tr>
+                  <tr><th scope="row">L4 AIレビュー</th><td>100%（92/92）</td><td>1.87%（2/107）</td><td>1件</td></tr>
+                  <tr><th scope="row">L3またはL4が指摘</th><td>100%（93/93）</td><td>7.48%（8/107）</td><td>0件</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>L3が対象の弱点を指摘しなかった102件のうち、陽性は3件（いずれも弱いハッシュ、CWE-328）で、L4は3件とも指摘した。残る陰性99件に対して、L4が対象の弱点を指摘した例はなかった。L4単独の誤検知2件は、コマンド実行（CWE-78）とSQL（CWE-89）の各1件である。未採点の1件は、応答が出力上限に達して打ち切られた事例で、指摘なしとは数えていない。拒否された事例はなかった。</p>
+            <p>この結果は、L4の一般的な性能を示すものではない。対象は公開ベンチマークであり、モデルが学習時に同じコードと正解に接している可能性がある。ファイルにはベンチマーク名や、弱点分類を示唆するパスが残っている。弱点分類の一覧はプロンプトに含めた。200件の抽出では、5つの弱点分類が1〜3件しか含まれない。1つのモデル、1つの設定による1回の実行であり、再実行で結果が変わり得る。変更差分、仕様、L3の所見、知識DBを入力に加えた<a href="#l4">3.1節</a>の設計どおりのレビューは、測定していない。</p>
           </section>
 
           <section class="paper-section" id="limitations" aria-labelledby="limitations-title">
@@ -191,12 +207,12 @@
             <h2 id="future-title">8. 今後の課題</h2>
             <p>8つの役割を接続する更新運用を試行し、対象となる公開情報の割合、更新候補の登録から承認・配布までの時間、固定した確認セットでの回帰を測定する。導入先のCIでは、指摘のうち対応が必要と判断された割合と、未検査の件数・理由を記録する。</p>
             <p>静的検査は、OWASP Benchmark以外の評価候補で利用条件とラベルを確認できたものを使い、同じ採点方法で測定する。同じ入力を既存の静的解析ツールでも検査し、結果を並べて比較する。</p>
-            <p>AIレビューは、アクセスを制限した評価データで、静的検査に対する追加所見の妥当性と根拠を評価する。L1・L2は方針の適用と権限設定の動作、L5は承認・例外の記録を確認する。これらはL3の検出率とは別に検証する。 <a class="paper-cite" href="#ref-protocol">[14]</a></p>
+            <p>AIレビューは、公開ベンチマークでの初回測定にとどまる。今後は、アクセスを制限した評価データで、静的検査に対する追加所見の妥当性と根拠を評価する。L1・L2は方針の適用と権限設定の動作、L5は承認・例外の記録を確認する。これらはL3の検出率とは別に検証する。 <a class="paper-cite" href="#ref-protocol">[14]</a></p>
             <h3 id="languages">8.1 追加を検討する言語</h3>
             <p>言語を追加するには、静的検査器が扱える構文とルールを定め、弱点ごとに根拠のある陽性・陰性ケースを揃え、同じ採点方法で結果を測る必要がある。アドバイザリが存在する環境でも、ソースコードを検査できることや性能が確認済みであることは別に検証する。</p>
             <div class="table-wrap">
               <table>
-                <caption>表4. 言語・スクリプトの拡張候補</caption>
+                <caption>表5. 言語・スクリプトの拡張候補</caption>
                 <thead><tr><th scope="col">候補</th><th scope="col">現状と確認すること</th></tr></thead>
                 <tbody>
                   <tr><th scope="row">JavaScript／TypeScript、C／C++</th><td>既存エンジンに一部の静的ルールがある。言語別の評価セットとCLIでの検証を追加する候補である。</td></tr>
@@ -210,7 +226,7 @@
 
           <section class="paper-section paper-references" id="references" aria-labelledby="references-title">
             <h2 id="references-title">参考文献</h2>
-            <p>[7]〜[9]、[13]、[14]はプロジェクト内部の資料である。[8]、[9]、[13]、[14]の原本は非公開のリポジトリにあり、本稿の数値は著者がそこから転記した。第三者が原本を照合できる形での公開は今後の課題である。</p>
+            <p>[7]〜[9]、[13]、[14]、[19]はプロジェクト内部の資料である。[8]、[9]、[13]、[14]、[19]の原本は非公開のリポジトリにあり、本稿の数値は著者がそこから転記した。第三者が原本を照合できる形での公開は今後の課題である。</p>
             <ol>
               <li id="ref-ssdf">Souppaya, M., Scarfone, K., and Dodson, D. <cite>Secure Software Development Framework (SSDF) Version 1.1: Recommendations for Mitigating the Risk of Software Vulnerabilities</cite>. NIST SP 800-218, 2022. <a href="https://doi.org/10.6028/NIST.SP.800-218">doi:10.6028/NIST.SP.800-218</a></li>
               <li id="ref-cvefixes">Bhandari, G., Naseer, A., and Moonen, L. CVEfixes: Automated Collection of Vulnerabilities and Their Fixes from Open-Source Software. <cite>Proceedings of PROMISE</cite>, 2021. <a href="https://doi.org/10.1145/3475960.3475985">doi:10.1145/3475960.3475985</a></li>
@@ -230,6 +246,7 @@
               <li id="ref-pypa">Python Packaging Authority. <cite>Python Packaging Advisory Database</cite>. <a href="https://github.com/pypa/advisory-database">公式データベース</a></li>
               <li id="ref-go">The Go Authors. <cite>Go Vulnerability Database</cite>. <a href="https://vuln.go.dev/">公式データベース</a></li>
               <li id="ref-rustsec">RustSec. <cite>RustSec Advisory Database</cite>. <a href="https://rustsec.org/">公式データベース</a></li>
+              <li id="ref-l4">Guardrail Lab. <cite>L4 AIレビューの初回測定（200件）</cite>。2026年12月7日実行。非公開リポジトリで管理。ケース集合のSHA-256 <code>ba531a886e6cea74c1c6e2e941388bb21a55e0c623b395eb8f1849b9d17ceb11</code>、プロンプトのSHA-256 <code>b655a3025bad6142df42b7c1dab893c0e6302121ffd336e8087837b753063b39</code>、抽出の種 <code>guardrail-l4-20261207</code>。集計は<a href="#l4-measurement">6.4節</a>に転記した。</li>
             </ol>
           </section>
         </div>
