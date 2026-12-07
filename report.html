@@ -50,6 +50,7 @@
             <h2 id="abstract-title">抄録</h2>
             <p>本稿は、AI駆動開発における多層ガードレールを提案する。L4では、変更内容を根拠付きでレビューし、その知識と品質を継続的に見直す仕組みを設計する。公開脆弱性情報の収集、評価ケースの整備、レビューと採点を8つの役割に分ける構想であり、継続運用と実モデルによる性能評価は未実施である。初回のSQLiteデータベースは原票20,047件を保持する。 <a class="paper-cite" href="#ref-rebuild">[8]</a></p>
             <p>実測したのはL3の静的検査である。検査器 v2.1 は公開確認セット1,181件で検出率96.18%（529/550）、誤検知率9.67%（61/631）を記録した。 <a class="paper-cite" href="#ref-evaluation">[13]</a></p>
+            <p>別の実プロジェクトの運用記録では、L3を通過した同じコミットに対し、L4がマージ前の修正を求めた事例を6件確認した。 <a href="#l4-case">L4の運用事例</a></p>
           </section>
 
           <section class="paper-section" id="introduction" aria-labelledby="introduction-title">
@@ -144,7 +145,7 @@
             <h3>5.1 静的検査とCI</h3>
             <p>ブラウザのZIP検査と静的検査器を実装した。CIでは共通CLIを呼び出し、指摘、検査対象および検査の終了状態を記録する。GitHub Actions、GitLab CI/CD、AWS CodeBuild向けの初期テンプレートを用意した。実際のマージやビルドの扱いは、導入先での検証と承認を経て設定する。 <a class="paper-cite" href="#ref-prototypes">[7]</a> <a class="paper-cite" href="#ref-ci">[12]</a></p>
             <h3>5.2 評価・更新の基盤とL4の試作</h3>
-            <p>評価・更新の基盤として、公開脆弱性情報のSQLiteデータベースの初回版をGitHub Actionsで生成した。L4は接続アダプターを模擬応答で確認した段階である。知識を使った変更レビューや、8つの役割をつないだ継続運用は今後の検証対象である。 <a class="paper-cite" href="#ref-rebuild">[8]</a> <a class="paper-cite" href="#ref-evaluation">[13]</a></p>
+            <p>評価・更新の基盤として、公開脆弱性情報のSQLiteデータベースの初回版をGitHub Actionsで生成した。Guardrail Labの試作では、L4の接続アダプターを模擬応答で確認した。知識DBを接続した変更レビューや、8つの役割をつないだ継続運用は今後の検証対象である。別の実プロジェクトにおけるL4の稼働記録は<a href="#l4-case">第7節</a>に示す。 <a class="paper-cite" href="#ref-rebuild">[8]</a> <a class="paper-cite" href="#ref-evaluation">[13]</a></p>
           </section>
 
           <section class="paper-section" id="results" aria-labelledby="results-title">
@@ -174,6 +175,10 @@
 
           <section class="paper-section" id="limitations" aria-labelledby="limitations-title">
             <h2 id="limitations-title">7. 考察</h2>
+            <h3 id="l4-case">7.1 L3通過後にL4が追加で指摘した事例</h3>
+            <p>実プロジェクト1件のプルリクエストの運用記録を対象に、L4が不合格としたコミットのL3判定を照合した。2026年12月7日時点で、<strong>同じコミットに対してL3が合格し、L4がマージ前の修正を求めた事例を6件</strong>確認した。機械検査を通過した変更でも、AIレビューが修正を求める場合があることを示す運用例である。</p>
+            <p>6件はレビュー上の修正要求を数えたものである。指摘が実際の脆弱性に当たるか、またL3がそれを検査対象としていたかは、個別の検証が必要である。</p>
+            <h3>7.2 L3評価と情報源の限界</h3>
             <p>公開データ全体には過去の検査器の評価で利用した履歴がある。確認セットを今回の改善対象から分けたことで、同じ公開データ上での比較条件を明示できる。今回の結果の解釈は、当該セットの言語、弱点、入力条件に限定される。実際のプロジェクトでは、複数ファイル間の入力の伝播や外部設定に依存する処理も評価対象になる。 <a class="paper-cite" href="#ref-evaluation">[13]</a></p>
             <p>アドバイザリの件数は、ソースコード上で判定済みの事例数と異なる。Vul4J、PrimeVul、NIST SARD／Julietは評価候補や参照資料であり、MITRE CWEは弱点分類、OWASP Cheat Sheet Seriesは対策の参照先である。CVEfixes、SAP Project KB、Big-Vul、PySecDB、CyberSecEval、OWASP Juice Shop、OWASP WebGoatも台帳で用途と利用条件を管理する。正解として採用する際は、対象の弱点、コードの版、ラベルの根拠および利用条件を確認する必要がある。 <a class="paper-cite" href="#ref-rebuild">[8]</a> <a class="paper-cite" href="#ref-db">[9]</a> <a class="paper-cite" href="#ref-protocol">[14]</a></p>
           </section>
