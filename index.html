@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="AIにどこまで任せ、どこを人が見るか。Guardrail Labは、チームの開発に合ったルールと検査の入れ方を考える取り組みです。">
+  <meta name="description" content="Guardrail Labは、AI駆動開発のガードレールを研究するオープンな取り組みです。5層の設計、静的検査とAIレビューの評価、実プロジェクトでの利用事例を紹介します。">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="AIにどこまで任せる？｜Guardrail Lab">
-  <meta property="og:description" content="使い始めたAIをチームの開発にどう組み込むか。ルール、コードレビュー、自動チェックの始め方を整理しています。">
+  <meta property="og:title" content="AI駆動開発のガードレール｜Guardrail Lab">
+  <meta property="og:description" content="AI駆動開発の安全性を研究するオープンな取り組みです。5層の設計、静的検査とAIレビューの評価、実プロジェクトでの利用事例を紹介します。">
   <meta property="og:url" content="https://guardrail-labo.github.io/guardrail-lab-site/">
   <meta name="theme-color" content="#ecf8f5">
-  <title>AIにどこまで任せる？｜Guardrail Lab</title>
+  <title>AI駆動開発のガードレール｜Guardrail Lab</title>
   <link rel="stylesheet" href="./assets/style.css">
   <link rel="alternate" type="text/markdown" href="./implementation-guide.md" title="AI向け導入ガイド">
 </head>
@@ -19,57 +19,28 @@
     <div class="shell header-row">
       <a class="brand" href="./index.html" aria-label="Guardrail Lab トップ"><span class="brand-mark" aria-hidden="true"></span>Guardrail<span class="brand-lab">Lab</span></a>
       <nav class="primary-nav" aria-label="メインナビゲーション">
-        <a href="#consult">相談したい方へ</a>
-        <a href="#layers">進め方</a>
-        <a href="#research">分かったこと</a>
-        <a href="#try">自社で試す</a>
+        <a href="#layers">5層の構成</a>
+        <a href="#research">評価と事例</a>
+        <a href="#foundation">検査の実装</a>
+        <a href="#try">導入ガイド</a>
       </nav>
     </div>
   </header>
 
   <main id="main">
     <section class="hero" id="top" aria-labelledby="hero-title">
-      <div class="shell hero-grid">
-        <div class="hero-copy">
-          <p class="eyebrow">チームでAI開発を始めた方へ</p>
-          <h1 id="hero-title">AIにどこまで任せる？<br><span>どこから人が見る？</span></h1>
-          <p class="hero-description">AIにコードを書いてもらうようになったけれど、確認することが増えた。Guardrail Labでは、チームで守るルール、自動でチェックする範囲、人が判断するところを、ふだんの開発の流れに合わせて考えています。</p>
-          <div class="hero-actions">
-            <a class="button button-primary" href="#consult">相談できることを見る <span aria-hidden="true">↓</span></a>
-            <a class="button button-quiet" href="#try">自分のチームで試す <span aria-hidden="true">→</span></a>
-          </div>
-        </div>
-        <figure class="hero-document">
-          <figcaption>こんな場面で迷ったことはありませんか？</figcaption>
-          <ol class="hero-document-flow">
-            <li class="hero-document-step"><span>権限</span><strong>AIに許可していい操作はどこまで？</strong><small>ファイルの編集やコマンドの実行に、チームで共通の線引きをしたい</small></li>
-            <li class="hero-document-step"><span>検査</span><strong>どのチェックから自動化すればいい？</strong><small>今のCIに、まず一つ検査を足して試したい</small></li>
-            <li class="hero-document-step"><span>レビュー</span><strong>マージ前に人が見るべきところは？</strong><small>自動チェックの結果を、最終判断にどう使うか決めたい</small></li>
-          </ol>
-        </figure>
+      <div class="shell hero-content">
+        <h1 id="hero-title">AI駆動開発のガードレール</h1>
+        <p class="hero-description">Guardrail Labは、AIを使ったソフトウェア開発の安全性を高める方法を調べるオープンな研究プロジェクトです。ガードレールの設計や、検査ツールを試作して分かったことを公開しています。</p>
+        <p class="hero-link"><a href="./report.html">技術レポート <span aria-hidden="true">→</span></a></p>
       </div>
     </section>
 
     <section class="section section-why" id="why" aria-labelledby="why-title">
       <div class="shell">
         <div class="section-heading split">
-          <h2 id="why-title">チームの開発にどう組み込むか</h2>
-          <p>AIが出す変更には、仕様から外れた処理や、想定外の権限の利用が入ることがあります。そこで、作業前に決めること、自動で確認できること、人が最後に判断することを分けて考えます。</p>
-        </div>
-        <ul class="intro-points">
-          <li><strong>作業前に</strong><p>チームの方針とAIに許す操作を決めます。</p></li>
-          <li><strong>変更が入ったら</strong><p>自動検査とレビューで、人が確認する根拠を集めます。</p></li>
-          <li><strong>判断を残す</strong><p>承認条件と例外の理由を残し、困った事例からルールを見直します。</p></li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="section section-consult" id="consult" aria-labelledby="consult-title">
-      <div class="shell">
-        <div class="consult-panel">
-          <h2 id="consult-title">今のチームで困っていることを、一つ聞かせてください</h2>
-          <p>AIに許す操作を決めたい、レビューの負担を減らしたい、CIにどんな検査を足せるか知りたい。気になっているところから、今の開発に無理なく入れられる対策を一緒に考えます。</p>
-          <p><strong>Facebookなどの投稿から来た方へ</strong>。投稿者にメッセージで、使っているAIツールと、今迷っていることを一つ教えてください。</p>
+          <h2 id="why-title">取り組みの背景</h2>
+          <p>AIが作った変更には、仕様から外れた処理が含まれることがあります。作業中にAIがアクセスできるファイルや実行できるコマンドも確認が必要です。Guardrail Labでは、作業前の方針と権限の設定から、変更後の検査と承認までを一つの流れとして考えています。</p>
         </div>
       </div>
     </section>
@@ -77,29 +48,29 @@
     <section class="section section-layers" id="layers" aria-labelledby="layers-title">
       <div class="shell">
         <div class="section-heading split">
-          <h2 id="layers-title">開発のどこで、何を確認するか</h2>
-          <p>各層で確認することを決め、次の工程に判断材料を渡します。使うツールや運用ルールはチームごとに選べます。</p>
+          <h2 id="layers-title">ガードレールの5層</h2>
+          <p>開発方針と実行時の権限を定め、静的検査とAIレビューの所見を人の承認に生かす構成です。</p>
         </div>
         <ol class="layer-list">
           <li class="layer-item">
             <span class="layer-id">L1</span>
-            <div class="layer-copy"><h3>開発方針 <span class="badge badge--design">設計中</span></h3><p>AIに守ってほしいルールと作業の完了条件を決めます。<code>AGENTS.md</code> や <code>CLAUDE.md</code> など、使うツールが読める設定に反映します。</p></div>
+            <div class="layer-copy"><h3>開発方針</h3><p>AIに守ってほしいルールと作業の完了条件を <code>AGENTS.md</code> や <code>CLAUDE.md</code> などに記述する方法を検討しています。</p></div>
           </li>
           <li class="layer-item">
             <span class="layer-id">L2</span>
-            <div class="layer-copy"><h3>実行制御 <span class="badge badge--design">設計中</span></h3><p>ファイル、コマンド、ネットワークの操作範囲を、権限設定やサンドボックスで制御します。</p></div>
+            <div class="layer-copy"><h3>実行制御</h3><p>AIが扱えるファイル、コマンド、ネットワークの範囲を、権限設定やサンドボックスで制御する方法を検討しています。</p></div>
           </li>
           <li class="layer-item">
             <span class="layer-id">L3</span>
-            <div class="layer-copy"><h3>静的検査 <span class="badge badge--implemented">実装済み</span></h3><p>共通CLIでソースコードを実行せずに調べます。指摘、検査できた範囲、未検査の理由をレポートに記録します。</p></div>
+            <div class="layer-copy"><h3>静的検査</h3><p>共通CLIでソースコードを実行せずに調べます。指摘、検査できた範囲、未検査の理由をレポートに記録します。</p></div>
           </li>
           <li class="layer-item">
             <span class="layer-id">L4</span>
-            <div class="layer-copy"><h3>AIレビュー <span class="badge badge--design">設計中</span></h3><p>変更差分、仕様、L3の結果と確認済みの脆弱性知識を使い、確認すべき点を根拠と共に人へ渡す設計です。Guardrail LabのL4アダプターは単体レビューを測定済みで、共通CLI・CIテンプレートへの組み込みは未実施です。<a href="./report.html#l4">L4の設計を読む</a></p></div>
+            <div class="layer-copy"><h3>AIレビュー</h3><p>変更差分、仕様、L3の結果と確認済みの脆弱性知識を使い、確認すべき点を根拠と共に人へ渡す設計です。Guardrail LabのL4アダプターは単体レビューを測定済みで、共通CLI・CIテンプレートへの組み込みは未実施です。<a href="./report.html#l4">L4の設計</a></p></div>
           </li>
           <li class="layer-item">
             <span class="layer-id">L5</span>
-            <div class="layer-copy"><h3>人の承認 <span class="badge badge--planned">計画中</span></h3><p>担当者が指摘と未検査範囲を確認し、マージや例外を承認します。あとから判断を見直せるように根拠を残します。</p></div>
+            <div class="layer-copy"><h3>人の承認</h3><p>担当者が指摘と未検査範囲を確認し、マージや例外を承認する手順を今後検討します。判断の根拠を記録することも対象です。</p></div>
           </li>
         </ol>
       </div>
@@ -108,7 +79,7 @@
     <section class="section section-research" id="research" aria-labelledby="research-title">
       <div class="shell">
         <div class="section-heading split" id="status">
-          <h2 id="research-title">試して分かったこと</h2>
+          <h2 id="research-title">評価と利用事例</h2>
           <p>公開ベンチマークで検査結果を測り、公開アドバイザリを追って検査を更新できる設計を検討しています。</p>
         </div>
         <dl class="metric-grid" id="evaluation" aria-label="静的検査器 v2.1の公開確認セットの結果">
@@ -128,18 +99,18 @@
             <p>2026年12月7日時点の全70件のプルリクエスト（PR）のうち、同じコミットでL3の合格とL4の合否を確認できたのは56件でした。その56件のうち6件で、L4がマージ前の修正を少なくとも一度求めました。</p>
             <p>指摘が実際の脆弱性だったか、L3の検査対象だったかは個別に確認していません。正解ラベルがないため、検出率と誤検知率は算出できません。<a href="./report.html#l4-case">PRでの利用事例を読む</a></p>
           </article>
-          <div><h3>公開アドバイザリの収集</h3><p>25の情報源を台帳に記録しました。再構築版の原票20,047件は、新規取得16,243件と旧版からの引き継ぎ3,804件です。同じ脆弱性を参照する複数の原票も含まれます。</p></div>
+          <div><h3>公開アドバイザリの収集</h3><p>25の情報源を台帳に登録しています。初回のデータベースには、新たに取得した16,243件と過去に取得した3,804件の計20,047件を収めました。同じ脆弱性を参照する記録も含まれます。</p></div>
           <div><h3>検査とレビューの更新</h3><p>情報収集からDB整備、ケース選定、レビュー、採点までを8つの役割に分け、L3の検査とL4のレビューの改善に使う構想です。継続運用は設計段階です。</p></div>
         </div>
-        <a class="button button-quiet report-link" href="./report.html">研究レポートを読む <span aria-hidden="true">→</span></a>
+        <p class="report-link"><a href="./report.html">技術レポート <span aria-hidden="true">→</span></a></p>
       </div>
     </section>
 
     <section class="section section-foundation" id="foundation" aria-labelledby="foundation-title">
       <div class="shell">
         <div class="section-heading split" id="ci">
-          <h2 id="foundation-title">試している仕組み</h2>
-          <p>L3の共通CLIとCIテンプレートを用意しました。自社の環境で同じ考え方を試す手順はガイドにまとめています。</p>
+          <h2 id="foundation-title">検査の実装</h2>
+          <p>静的検査を実行する共通CLI、CI用のテンプレート、公開アドバイザリを記録するデータベースを整備しています。</p>
         </div>
         <div class="foundation-grid">
           <article class="foundation-card">
@@ -161,20 +132,15 @@
     <section class="section section-onboarding" id="try" aria-labelledby="try-title">
       <div class="shell">
         <div class="section-heading split">
-          <h2 id="try-title">始め方</h2>
-          <p>このページからMarkdownの導入ガイドをダウンロードし、普段使っているAIに渡してください。自社向けのL1〜L5の設定案を作るところから始められます。</p>
+          <h2 id="try-title">導入ガイド</h2>
+          <p>ガイドをAIに読み込ませ、使っている言語やCI、チームの承認ルールを伝えると、最初の1リポジトリ向けにL1〜L5の設定案を作るための参考になります。ガイドにはAIへの依頼文の例も掲載しています。</p>
         </div>
+        <p class="guide-link"><a href="./implementation-guide.md" download>導入ガイドをダウンロード（Markdown）</a></p>
         <aside class="onboarding-notice" aria-labelledby="onboarding-notice-title">
-          <h3 id="onboarding-notice-title">試す前に知っておきたいこと</h3>
+          <h3 id="onboarding-notice-title">利用上の注意</h3>
           <p>Guardrail Labは研究段階の試作です。検査できる言語とルールは限られており、未対応の言語や検査できない範囲があります。新しい脆弱性情報の定期収集から、対応する検査ルールの追加・配布までを自動で行う仕組みは、まだ稼働していません。</p>
           <p><strong>導入したことや、検査で指摘が出なかったことは、安全性の保証ではありません。</strong> 既存の検査と人によるレビューを併用し、未検査の範囲を確認したうえで、マージや本番利用を判断してください。</p>
         </aside>
-        <ol class="onboarding-list">
-          <li><h3>導入ガイドをAIに渡す</h3><p>Markdownを添付するか、本文を貼ります。AIへの依頼文の例もガイドに載せています。</p></li>
-          <li><h3>開発環境の前提を共有する</h3><p>共有できる範囲で、使う言語、開発ツール、CI、既存の制御、承認ルールを伝えます。</p></li>
-          <li><h3>1つのリポジトリで試す</h3><p>設定案を確認し、L3の結果を通知するところから試します。指摘や未検査範囲を見て、必要な確認条件を決めます。</p></li>
-        </ol>
-        <a class="button button-primary" href="./implementation-guide.md" download>導入ガイドをダウンロード <span aria-hidden="true">↓</span></a>
       </div>
     </section>
 
@@ -184,7 +150,7 @@
     <div class="shell footer-row">
       <a class="brand" href="#top" aria-label="Guardrail Lab ページの先頭へ"><span class="brand-mark" aria-hidden="true"></span>Guardrail<span class="brand-lab">Lab</span></a>
       <nav aria-label="関連資料">
-        <a href="./report.html">研究レポート</a>
+        <a href="./report.html">技術レポート</a>
         <a href="./implementation-guide.md" download>導入ガイド</a>
         <a href="https://github.com/guardrail-labo/guardrail-lab-site">サイトのソース（GitHub） <span aria-hidden="true">↗</span></a>
       </nav>

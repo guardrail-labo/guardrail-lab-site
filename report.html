@@ -71,20 +71,21 @@
 
           <section class="paper-section" id="architecture" aria-labelledby="architecture-title">
             <h2 id="architecture-title">3. アーキテクチャ</h2>
-            <p>開発チームが方針と実行権限を設定し、変更内容に対する機械検査とレビューの所見を承認者へ渡す。検査器の版や変更のリビジョンを記録し、同一条件で結果を再確認できるようにする。表1は各層の責務と本プロジェクトでの状態を示す。 <a class="paper-cite" href="#ref-prototypes">[7]</a></p>
+            <p>開発チームが方針と実行権限を設定し、変更内容に対する機械検査とレビューの所見を承認者へ渡す。検査器の版や変更のリビジョンを記録し、同一条件で結果を再確認できるようにする。表1は各層の役割と主な手段を示す。 <a class="paper-cite" href="#ref-prototypes">[7]</a></p>
             <div class="table-wrap">
               <table class="architecture-table">
-                <caption>表1. 多層ガードレールの構成と実装状況</caption>
-                <thead><tr><th scope="col">層</th><th scope="col">役割</th><th scope="col">主要な手段</th><th scope="col">状態</th></tr></thead>
+                <caption>表1. 多層ガードレールの構成</caption>
+                <thead><tr><th scope="col">層</th><th scope="col">役割</th><th scope="col">主要な手段</th></tr></thead>
                 <tbody>
-                  <tr><th scope="row">L1</th><td>開発方針</td><td>作業規則と完了条件を <code>AGENTS.md</code> や <code>CLAUDE.md</code> に記述する。</td><td><span class="badge badge--design">設計中</span></td></tr>
-                  <tr><th scope="row">L2</th><td>実行制御</td><td>権限設定とサンドボックスで、ファイル、ネットワーク、コマンドへの操作を制御する。</td><td><span class="badge badge--design">設計中</span></td></tr>
-                  <tr><th scope="row">L3</th><td>静的検査</td><td>版を固定した共通CLIで検査し、所見と検査対象を記録する。</td><td><span class="badge badge--implemented">実装済み</span></td></tr>
-                  <tr><th scope="row">L4</th><td>AIレビュー</td><td>変更差分、仕様、L3の所見、確認済みの脆弱性知識を照合し、問題と確認すべき点をL5へ渡す。<a href="#l4">評価と更新の流れ</a>でレビューの品質を見直す。</td><td><span class="badge badge--design">設計中（単体レビューは初回測定済み）</span></td></tr>
-                  <tr><th scope="row">L5</th><td>人による承認</td><td>承認者が所見と例外を確認し、マージや例外の判断を記録する。</td><td><span class="badge badge--planned">計画中</span></td></tr>
+                  <tr><th scope="row">L1</th><td>開発方針</td><td>作業規則と完了条件を <code>AGENTS.md</code> や <code>CLAUDE.md</code> に記述する。</td></tr>
+                  <tr><th scope="row">L2</th><td>実行制御</td><td>権限設定とサンドボックスで、ファイル、ネットワーク、コマンドへの操作を制御する。</td></tr>
+                  <tr><th scope="row">L3</th><td>静的検査</td><td>版を固定した共通CLIで検査し、所見と検査対象を記録する。</td></tr>
+                  <tr><th scope="row">L4</th><td>AIレビュー</td><td>変更差分、仕様、L3の所見、確認済みの脆弱性知識を照合し、問題と確認すべき点をL5へ渡す。<a href="#l4">評価と更新の流れ</a>でレビューの品質を見直す。</td></tr>
+                  <tr><th scope="row">L5</th><td>人による承認</td><td>承認者が所見と例外を確認し、マージや例外の判断を記録する。</td></tr>
                 </tbody>
               </table>
             </div>
+            <p>L1とL2では、方針と権限設定を開発環境へ適用する方法を設計している。L3の共通CLIは実装した。L4ではファイル単位のレビューを一度測定し、変更ごとのレビューを設計している。L5の承認手順は今後整備する計画である。</p>
             <h3 id="l4">3.1 L4の設計</h3>
             <ul>
               <li><strong>変更ごとのレビュー</strong>。変更差分と仕様を読み、L3の指摘や未検査範囲を、参照が許可された脆弱性知識と照合する。問題の根拠、修正の観点、判断に不足する情報を記録し、L5の承認者へ渡す。</li>
@@ -259,7 +260,7 @@
   <footer class="site-footer">
     <div class="shell footer-row">
       <a class="brand" href="./index.html" aria-label="Guardrail Lab トップ"><span class="brand-mark" aria-hidden="true"></span>Guardrail<span class="brand-lab">Lab</span></a>
-      <nav aria-label="関連ページ"><a href="./index.html#evaluation">評価サイクルの概要</a></nav>
+      <nav aria-label="関連ページ"><a href="./index.html#evaluation">評価結果の概要</a></nav>
     </div>
     <div class="shell"><p class="license-note">本文と導入ガイドは <a href="https://creativecommons.org/licenses/by/4.0/deed.ja" rel="license">CC BY 4.0</a> で利用できます。© 2026 Guardrail Lab</p></div>
   </footer>
