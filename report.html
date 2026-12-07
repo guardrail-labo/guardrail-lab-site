@@ -143,7 +143,8 @@
           <section class="paper-section" id="implementation" aria-labelledby="implementation-title">
             <h2 id="implementation-title">5. 実装</h2>
             <h3>5.1 静的検査とCI</h3>
-            <p>ブラウザのZIP検査と静的検査器を実装した。CIでは共通CLIを呼び出し、指摘、検査対象および検査の終了状態を記録する。GitHub Actions、GitLab CI/CD、AWS CodeBuild向けの初期テンプレートを用意した。実際のマージやビルドの扱いは、導入先での検証と承認を経て設定する。 <a class="paper-cite" href="#ref-prototypes">[7]</a> <a class="paper-cite" href="#ref-ci">[12]</a></p>
+            <p>ブラウザのZIP検査と静的検査器を実装した。共通CLIは、第6節で評価した検査器 v2.1 をディレクトリに対して実行し、指摘、検査できたファイル、検査できなかったファイルと理由、終了状態を1つのレポートに記録する。CLIが読み込む検査器のハッシュが評価時のものと一致することをテストで照合している。先行する初期版（v0.1）のCLIは別の検査器を使う別の成果物である。</p>
+            <p>GitHub Actions、GitLab CI/CD、AWS CodeBuild向けの初期テンプレートは、承認した固定コミットから検査器を取得し、同じコマンドを呼び出す。GitLab CI/CDとAWS CodeBuildのテンプレートに記述したコマンド列は、変数を模擬したローカル環境で実行し、終了状態とレポートを確認した。GitHub Actionsは検査コマンドだけをローカルで実行した。3つのCIサービス上での実行は未実施である。CLIとテンプレートのソースは非公開のリポジトリで管理している。実際のマージやビルドの扱いは、導入先での検証と承認を経て設定する。 <a class="paper-cite" href="#ref-prototypes">[7]</a> <a class="paper-cite" href="#ref-ci">[12]</a></p>
             <h3>5.2 評価・更新の基盤とL4の試作</h3>
             <p>評価・更新の基盤として、公開脆弱性情報のSQLiteデータベースの初回版をGitHub Actionsで生成した。Guardrail Labの試作では、L4の接続アダプターを模擬応答で確認した。知識DBを接続した変更レビューや、8つの役割をつないだ継続運用は今後の検証対象である。別の実プロジェクトにおけるL4の稼働記録は<a href="#l4-case">第7節</a>に示す。 <a class="paper-cite" href="#ref-rebuild">[8]</a> <a class="paper-cite" href="#ref-evaluation">[13]</a></p>
           </section>
@@ -171,6 +172,9 @@
               </table>
             </div>
             <p>陽性の見逃しは21件、陰性を正しく判定した事例は570件であった。表3は既存の測定結果である。 <a class="paper-cite" href="#ref-evaluation">[13]</a></p>
+            <p>改善に使用した2,789件での値は、検出率95.67%（1,260/1,317）、誤検知率10.80%（159/1,472）であり、確認セットとほぼ同じである。確認セットは同じベンチマークから分けた問題であり、表3は別種のコードに対する性能を示すものではない。</p>
+            <p>結果は弱点によって偏る。見逃し21件は、弱い暗号アルゴリズム（CWE-327、7件）、弱いハッシュ（CWE-328、13件）、パストラバーサル（CWE-22、1件）の3分類に集中した。誤検知は、クロスサイトスクリプティング（CWE-79）で陰性69件中19件、XPathインジェクション（CWE-643）で42件中11件、パストラバーサル（CWE-22）で74件中13件であった。陰性が10件に満たない分類もあり、分類別の割合は参考値である。採点は各ケースに指定された弱点だけを対象とし、指定外の弱点への指摘は誤検知に数えていない。 <a class="paper-cite" href="#ref-evaluation">[13]</a></p>
+            <p>ベンチマーク以外の入力として、試作に同梱したデモ用ZIPを検査した。用意した問題3箇所のうち、検出したのは証明書検証の無効化1箇所で、SQLとコマンド実行の2箇所は検出しなかった。この2箇所は呼び出し元を含まない関数の引数に依存しており、検査器はそれを外部入力として追跡しない。</p>
           </section>
 
           <section class="paper-section" id="limitations" aria-labelledby="limitations-title">
@@ -179,13 +183,14 @@
             <p>2026年12月7日時点の実プロジェクト1件の運用記録から、全70件のプルリクエスト（PR）を確認した。同じコミットでL3の合格とL4の合格または不合格を確認できた56件のPRのうち、<strong>6件でL4がマージ前の修正を少なくとも一度求めた</strong>。同じPRでの再レビューは重複計上していない。</p>
             <p>6件はレビューで修正を求められたPRの数である。指摘が実際の脆弱性に当たるか、またL3がそれを検査対象としていたかは、個別の検証が必要である。</p>
             <h3>7.2 L3評価と情報源の限界</h3>
-            <p>公開データ全体には過去の検査器の評価で利用した履歴がある。確認セットを今回の改善対象から分けたことで、同じ公開データ上での比較条件を明示できる。今回の結果の解釈は、当該セットの言語、弱点、入力条件に限定される。実際のプロジェクトでは、複数ファイル間の入力の伝播や外部設定に依存する処理も評価対象になる。 <a class="paper-cite" href="#ref-evaluation">[13]</a></p>
+            <p>公開データ全体には過去の検査器の評価で利用した履歴がある。確認セットを今回の改善対象から分けたことで、同じ公開データ上での比較条件を明示できる。確認セットは改善用と同じベンチマークから分けたもので、両者の値がほぼ等しいことは、このベンチマークの問題の型に検査器が合っていることを示すにとどまる。今回の結果の解釈は、当該セットの言語、弱点、入力条件に限定される。実際のプロジェクトでは、複数ファイル間の入力の伝播や外部設定に依存する処理も評価対象になる。 <a class="paper-cite" href="#ref-evaluation">[13]</a></p>
             <p>アドバイザリの件数は、ソースコード上で判定済みの事例数と異なる。Vul4J、PrimeVul、NIST SARD／Julietは評価候補や参照資料であり、MITRE CWEは弱点分類、OWASP Cheat Sheet Seriesは対策の参照先である。CVEfixes、SAP Project KB、Big-Vul、PySecDB、CyberSecEval、OWASP Juice Shop、OWASP WebGoatも台帳で用途と利用条件を管理する。正解として採用する際は、対象の弱点、コードの版、ラベルの根拠および利用条件を確認する必要がある。 <a class="paper-cite" href="#ref-rebuild">[8]</a> <a class="paper-cite" href="#ref-db">[9]</a> <a class="paper-cite" href="#ref-protocol">[14]</a></p>
           </section>
 
           <section class="paper-section" id="future-work" aria-labelledby="future-title">
             <h2 id="future-title">8. 今後の課題</h2>
             <p>8つの役割を接続する更新運用を試行し、対象となる公開情報の割合、更新候補の登録から承認・配布までの時間、固定した確認セットでの回帰を測定する。導入先のCIでは、指摘のうち対応が必要と判断された割合と、未検査の件数・理由を記録する。</p>
+            <p>静的検査は、OWASP Benchmark以外の評価候補で利用条件とラベルを確認できたものを使い、同じ採点方法で測定する。同じ入力を既存の静的解析ツールでも検査し、結果を並べて比較する。</p>
             <p>AIレビューは、アクセスを制限した評価データで、静的検査に対する追加所見の妥当性と根拠を評価する。L1・L2は方針の適用と権限設定の動作、L5は承認・例外の記録を確認する。これらはL3の検出率とは別に検証する。 <a class="paper-cite" href="#ref-protocol">[14]</a></p>
             <h3 id="languages">8.1 追加を検討する言語</h3>
             <p>言語を追加するには、静的検査器が扱える構文とルールを定め、弱点ごとに根拠のある陽性・陰性ケースを揃え、同じ採点方法で結果を測る必要がある。アドバイザリが存在する環境でも、ソースコードを検査できることや性能が確認済みであることは別に検証する。</p>
@@ -205,6 +210,7 @@
 
           <section class="paper-section paper-references" id="references" aria-labelledby="references-title">
             <h2 id="references-title">参考文献</h2>
+            <p>[7]〜[9]、[13]、[14]はプロジェクト内部の資料である。[8]、[9]、[13]、[14]の原本は非公開のリポジトリにあり、本稿の数値は著者がそこから転記した。第三者が原本を照合できる形での公開は今後の課題である。</p>
             <ol>
               <li id="ref-ssdf">Souppaya, M., Scarfone, K., and Dodson, D. <cite>Secure Software Development Framework (SSDF) Version 1.1: Recommendations for Mitigating the Risk of Software Vulnerabilities</cite>. NIST SP 800-218, 2022. <a href="https://doi.org/10.6028/NIST.SP.800-218">doi:10.6028/NIST.SP.800-218</a></li>
               <li id="ref-cvefixes">Bhandari, G., Naseer, A., and Moonen, L. CVEfixes: Automated Collection of Vulnerabilities and Their Fixes from Open-Source Software. <cite>Proceedings of PROMISE</cite>, 2021. <a href="https://doi.org/10.1145/3475960.3475985">doi:10.1145/3475960.3475985</a></li>
@@ -213,13 +219,13 @@
               <li id="ref-primevul">Ding, Y., et al. Vulnerability Detection with Code Language Models: How Far Are We? 2024. <a href="https://arxiv.org/abs/2403.18624">arXiv:2403.18624</a></li>
               <li id="ref-cyberseceval">Bhatt, M., et al. Purple Llama CyberSecEval: A Benchmark for Evaluating the Cybersecurity Risks of Large Language Models. 2023. <a href="https://ai.meta.com/research/publications/purple-llama-cyberseceval-a-benchmark-for-evaluating-the-cybersecurity-risks-of-large-language-models/">Meta AI Research</a></li>
               <li id="ref-prototypes">Guardrail Lab. <cite>初期ZIP検査デモ</cite>および<cite>L1〜L5の設計</cite>。プロジェクト資料。 <a href="https://guardrail-zip-lab-arai.glowingladle8.chatgpt.site/">ZIP検査デモ</a>・<a href="https://guardrail-l1-l2-arai.glowingladle8.chatgpt.site/">設計解説</a></li>
-              <li id="ref-rebuild">Guardrail Lab. <cite>GitHub上で管理する脆弱性情報DB</cite>。初回版、2026年。 <a href="https://github.com/guardrail-labo/guardrail-lab-site/blob/4e4f12d9ffea682e2d716aab1a5846be152c531b/research.html#ref-rebuild">初回生成の公開要約</a></li>
-              <li id="ref-db">Guardrail Lab. <cite>AI駆動開発ガードレール向け脆弱性データベース</cite>。2026-11-22.1、2026年。 <a href="https://github.com/guardrail-labo/guardrail-lab-site/blob/4e4f12d9ffea682e2d716aab1a5846be152c531b/research.html#ref-db">データベースの公開要約</a></li>
+              <li id="ref-rebuild">Guardrail Lab. <cite>GitHub上で管理する脆弱性情報DB</cite>。初回版、2026年12月7日生成。非公開リポジトリで管理。スナップショット 47723857115-1（GitHub Actions 実行 47723857115）、SQLiteファイルのSHA-256 <code>f53619adffe21c2a711b33b3f605492d85d5efebca9ea1903136736aed952d7f</code>。情報源別の件数は<a href="#sources">4.1節</a>に転記した。</li>
+              <li id="ref-db">Guardrail Lab. <cite>AI駆動開発ガードレール向け脆弱性データベース</cite>。固定版 2026-11-22.1、2026年。非公開リポジトリで管理。[8]が継承した原票の元資料。</li>
               <li id="ref-benchmark-java">OWASP Foundation. <cite>OWASP Benchmark for Java</cite>, version 1.2. <a href="https://github.com/OWASP-Benchmark/BenchmarkJava/tree/10dfcc54ad02dcfcb358b0ba4a0fef8c919a6d17">評価に使用した版</a></li>
               <li id="ref-benchmark-python">OWASP Foundation. <cite>OWASP Benchmark for Python</cite>, version 0.1. <a href="https://github.com/OWASP-Benchmark/BenchmarkPython/tree/f1291485808b66e20ddb6b01b10dc71b3df8c8ba">評価に使用した版</a></li>
               <li id="ref-ci">Guardrail Lab. <cite>Guardrail Labを自社で再現するためのガイド</cite>。プロジェクト資料、2026年。 <a href="./implementation-guide.md">導入ガイド</a></li>
-              <li id="ref-evaluation">Guardrail Lab. <cite>Guardrail Lab v2.1 反復改善レポート</cite>。プロジェクト評価報告、2026年。 <a href="https://github.com/guardrail-labo/guardrail-lab-site/blob/4e4f12d9ffea682e2d716aab1a5846be152c531b/research.html#results">評価結果の公開要約</a></li>
-              <li id="ref-protocol">Guardrail Lab. <cite>評価プロトコル</cite>。2026-11-22.1、2026年。 <a href="https://github.com/guardrail-labo/guardrail-lab-site/blob/4e4f12d9ffea682e2d716aab1a5846be152c531b/research.html#method">評価手順の公開要約</a></li>
+              <li id="ref-evaluation">Guardrail Lab. <cite>Guardrail Lab v2.1 反復改善レポート</cite>。プロジェクト評価報告、2026年11月24日測定。非公開リポジトリで管理。検査器の合成SHA-256 <code>079fe84dc10bbb80518565ec1f952bb84e28d6b837c849e989cdce6ac1692739</code>、確認セットのケース集合SHA-256 <code>ad8bbeac5059e552e1dfd76d41d952bdfa6e3b27014fd13fa635b3cb4eb03f59</code>。集計は<a href="#results">第6節</a>に転記した。</li>
+              <li id="ref-protocol">Guardrail Lab. <cite>評価プロトコル</cite>。2026-11-22.1、2026年。非公開リポジトリで管理。採点手順の要点は<a href="#results">6.2節</a>に転記した。</li>
               <li id="ref-kev">Cybersecurity and Infrastructure Security Agency. <cite>Known Exploited Vulnerabilities Catalog</cite>. <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">公式カタログ</a></li>
               <li id="ref-pypa">Python Packaging Authority. <cite>Python Packaging Advisory Database</cite>. <a href="https://github.com/pypa/advisory-database">公式データベース</a></li>
               <li id="ref-go">The Go Authors. <cite>Go Vulnerability Database</cite>. <a href="https://vuln.go.dev/">公式データベース</a></li>
