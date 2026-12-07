@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Guardrail Labの多層ガードレール設計、公開脆弱性情報の収集、ガードレールの評価方法と言語拡張をまとめた技術レポート。">
-  <title>AI駆動開発の多層ガードレール設計と静的検査の評価｜Guardrail Lab</title>
+  <meta name="description" content="AI開発の多層ガードレールを対象に、L4のAIレビューと知識・評価の更新設計、L3静的検査で得た実測結果をまとめた技術レポート。">
+  <title>AI駆動開発の多層ガードレール — L4 AIレビューの設計とL3静的検査の評価｜Guardrail Lab</title>
   <link rel="stylesheet" href="./assets/style.css">
 </head>
 <body>
@@ -22,7 +22,8 @@
   <main id="main">
     <article class="paper" aria-labelledby="paper-title">
       <header class="shell paper-header">
-        <h1 id="paper-title">AI駆動開発の多層ガードレール<br>設計と静的検査の評価</h1>
+        <h1 id="paper-title">AI駆動開発の多層ガードレール</h1>
+        <p class="paper-deck">L4 AIレビューの設計とL3静的検査の評価</p>
         <p class="paper-meta">Guardrail Lab 技術レポート <span aria-hidden="true">·</span> <time datetime="2026-12-07">2026年12月7日</time></p>
       </header>
 
@@ -34,9 +35,10 @@
             <li><a href="#introduction">1. はじめに</a></li>
             <li><a href="#related-work">2. 関連研究</a></li>
             <li><a href="#architecture">3. アーキテクチャ</a></li>
+            <li><a href="#l4">3.1 L4の設計</a></li>
             <li><a href="#method">4. 脆弱性更新</a></li>
             <li><a href="#implementation">5. 実装</a></li>
-            <li><a href="#results">6. 評価</a></li>
+            <li><a href="#results">6. L3静的検査の評価</a></li>
             <li><a href="#limitations">7. 考察</a></li>
             <li><a href="#future-work">8. 今後の課題</a></li>
             <li><a href="#references">参考文献</a></li>
@@ -46,7 +48,8 @@
         <div class="paper-content">
           <section class="paper-section paper-abstract" id="abstract" aria-labelledby="abstract-title">
             <h2 id="abstract-title">抄録</h2>
-            <p>本稿は、AIを用いたソフトウェア開発を対象に、開発方針、実行制御、静的検査、AIレビューおよび人による承認を組み合わせるガードレールを提案する。公開脆弱性情報を追跡し、検査ルールの改訂候補を評価・承認する手順を示す。初回のSQLiteデータベースは、新たに取得した16,243件と既存資料から継承した3,804件を合わせ、原票20,047件を保持する。静的検査器 v2.1 は公開確認セット1,181件で検出率96.18%（529/550）、誤検知率9.67%（61/631）を記録した。公開データにおける静的検査の成績であり、8つのエージェント役割による継続運用は設計段階にある。 <a class="paper-cite" href="#ref-rebuild">[8]</a> <a class="paper-cite" href="#ref-evaluation">[13]</a></p>
+            <p>本稿は、AI駆動開発における多層ガードレールを提案する。L4では、変更内容を根拠付きでレビューし、その知識と品質を継続的に見直す仕組みを設計する。公開脆弱性情報の収集、評価ケースの整備、レビューと採点を8つの役割に分ける構想であり、継続運用と実モデルによる性能評価は未実施である。初回のSQLiteデータベースは原票20,047件を保持する。 <a class="paper-cite" href="#ref-rebuild">[8]</a></p>
+            <p>実測したのはL3の静的検査である。検査器 v2.1 は公開確認セット1,181件で検出率96.18%（529/550）、誤検知率9.67%（61/631）を記録した。 <a class="paper-cite" href="#ref-evaluation">[13]</a></p>
           </section>
 
           <section class="paper-section" id="introduction" aria-labelledby="introduction-title">
@@ -66,19 +69,24 @@
             <h2 id="architecture-title">3. アーキテクチャ</h2>
             <p>開発チームが方針と実行権限を設定し、変更内容に対する機械検査とレビューの所見を承認者へ渡す。検査器の版や変更のリビジョンを記録し、同一条件で結果を再確認できるようにする。表1は各層の責務と本プロジェクトでの状態を示す。 <a class="paper-cite" href="#ref-prototypes">[7]</a></p>
             <div class="table-wrap">
-              <table>
+              <table class="architecture-table">
                 <caption>表1. 多層ガードレールの構成と実装状況</caption>
                 <thead><tr><th scope="col">層</th><th scope="col">役割</th><th scope="col">主要な手段</th><th scope="col">状態</th></tr></thead>
                 <tbody>
                   <tr><th scope="row">L1</th><td>開発方針</td><td>作業規則と完了条件を <code>AGENTS.md</code> や <code>CLAUDE.md</code> に記述する。</td><td><span class="badge badge--design">設計中</span></td></tr>
                   <tr><th scope="row">L2</th><td>実行制御</td><td>権限設定とサンドボックスで、ファイル、ネットワーク、コマンドへの操作を制御する。</td><td><span class="badge badge--design">設計中</span></td></tr>
                   <tr><th scope="row">L3</th><td>静的検査</td><td>版を固定した共通CLIで検査し、所見と検査対象を記録する。</td><td><span class="badge badge--implemented">実装済み</span></td></tr>
-                  <tr><th scope="row">L4</th><td>AIレビュー</td><td>仕様とL3の所見を基に、根拠を添えたレビューを生成する。</td><td><span class="badge badge--design">設計中</span></td></tr>
+                  <tr><th scope="row">L4</th><td>AIレビュー</td><td>変更差分、仕様、L3の所見、確認済みの脆弱性知識を照合し、問題と確認すべき点をL5へ渡す。<a href="#l4">評価と更新の流れ</a>でレビューの品質を見直す。</td><td><span class="badge badge--design">設計中</span></td></tr>
                   <tr><th scope="row">L5</th><td>人による承認</td><td>承認者が所見と例外を確認し、マージや例外の判断を記録する。</td><td><span class="badge badge--planned">計画中</span></td></tr>
                 </tbody>
               </table>
             </div>
-            <p>継続的インテグレーション（CI）で変更を検査する際は、承認済みの検査器を選択する。公開情報の収集、評価セットの管理および検査器の改訂は、検査基盤の更新処理が担う。</p>
+            <h3 id="l4">3.1 L4の設計</h3>
+            <ul>
+              <li><strong>変更ごとのレビュー</strong>。変更差分と仕様を読み、L3の指摘や未検査範囲を、参照が許可された脆弱性知識と照合する。問題の根拠、修正の観点、判断に不足する情報を記録し、L5の承認者へ渡す。</li>
+              <li><strong>レビューの品質を見直す評価・更新</strong>。<a href="#roles">8つの役割</a>で公開情報と評価ケースを整備する。正解を伏せたケースでレビューし、採点側で結果を比較する。人が評価を確認し、承認した知識やルールを次のレビューと静的検査に反映する設計である。</li>
+            </ul>
+            <p>CIでは承認済みの版を使う。情報収集、採点、版の更新は、個々の変更を確認するレビューから分けて行う。</p>
           </section>
 
           <section class="paper-section" id="method" aria-labelledby="method-title">
@@ -116,7 +124,7 @@
               <p>評価への採用には、ラベルの根拠、修正との対応付け、元コードの利用条件を確認する。PySecDBは再配布の許諾が必要なため、台帳には出典を記録している。</p>
             </details>
 
-            <h3 id="roles">4.2 更新と評価を担う8つの役割</h3>
+            <h3 id="roles">4.2 L3とL4の改善を支える8つの役割</h3>
             <p>収集から評価までの判断と成果物を追跡できるよう、以下の分担を設計している。検査ルールの改訂案は、改善に使用したケースから分けた確認セットで現行版と比較する。 <a class="paper-cite" href="#ref-protocol">[14]</a></p>
             <ol class="role-list">
               <li><strong>情報収集</strong>。公開アドバイザリの出典、版、公開・更新日時を記録する。</li>
@@ -135,15 +143,15 @@
             <h2 id="implementation-title">5. 実装</h2>
             <h3>5.1 静的検査とCI</h3>
             <p>ブラウザのZIP検査と静的検査器を実装した。CIでは共通CLIを呼び出し、指摘、検査対象および検査の終了状態を記録する。GitHub Actions、GitLab CI/CD、AWS CodeBuild向けの初期テンプレートを用意した。実際のマージやビルドの扱いは、導入先での検証と承認を経て設定する。 <a class="paper-cite" href="#ref-prototypes">[7]</a> <a class="paper-cite" href="#ref-ci">[12]</a></p>
-            <h3>5.2 データベースとAIレビュー</h3>
-            <p>公開情報のSQLiteデータベースの初回版をGitHub Actionsで生成した。入力の版、生成時のコミット、件数およびファイルのハッシュを保存する。AIレビューは接続アダプターを模擬応答で確認した段階であり、実モデルによる性能評価は今後の課題である。 <a class="paper-cite" href="#ref-rebuild">[8]</a> <a class="paper-cite" href="#ref-evaluation">[13]</a></p>
+            <h3>5.2 評価・更新の基盤とL4の試作</h3>
+            <p>評価・更新の基盤として、公開脆弱性情報のSQLiteデータベースの初回版をGitHub Actionsで生成した。L4は接続アダプターを模擬応答で確認した段階である。知識を使った変更レビューや、8つの役割をつないだ継続運用は今後の検証対象である。 <a class="paper-cite" href="#ref-rebuild">[8]</a> <a class="paper-cite" href="#ref-evaluation">[13]</a></p>
           </section>
 
           <section class="paper-section" id="results" aria-labelledby="results-title">
-            <h2 id="results-title">6. 評価</h2>
+            <h2 id="results-title">6. L3静的検査の評価</h2>
             <h3>6.1 現段階の研究対象</h3>
             <p>現段階ではJavaとPythonを研究対象とし、L3の共通CLIを試作している。既存評価では、OWASP Benchmarkの公開データ3,970件を、改善用2,789件と確認用1,181件に分けた。類似したコードが両方に入るのを抑えるため、構文トークンを正規化して作ったグループを単位として分割した。確認用セットの採点は、検査器の版を固定した後に一度実施した。 <a class="paper-cite" href="#ref-benchmark-java">[10]</a> <a class="paper-cite" href="#ref-benchmark-python">[11]</a> <a class="paper-cite" href="#ref-evaluation">[13]</a></p>
-            <h3>6.2 ガードレールの評価手順</h3>
+            <h3>6.2 静的検査の評価手順</h3>
             <ol>
               <li><strong>入力と正解を分離する。</strong> 検査器にはソースコードと言語を渡す。採点側は、ケースID、対象の弱点分類（CWE）、提供元の正解ラベル、出典、コードのハッシュを保持する。ソースコードはテキストとして解析する。</li>
               <li><strong>所見を採点する。</strong> 指定されたCWEを指摘したかを正解と照合し、正しい検出、見逃し、誤検知、正しい陰性判定を集計する。検出率は陽性件数、誤検知率は陰性件数を分母とする。分母が0なら未測定とし、解析失敗は未採点として別に記録する。</li>

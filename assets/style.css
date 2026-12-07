@@ -107,6 +107,7 @@ code { font: .9em ui-monospace, monospace; overflow-wrap: anywhere; }
 .paper-header h1 { max-width: 64rem; font-weight: 800; font-size: clamp(2rem, 4.3vw, 3.65rem); letter-spacing: -.045em; }
 .paper-header p:not(.eyebrow, .section-label) { max-width: 52rem; }
 .paper-header h1 + p, .paper-deck, .paper-meta, .paper-metadata { margin-top: .85rem; color: var(--muted); }
+.paper-header .paper-deck { color: var(--ink); font-size: clamp(1.08rem, 2.2vw, 1.55rem); font-weight: 700; }
 .paper-layout { display: grid; grid-template-columns: minmax(9.5rem, .25fr) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 3.5rem); padding-top: clamp(1.5rem, 3.5vw, 3rem); }
 .paper-toc { align-self: start; position: sticky; top: 1.25rem; max-height: calc(100vh - 2.5rem); overflow: auto; border-left: 1px solid var(--line); padding-left: .9rem; }
 .paper-toc ol, .paper-toc ul { padding-left: 1.15rem; margin-block: .55rem 0; font-size: .85rem; }
@@ -126,6 +127,7 @@ table { width: 100%; border-collapse: collapse; margin-block: 1rem; font-size: .
 th, td { padding: .65rem .72rem; border-bottom: 1px solid var(--line); vertical-align: top; overflow-wrap: anywhere; }
 thead th { background: var(--wash); color: var(--ink); font-weight: 700; }
 tbody th { font-weight: 600; }
+.architecture-table th:first-child { white-space: nowrap; }
 caption { caption-side: top; color: var(--ink); font-weight: 700; padding-bottom: .6rem; text-align: left; }
 .table-note, .paper-note { color: var(--muted); font-size: .86rem; }
 .source-details { margin-top: 1rem; padding: .75rem 1rem; border: 1px solid var(--line); border-radius: .25rem; }
