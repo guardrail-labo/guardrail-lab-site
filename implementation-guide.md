@@ -60,3 +60,7 @@ Guardrail Labは研究段階の試作です。検査できる言語、ルール�
 評価に使った静的検査器を呼び出す共通CLIと、3つのCIテンプレート（GitHub Actions、GitLab CI/CD、AWS CodeBuild）を試作しました。テンプレートが呼び出すコマンドは変数を模擬したローカル環境で確認しており、各CIサービス上では未実行です。公開アドバイザリのSQLite索引はGitHub Actionsで初回版を生成しています。8つのエージェント役割による継続運用と自社環境でのレビュー性能は、導入先で別に検証する設計です。
 
 評価の出典・対象と更新サイクルの詳細は[技術レポート](./report.html)を参照してください。
+
+## ライセンス
+
+このガイドは [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja) で利用できます。出典として「Guardrail Lab」を示せば、複製、改変、再配布ができます。

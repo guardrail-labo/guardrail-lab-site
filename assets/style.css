@@ -104,6 +104,7 @@ code { font: .9em ui-monospace, monospace; overflow-wrap: anywhere; }
 .layer-copy p, .layer-item p { margin-top: .28rem; color: var(--muted); font-size: .9rem; }
 .site-footer { background: var(--canvas); padding-block: 1.4rem; }
 .site-footer p { color: var(--muted); font-size: .84rem; }
+.site-footer .license-note { margin-top: .9rem; }
 
 .paper { padding-bottom: 3.5rem; }
 .paper-header { padding-block: clamp(2.5rem, 5vw, 4.5rem); background: var(--canvas); border-bottom: 1px solid var(--line); }
