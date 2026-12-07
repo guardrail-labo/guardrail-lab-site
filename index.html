@@ -83,23 +83,23 @@
         <ol class="layer-list">
           <li class="layer-item">
             <span class="layer-id">L1</span>
-            <div class="layer-copy"><h3>開発方針</h3><p>AIに守ってほしいルールと作業の完了条件を決めます。<code>AGENTS.md</code> や <code>CLAUDE.md</code> など、使うツールが読める設定に反映します。</p></div>
+            <div class="layer-copy"><h3>開発方針 <span class="badge badge--design">設計中</span></h3><p>AIに守ってほしいルールと作業の完了条件を決めます。<code>AGENTS.md</code> や <code>CLAUDE.md</code> など、使うツールが読める設定に反映します。</p></div>
           </li>
           <li class="layer-item">
             <span class="layer-id">L2</span>
-            <div class="layer-copy"><h3>実行制御</h3><p>ファイル、コマンド、ネットワークの操作範囲を、権限設定やサンドボックスで制御します。</p></div>
+            <div class="layer-copy"><h3>実行制御 <span class="badge badge--design">設計中</span></h3><p>ファイル、コマンド、ネットワークの操作範囲を、権限設定やサンドボックスで制御します。</p></div>
           </li>
           <li class="layer-item">
             <span class="layer-id">L3</span>
-            <div class="layer-copy"><h3>静的検査</h3><p>共通CLIでソースコードを実行せずに調べます。指摘、検査できた範囲、未検査の理由をCIの結果に残します。</p></div>
+            <div class="layer-copy"><h3>静的検査 <span class="badge badge--implemented">実装済み</span></h3><p>共通CLIでソースコードを実行せずに調べます。指摘、検査できた範囲、未検査の理由をレポートに記録します。</p></div>
           </li>
           <li class="layer-item">
             <span class="layer-id">L4</span>
-            <div class="layer-copy"><h3>AIレビュー</h3><p>変更差分、仕様、L3の結果と確認済みの脆弱性知識を使い、問題の根拠と確認すべき点を人に渡す設計です。レビューで使う知識と評価の更新については、<a href="./report.html#l4">L4の設計</a>にまとめています。</p></div>
+            <div class="layer-copy"><h3>AIレビュー <span class="badge badge--design">設計中</span></h3><p>変更差分、仕様、L3の結果と確認済みの脆弱性知識を使い、確認すべき点を根拠と共に人へ渡す設計です。Guardrail LabのL4アダプターは単体レビューを測定済みで、共通CLI・CIテンプレートへの組み込みは未実施です。<a href="./report.html#l4">L4の設計を読む</a></p></div>
           </li>
           <li class="layer-item">
             <span class="layer-id">L5</span>
-            <div class="layer-copy"><h3>人の承認</h3><p>担当者が指摘と未検査範囲を確認し、マージや例外を承認します。あとから判断を見直せるように根拠を残します。</p></div>
+            <div class="layer-copy"><h3>人の承認 <span class="badge badge--planned">計画中</span></h3><p>担当者が指摘と未検査範囲を確認し、マージや例外を承認します。あとから判断を見直せるように根拠を残します。</p></div>
           </li>
         </ol>
       </div>
@@ -111,13 +111,23 @@
           <h2 id="research-title">試して分かったこと</h2>
           <p>公開ベンチマークで検査結果を測り、公開アドバイザリを追って検査を更新できる設計を検討しています。</p>
         </div>
-        <dl class="metric-grid" aria-label="静的検査器 v2.1の公開確認セットの結果">
+        <dl class="metric-grid" id="evaluation" aria-label="静的検査器 v2.1の公開確認セットの結果">
           <div class="metric"><dt>検出率</dt><dd><strong>96.18%</strong><span>陽性550件中529件を検出</span></dd></div>
           <div class="metric"><dt>誤検知率</dt><dd><strong>9.67%</strong><span>陰性631件中61件を誤検知</span></dd></div>
           <div class="metric"><dt>公開確認セット</dt><dd><strong>1,181<span class="metric-unit">件</span></strong><span>静的検査の評価に使用</span></dd></div>
         </dl>
-        <div class="research-grid" id="evaluation">
-          <div><h3>測定した範囲</h3><p>静的検査器 v2.1 の過去の測定です。公開データ3,970件のうち1,181件を確認に用いました。改善に使った2,789件でも検出率95.67%、誤検知率10.80%とほぼ同じ値で、確認用の1,181件も同じ公開ベンチマークの問題です。試作に同梱したデモ用ZIPでは、用意した問題3箇所のうち1箇所だけを検出しました。L4のAIレビューは、同じ確認セットから抽出した200件で初回の測定を1回行い、結果と制約を<a href="./report.html#l4-measurement">研究レポート</a>に記載しました。自社コードや未知の弱点への検出性能は別に検証する必要があります。</p></div>
+        <p class="evaluation-note">上の数値はL3の静的検査器 v2.1を公開ベンチマークで測定した結果です。自社コードでの性能は別途検証が必要です。<a href="./report.html#results">L3の評価を読む</a></p>
+        <div class="research-grid">
+          <article>
+            <h3>L4を公開ベンチマークで測定</h3>
+            <p>正解ラベルのある公開ベンチマーク（OWASP Benchmark）の確認セットから200件を抽出し、1ファイルずつ言語とコードを渡してレビューしました。L3が見逃した3件をL4がすべて指摘しました。</p>
+            <p>CIを使わずに行った1回の測定で、ばらつきは未確認です。モデルが学習時に同じ問題を見た可能性があり、1件は出力上限で未採点です。別種のコードでの性能は、この測定からは分かりません。<a href="./report.html#l4-measurement">単体測定の詳細を読む</a></p>
+          </article>
+          <article>
+            <h3>別プロジェクトのPRでの利用事例</h3>
+            <p>2026年12月7日時点の全70件のプルリクエスト（PR）のうち、同じコミットでL3の合格とL4の合否を確認できたのは56件でした。その56件のうち6件で、L4がマージ前の修正を少なくとも一度求めました。</p>
+            <p>指摘が実際の脆弱性だったか、L3の検査対象だったかは個別に確認していません。正解ラベルがないため、検出率と誤検知率は算出できません。<a href="./report.html#l4-case">PRでの利用事例を読む</a></p>
+          </article>
           <div><h3>公開アドバイザリの収集</h3><p>25の情報源を台帳に記録しました。再構築版の原票20,047件は、新規取得16,243件と旧版からの引き継ぎ3,804件です。同じ脆弱性を参照する複数の原票も含まれます。</p></div>
           <div><h3>検査とレビューの更新</h3><p>情報収集からDB整備、ケース選定、レビュー、採点までを8つの役割に分け、L3の検査とL4のレビューの改善に使う構想です。継続運用は設計段階です。</p></div>
         </div>
@@ -129,16 +139,16 @@
       <div class="shell">
         <div class="section-heading split" id="ci">
           <h2 id="foundation-title">試している仕組み</h2>
-          <p>L3の検査をCIに組み込むところから検証を進めています。実装の構成と、自社で同じ考え方を試すための手順をガイドにまとめました。</p>
+          <p>L3の共通CLIとCIテンプレートを用意しました。自社の環境で同じ考え方を試す手順はガイドにまとめています。</p>
         </div>
         <div class="foundation-grid">
           <article class="foundation-card">
             <h3>共通の検査CLI</h3>
-            <p>評価に使った静的検査器 v2.1 を、ディレクトリに対して同じコマンドで実行する試作です。指摘、検査できたファイル、検査できなかったファイルと理由、終了判定を1つのレポートに出します。現段階の研究対象と追加候補は<a href="./report.html#languages">研究レポート</a>にまとめています。</p>
+            <p><code>guardrail-scan</code> は、評価に使った静的検査器 v2.1 をディレクトリに対して実行するコマンドです。指摘、検査できたファイル、検査できなかったファイルと理由、終了判定を1つのレポートに出します。現段階の研究対象と追加候補は<a href="./report.html#languages">研究レポート</a>にまとめています。</p>
           </article>
           <article class="foundation-card">
             <h3>3つのCIテンプレート</h3>
-            <p>共通CLIを呼び出すGitHub Actions、GitLab CI/CD、AWS CodeBuild向けの初期構成を用意しました。各テンプレートが呼び出すコマンドはローカルで確認しました。3つのCIサービス上では未実行で、導入先で検証します。CLIとテンプレートのソースは非公開のリポジトリで管理しており、このサイトでは配布していません。</p>
+            <p>共通CLIを呼び出すGitHub Actions、GitLab CI/CD、AWS CodeBuild向けの初期構成を用意しました。コマンドは、環境変数を模擬するなどしてローカルで確認しました。各CIサービス上での実行は未確認です。CLIとテンプレートのソースは非公開のリポジトリで管理しており、このサイトでは配布していません。</p>
           </article>
           <article class="foundation-card">
             <h3>公開アドバイザリDB</h3>

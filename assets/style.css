@@ -76,10 +76,13 @@ code { font: .9em ui-monospace, monospace; overflow-wrap: anywhere; }
 .section-heading h2 + p, .section-heading > p:not(.section-label) { color: var(--muted); max-width: 44rem; }
 .section-heading:not(.split) h2 + p { margin-top: .8rem; }
 .intro-points, .research-grid, .foundation-grid, .onboarding-list, .metric-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .9rem; }
+.research-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .intro-points { list-style: none; margin: 0; padding: 0; }
 .intro-points > *, .research-grid > *, .foundation-card, .onboarding-list > *, .metric { background: var(--paper); border: 1px solid var(--line); border-radius: .3rem; padding: clamp(1rem, 2.2vw, 1.5rem); }
 .intro-points h3, .research-grid h3, .foundation-card h3, .onboarding-list h3 { margin-bottom: .6rem; font-size: 1.16rem; }
 .intro-points p, .research-grid p, .foundation-card p, .onboarding-list p, .onboarding-notice p { color: var(--muted); font-size: .94rem; }
+.research-grid p + p { margin-top: .55rem; }
+.evaluation-note { margin-bottom: 1rem; color: var(--muted); font-size: .94rem; }
 .foundation-card ul { padding-left: 1.25rem; margin: .6rem 0 0; }
 .metric-grid { margin-block: 1rem; }
 .metric { border-top: 3px solid var(--accent); }
@@ -101,6 +104,7 @@ code { font: .9em ui-monospace, monospace; overflow-wrap: anywhere; }
 .layer-item:not(:last-child)::after { content: ""; position: absolute; bottom: -.53rem; left: 3.2rem; width: 1px; height: .53rem; background: var(--accent); }
 .layer-id { min-height: 2.75rem; width: 3.55rem; display: grid; place-items: center; border-radius: .22rem; color: var(--accent-dark); background: var(--wash); font-size: 1.12rem; font-weight: 800; font-variant-numeric: tabular-nums; }
 .layer-copy h3, .layer-item h3 { font-size: 1.14rem; }
+.layer-copy h3 { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .65rem; }
 .layer-copy p, .layer-item p { margin-top: .28rem; color: var(--muted); font-size: .9rem; }
 .site-footer { background: var(--canvas); padding-block: 1.4rem; }
 .site-footer p { color: var(--muted); font-size: .84rem; }
@@ -147,7 +151,7 @@ caption { caption-side: top; color: var(--ink); font-weight: 700; padding-bottom
 
 @media (max-width: 800px) {
   .hero-grid, .section-heading.split, .paper-layout { grid-template-columns: 1fr; }
-  .intro-points, .research-grid, .foundation-grid, .onboarding-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .intro-points, .foundation-grid, .onboarding-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .paper-toc { position: static; max-height: none; border-left: 0; border-bottom: 1px solid var(--line); padding: 0 0 1rem; }
   .paper-toc ol, .paper-toc ul { columns: 2; }
 }
