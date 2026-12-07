@@ -127,6 +127,9 @@ thead th { background: var(--wash); color: var(--ink); font-weight: 700; }
 tbody th { font-weight: 600; }
 caption { caption-side: top; color: var(--ink); font-weight: 700; padding-bottom: .6rem; text-align: left; }
 .table-note, .paper-note { color: var(--muted); font-size: .86rem; }
+.source-details { margin-top: 1rem; padding: .75rem 1rem; border: 1px solid var(--line); border-radius: .25rem; }
+.source-details summary { cursor: pointer; color: var(--accent-dark); font-weight: 700; }
+.source-details summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
 .badge { display: inline-block; white-space: nowrap; font-size: .8rem; font-weight: 700; line-height: 1.4; padding: .25rem .55rem; border: 1px solid transparent; border-radius: .25rem; }
 .badge--implemented { background: #dcf3ec; color: #095951; border-color: #b7ddd1; }
 .badge--design { background: #fff3d7; color: #76480e; border-color: #edd3a4; }

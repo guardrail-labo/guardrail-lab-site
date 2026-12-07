@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Guardrail Labの多層ガードレール設計、公開脆弱性情報の更新、Java・Python静的検査の評価をまとめた技術レポート。">
+  <meta name="description" content="Guardrail Labの多層ガードレール設計、公開脆弱性情報の収集、ガードレールの評価方法と言語拡張をまとめた技術レポート。">
   <title>AI駆動開発の多層ガードレール設計と静的検査の評価｜Guardrail Lab</title>
   <link rel="stylesheet" href="./assets/style.css">
 </head>
@@ -46,20 +46,20 @@
         <div class="paper-content">
           <section class="paper-section paper-abstract" id="abstract" aria-labelledby="abstract-title">
             <h2 id="abstract-title">抄録</h2>
-            <p>本稿は、AIを用いたソフトウェア開発を対象に、開発方針、実行制御、静的検査、AIレビューおよび人による承認を組み合わせるガードレールを提案する。公開脆弱性情報を追跡し、検査ルールの改訂候補を評価・承認する手順を示す。初回のSQLiteデータベースは、4つの公開情報源から取得した16,243件と既存資料から継承した3,804件を合わせ、原票20,047件を保持する。既存の静的検査器 v2.1 はJava・Pythonの公開確認セット1,181件で検出率96.18%（529/550）、誤検知率9.67%（61/631）を記録した。公開データにおける静的検査の成績であり、8つのエージェント役割による継続運用は設計段階にある。 <a class="paper-cite" href="#ref-rebuild">[8]</a> <a class="paper-cite" href="#ref-evaluation">[13]</a></p>
+            <p>本稿は、AIを用いたソフトウェア開発を対象に、開発方針、実行制御、静的検査、AIレビューおよび人による承認を組み合わせるガードレールを提案する。公開脆弱性情報を追跡し、検査ルールの改訂候補を評価・承認する手順を示す。初回のSQLiteデータベースは、新たに取得した16,243件と既存資料から継承した3,804件を合わせ、原票20,047件を保持する。静的検査器 v2.1 は公開確認セット1,181件で検出率96.18%（529/550）、誤検知率9.67%（61/631）を記録した。公開データにおける静的検査の成績であり、8つのエージェント役割による継続運用は設計段階にある。 <a class="paper-cite" href="#ref-rebuild">[8]</a> <a class="paper-cite" href="#ref-evaluation">[13]</a></p>
           </section>
 
           <section class="paper-section" id="introduction" aria-labelledby="introduction-title">
             <h2 id="introduction-title">1. はじめに</h2>
             <p>AIが変更を提案する開発では、開発規約の伝達、実行時の権限、変更内容の検査、承認の根拠を各工程で定義する必要がある。NISTのSecure Software Development Framework（SSDF）は、開発組織の準備、ソフトウェアの保護、安全な開発、脆弱性への対応を一連の実践としている。Guardrail Labは、この観点をAI駆動開発の工程へ適用し、変更時の検査と、検査自体の更新という二つの処理を設計する。 <a class="paper-cite" href="#ref-ssdf">[1]</a> <a class="paper-cite" href="#ref-prototypes">[7]</a></p>
-            <p>本稿の対象は、各工程における責務、公開情報の取り扱い、初期実装、および既存の静的検査結果である。性能評価の対象言語はJavaとPythonである。</p>
+            <p>本稿の対象は、各工程における責務、公開情報の取り扱い、初期実装、および静的検査の評価方法と結果である。</p>
           </section>
 
           <section class="paper-section" id="related-work" aria-labelledby="related-title">
             <h2 id="related-title">2. 関連研究</h2>
             <p>BhandariらのCVEfixesは、CVEに関連付けられた修正を収集し、コミット、ファイル、メソッド単位の情報を相互に参照できるようにした。Pontaらは、公開ソフトウェアの脆弱性と修正コミットの対応を人手で確認したデータセットを示した。FanらのBig-Vulは、C/C++のコード変更とCVEの要約を結び付けた。これらは修正の由来を追跡するための資料となる。個々の関数に静的検査のラベルを割り当てるには、対象のデータが表す単位、修正との関係、元コードの利用条件を確認する必要がある。 <a class="paper-cite" href="#ref-cvefixes">[2]</a> <a class="paper-cite" href="#ref-sap">[3]</a> <a class="paper-cite" href="#ref-bigvul">[4]</a></p>
             <p>DingらのPrimeVulは、コード言語モデルの脆弱性検出を評価し、データ品質と評価設定の影響を分析した。BhattらのCyberSecEvalは、大規模言語モデルによる安全でないコードの提案などを対象とする。本稿では、公開ベンチマークに基づく静的検査の成績と、将来検証するAIレビューの有用性を別々の評価項目とする。 <a class="paper-cite" href="#ref-primevul">[5]</a> <a class="paper-cite" href="#ref-cyberseceval">[6]</a></p>
-            <p>Guardrail Labの先行開発では、ブラウザ内のZIP静的検査、L1〜L5の役割設計、Java・Pythonの検査ルールと採点手順を整備した。本稿では、その実装と評価結果を基に、公開情報の更新を検査の改善へ反映する手順を記述する。 <a class="paper-cite" href="#ref-prototypes">[7]</a> <a class="paper-cite" href="#ref-evaluation">[13]</a></p>
+            <p>Guardrail Labの先行開発では、ブラウザ内のZIP静的検査、L1〜L5の役割設計、検査ルールと採点手順を整備した。本稿では、その実装と評価結果を基に、公開情報の更新を検査の改善へ反映する手順を記述する。 <a class="paper-cite" href="#ref-prototypes">[7]</a> <a class="paper-cite" href="#ref-evaluation">[13]</a></p>
           </section>
 
           <section class="paper-section" id="architecture" aria-labelledby="architecture-title">
@@ -83,22 +83,38 @@
 
           <section class="paper-section" id="method" aria-labelledby="method-title">
             <h2 id="method-title">4. 脆弱性更新</h2>
-            <h3 id="sources">4.1 公開情報の取得と管理</h3>
-            <p>公開・更新日時、識別子、別名、対象パッケージ、影響バージョンおよび出典を、取得時点とともに記録する。同じ脆弱性に複数の識別子が付く場合は、出典が明示する別名を用いて照合する。原票は情報源別の記録として保持するため、表2の件数には情報源をまたぐ重複が含まれ得る。 <a class="paper-cite" href="#ref-rebuild">[8]</a></p>
+            <h3 id="sources">4.1 脆弱性情報の収集元</h3>
+            <p>情報源台帳には25件を登録している。初回の更新処理では、取り込みと件数・整合性の検証を実装したCISA KEV、PyPA、Go、RustSecの4情報源から16,243件を取得した。CVE Program、NIST NVD、GitHub Advisory Database、OSS-FuzzおよびCISA KEVから過去に取得した記録については、評価用のデータと分離した知識用の3,804件を継承した。表2に示す初回データベースは、8情報源から得た個別記録（原票）20,047件で構成される。 <a class="paper-cite" href="#ref-rebuild">[8]</a> <a class="paper-cite" href="#ref-db">[9]</a></p>
             <div class="table-wrap">
               <table>
-                <caption>表2. 初回データベースの情報源から取得した原票</caption>
-                <thead><tr><th scope="col">情報源</th><th scope="col">用途</th><th scope="col">件数</th></tr></thead>
+                <caption>表2. 初回データベースの情報源別原票数</caption>
+                <thead><tr><th scope="col">情報源</th><th scope="col">用途</th><th scope="col">初回生成時に取得</th><th scope="col">既存資料から継承</th></tr></thead>
                 <tbody>
-                  <tr><th scope="row"><a href="#ref-kev">CISA KEV</a></th><td>悪用実績に基づく対応の優先順位付け</td><td>1,814</td></tr>
-                  <tr><th scope="row"><a href="#ref-pypa">PyPA Advisory Database</a></th><td>Pythonパッケージと影響バージョンの照合</td><td>7,943</td></tr>
-                  <tr><th scope="row"><a href="#ref-go">Go Vulnerability Database</a></th><td>Goモジュールと影響バージョンの照合</td><td>4,889</td></tr>
-                  <tr><th scope="row"><a href="#ref-rustsec">RustSec Advisory Database</a></th><td>Rustクレートと影響バージョンの照合</td><td>1,597</td></tr>
+                  <tr><th scope="row"><a href="#ref-kev">CISA KEV</a></th><td>悪用実績に基づく対応の優先順位付け</td><td>1,814</td><td>1,771</td></tr>
+                  <tr><th scope="row"><a href="#ref-pypa">PyPA Advisory Database</a></th><td>Pythonパッケージと影響バージョンの照合</td><td>7,943</td><td>0</td></tr>
+                  <tr><th scope="row"><a href="#ref-go">Go Vulnerability Database</a></th><td>Goモジュールと影響バージョンの照合</td><td>4,889</td><td>0</td></tr>
+                  <tr><th scope="row"><a href="#ref-rustsec">RustSec Advisory Database</a></th><td>Rustクレートと影響バージョンの照合</td><td>1,597</td><td>0</td></tr>
+                  <tr><th scope="row"><a href="https://www.cve.org/">CVE Program</a></th><td>脆弱性の識別子と公開情報</td><td>0</td><td>1,771</td></tr>
+                  <tr><th scope="row"><a href="https://nvd.nist.gov/">NIST NVD</a></th><td>重大度と弱点分類の補足</td><td>0</td><td>1</td></tr>
+                  <tr><th scope="row"><a href="https://github.com/advisories">GitHub Advisory Database</a></th><td>依存パッケージと影響バージョンの照合</td><td>0</td><td>260</td></tr>
+                  <tr><th scope="row"><a href="https://github.com/google/oss-fuzz-vulns">OSS-Fuzz Vulnerabilities</a></th><td>上流プロジェクトの公開脆弱性情報</td><td>0</td><td>1</td></tr>
                 </tbody>
-                <tfoot><tr><th scope="row" colspan="2">取得分の合計</th><td>16,243</td></tr></tfoot>
+                <tfoot><tr><th scope="row" colspan="2">小計</th><td>16,243</td><td>3,804</td></tr></tfoot>
               </table>
             </div>
-            <p>既存資料から継承した3,804件を含む総数は20,047件である。CVE Programの原票は識別子と公開情報の参照、NIST NVDは分類や重大度の補足、GitHub Advisory DatabaseとOSVは依存関係や別名の照合に用いる。台帳には、主要なアドバイザリと評価・知識資料を含む25の情報源が登録されている。掲載件数は初回生成時点の値である。 <a class="paper-cite" href="#ref-rebuild">[8]</a> <a class="paper-cite" href="#ref-db">[9]</a></p>
+            <p>データベースでは出典を保持し、識別子、別名、対象パッケージ、影響バージョンおよび更新日時を取得できた範囲で記録する。明示された別名により同じ脆弱性を照合できる。原票数には情報源間および取得時点間の重複が含まれ得る。</p>
+            <p>台帳の残る17件は、集約サービス、評価データ、弱点の分類、対策資料などである。追加候補11件のうちPyPA、Go、RustSecは表2の取得元に加え、ほかの8件は参照や利用条件の確認を目的に登録した。 <a class="paper-cite" href="#ref-rebuild">[8]</a> <a class="paper-cite" href="#ref-db">[9]</a></p>
+            <details class="source-details">
+              <summary>台帳の残り17情報源と用途を見る</summary>
+              <ul>
+                <li><strong>集約サービス</strong>。Open Source Vulnerabilities（OSV）。</li>
+                <li><strong>分類・対策・回帰の参照</strong>。MITRE CWE、OWASP Cheat Sheet Series、GitHub CodeQL。</li>
+                <li><strong>既存の公開評価に使用</strong>。OWASP Benchmarkの2スイート（BenchmarkJava、BenchmarkPython）。</li>
+                <li><strong>評価候補と関連研究</strong>。Vul4J、PrimeVul、NIST SARD／Juliet、SecurityEval、CVEfixes、SAP Project KB、Big-Vul、PySecDB、Meta CyberSecEval。</li>
+                <li><strong>教材の参照</strong>。OWASP Juice Shop、OWASP WebGoat。</li>
+              </ul>
+              <p>評価への採用には、ラベルの根拠、修正との対応付け、元コードの利用条件を確認する。PySecDBは再配布の許諾が必要なため、台帳には出典を記録している。</p>
+            </details>
 
             <h3 id="roles">4.2 更新と評価を担う8つの役割</h3>
             <p>収集から評価までの判断と成果物を追跡できるよう、以下の分担を設計している。検査ルールの改訂案は、改善に使用したケースから分けた確認セットで現行版と比較する。 <a class="paper-cite" href="#ref-protocol">[14]</a></p>
@@ -118,16 +134,23 @@
           <section class="paper-section" id="implementation" aria-labelledby="implementation-title">
             <h2 id="implementation-title">5. 実装</h2>
             <h3>5.1 静的検査とCI</h3>
-            <p>ブラウザのZIP検査とJava・Python向けの静的検査器を実装した。CIでは共通CLIを呼び出し、指摘、検査対象および検査の終了状態を記録する。GitHub Actions、GitLab CI/CD、AWS CodeBuild向けの初期テンプレートを用意した。実際のマージやビルドの扱いは、導入先での検証と承認を経て設定する。 <a class="paper-cite" href="#ref-prototypes">[7]</a> <a class="paper-cite" href="#ref-ci">[12]</a></p>
+            <p>ブラウザのZIP検査と静的検査器を実装した。CIでは共通CLIを呼び出し、指摘、検査対象および検査の終了状態を記録する。GitHub Actions、GitLab CI/CD、AWS CodeBuild向けの初期テンプレートを用意した。実際のマージやビルドの扱いは、導入先での検証と承認を経て設定する。 <a class="paper-cite" href="#ref-prototypes">[7]</a> <a class="paper-cite" href="#ref-ci">[12]</a></p>
             <h3>5.2 データベースとAIレビュー</h3>
             <p>公開情報のSQLiteデータベースの初回版をGitHub Actionsで生成した。入力の版、生成時のコミット、件数およびファイルのハッシュを保存する。AIレビューは接続アダプターを模擬応答で確認した段階であり、実モデルによる性能評価は今後の課題である。 <a class="paper-cite" href="#ref-rebuild">[8]</a> <a class="paper-cite" href="#ref-evaluation">[13]</a></p>
           </section>
 
           <section class="paper-section" id="results" aria-labelledby="results-title">
             <h2 id="results-title">6. 評価</h2>
-            <h3>6.1 対象と方法</h3>
-            <p>既存評価では、OWASP BenchmarkJavaおよびBenchmarkPythonの公開データ3,970件を、改善用2,789件と確認用1,181件に分けた。確認用の採点は、エンジンを固定した後に一度実施した。陽性・陰性の区別は、各ケースで評価の対象とした弱点についての公式ラベルによる。検査器はソースコードをテキストとして解析した。 <a class="paper-cite" href="#ref-benchmark-java">[10]</a> <a class="paper-cite" href="#ref-benchmark-python">[11]</a> <a class="paper-cite" href="#ref-evaluation">[13]</a></p>
-            <h3>6.2 結果</h3>
+            <h3>6.1 現段階の研究対象</h3>
+            <p>現段階ではJavaとPythonを研究対象とし、L3の共通CLIを試作している。既存評価では、OWASP Benchmarkの公開データ3,970件を、改善用2,789件と確認用1,181件に分けた。類似したコードが両方に入るのを抑えるため、構文トークンを正規化して作ったグループを単位として分割した。確認用セットの採点は、検査器の版を固定した後に一度実施した。 <a class="paper-cite" href="#ref-benchmark-java">[10]</a> <a class="paper-cite" href="#ref-benchmark-python">[11]</a> <a class="paper-cite" href="#ref-evaluation">[13]</a></p>
+            <h3>6.2 ガードレールの評価手順</h3>
+            <ol>
+              <li><strong>入力と正解を分離する。</strong> 検査器にはソースコードと言語を渡す。採点側は、ケースID、対象の弱点分類（CWE）、提供元の正解ラベル、出典、コードのハッシュを保持する。ソースコードはテキストとして解析する。</li>
+              <li><strong>所見を採点する。</strong> 指定されたCWEを指摘したかを正解と照合し、正しい検出、見逃し、誤検知、正しい陰性判定を集計する。検出率は陽性件数、誤検知率は陰性件数を分母とする。分母が0なら未測定とし、解析失敗は未採点として別に記録する。</li>
+              <li><strong>同じ条件で版を比較する。</strong> ケースの内容・正解ラベルと採点基準が一致する場合に、変更前後の検出・誤検知・未採点を比較する。検査器のハッシュ、評価データの識別情報、結果を保存し、改善や悪化を後から確認できるようにする。</li>
+            </ol>
+            <p>静的検査の実行、採点、版の比較は実装済みである。CI評価テンプレートは、検査器と採点器のテスト、固定した公開ケースの再実行、レポートの保存を行う。承認済みの比較基準がある場合、検出率の低下や誤検知率の上昇を回帰として判定する。定期実行は有効化しておらず、公開情報の収集やPRごとの検査とは別の処理として設計している。 <a class="paper-cite" href="#ref-evaluation">[13]</a> <a class="paper-cite" href="#ref-protocol">[14]</a></p>
+            <h3>6.3 結果</h3>
             <div class="table-wrap">
               <table>
                 <caption>表3. 静的検査器 v2.1 の公開確認セット（1,181件）</caption>
@@ -150,7 +173,21 @@
           <section class="paper-section" id="future-work" aria-labelledby="future-title">
             <h2 id="future-title">8. 今後の課題</h2>
             <p>8つの役割を接続する更新運用を試行し、対象となる公開情報の割合、更新候補の登録から承認・配布までの時間、固定した確認セットでの回帰を測定する。導入先のCIでは、指摘のうち対応が必要と判断された割合と、未検査の件数・理由を記録する。</p>
-            <p>AIレビューは、アクセスを制限した評価データで、静的検査に対する追加所見の妥当性と根拠を評価する。更新版を採用する条件と例外の承認者を事前に定め、検査の結果と承認の記録を後から参照できるようにする。 <a class="paper-cite" href="#ref-protocol">[14]</a></p>
+            <p>AIレビューは、アクセスを制限した評価データで、静的検査に対する追加所見の妥当性と根拠を評価する。L1・L2は方針の適用と権限設定の動作、L5は承認・例外の記録を確認する。これらはL3の検出率とは別に検証する。 <a class="paper-cite" href="#ref-protocol">[14]</a></p>
+            <h3 id="languages">8.1 追加を検討する言語</h3>
+            <p>言語を追加するには、静的検査器が扱える構文とルールを定め、弱点ごとに根拠のある陽性・陰性ケースを揃え、同じ採点方法で結果を測る必要がある。アドバイザリが存在する環境でも、ソースコードを検査できることや性能が確認済みであることは別に検証する。</p>
+            <div class="table-wrap">
+              <table>
+                <caption>表4. 言語・スクリプトの拡張候補</caption>
+                <thead><tr><th scope="col">候補</th><th scope="col">現状と確認すること</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">JavaScript／TypeScript、C／C++</th><td>既存エンジンに一部の静的ルールがある。言語別の評価セットとCLIでの検証を追加する候補である。</td></tr>
+                  <tr><th scope="row">Go、Rust</th><td>公開アドバイザリは参照できる。ソースの構文に対応する解析と採点用ケースを整備する候補である。</td></tr>
+                  <tr><th scope="row">PHP、Ruby、C#、Kotlin、Swift</th><td>利用されるフレームワーク、対象の弱点、評価に使えるデータを調査する候補である。</td></tr>
+                  <tr><th scope="row">Shell、SQL</th><td>スクリプトの構文と呼び出し時の文脈に合わせ、検査対象と判定条件を定義する候補である。</td></tr>
+                </tbody>
+              </table>
+            </div>
           </section>
 
           <section class="paper-section paper-references" id="references" aria-labelledby="references-title">
