@@ -19,7 +19,6 @@
         <a href="#research">研究と公開データ</a>
         <a href="#foundation">検査基盤</a>
         <a href="#try">自社で試す</a>
-        <a href="#join">参加する</a>
       </nav>
       <a class="header-link" href="https://github.com/guardrail-labo/guardrail-lab-site">GitHub <span aria-hidden="true">↗</span></a>
     </div>
@@ -142,6 +141,11 @@
           <h2 id="try-title">始め方</h2>
           <p>普段使っているAIに導入ガイドを渡すと、自社向けのL1〜L5の設定案を作るところから始められます。</p>
         </div>
+        <aside class="onboarding-notice" aria-labelledby="onboarding-notice-title">
+          <h3 id="onboarding-notice-title">試す前に知っておきたいこと</h3>
+          <p>Guardrail Labは研究段階の試作です。検査できる言語とルールは限られており、未対応の言語や検査できない範囲があります。新しい脆弱性情報の定期収集から、対応する検査ルールの追加・配布までを自動で行う仕組みは、まだ稼働していません。</p>
+          <p><strong>導入したことや、検査で指摘が出なかったことは、安全性の保証ではありません。</strong> 既存の検査と人によるレビューを併用し、未検査の範囲を確認したうえで、マージや本番利用を判断してください。</p>
+        </aside>
         <ol class="onboarding-list">
           <li><h3>導入ガイドをAIに渡す</h3><p>Markdownを添付するか、本文を貼ります。AIへの依頼文の例もガイドに載せています。</p></li>
           <li><h3>開発環境の前提を共有する</h3><p>共有できる範囲で、使う言語、開発ツール、CI、既存の制御、承認ルールを伝えます。</p></li>
@@ -151,15 +155,6 @@
       </div>
     </section>
 
-    <section class="section section-join" id="join" aria-labelledby="join-title">
-      <div class="shell join-panel">
-        <div>
-          <h2 id="join-title">試した結果を共有する</h2>
-          <p>環境に合わせるときに迷った点、ガイドの改善案、検証で見つけた課題があれば、公開GitHubリポジトリで共有してください。サイトと導入ガイドを管理しています。</p>
-        </div>
-        <a class="button button-primary" href="https://github.com/guardrail-labo/guardrail-lab-site/issues">GitHub Issuesで参加する <span aria-hidden="true">↗</span></a>
-      </div>
-    </section>
   </main>
 
   <footer class="site-footer">
