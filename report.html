@@ -42,6 +42,7 @@
             <li><a href="#l4-measurement">6.4 L4の単体測定</a></li>
             <li><a href="#limitations">7. 考察</a></li>
             <li><a href="#l4-case">7.1 別プロジェクトでのL3・L4利用事例</a></li>
+            <li><a href="#mode-comparison">7.3 PR型とAPI型の比較</a></li>
             <li><a href="#future-work">8. 今後の課題</a></li>
             <li><a href="#references">参考文献</a></li>
           </ul>
@@ -206,6 +207,8 @@
             <h3>7.2 L3評価と情報源の限界</h3>
             <p>公開データ全体には過去の検査器の評価で利用した履歴がある。確認セットを今回の改善対象から分けたことで、同じ公開データ上での比較条件を明示できる。確認セットは改善用と同じベンチマークから分けたもので、両者の値がほぼ等しいことは、このベンチマークの問題の型に検査器が合っていることを示すにとどまる。今回の結果の解釈は、当該セットの言語、弱点、入力条件に限定される。実際のプロジェクトでは、複数ファイル間の入力の伝播や外部設定に依存する処理も評価対象になる。 <a class="paper-cite" href="#ref-evaluation">[13]</a></p>
             <p>アドバイザリの件数は、ソースコード上で判定済みの事例数と異なる。Vul4J、PrimeVul、NIST SARD／Julietは評価候補や参照資料であり、MITRE CWEは弱点分類、OWASP Cheat Sheet Seriesは対策の参照先である。CVEfixes、SAP Project KB、Big-Vul、PySecDB、CyberSecEval、OWASP Juice Shop、OWASP WebGoatも台帳で用途と利用条件を管理する。正解として採用する際は、対象の弱点、コードの版、ラベルの根拠および利用条件を確認する必要がある。 <a class="paper-cite" href="#ref-rebuild">[8]</a> <a class="paper-cite" href="#ref-db">[9]</a> <a class="paper-cite" href="#ref-protocol">[14]</a></p>
+            <h3 id="mode-comparison">7.3 PR型とAPI型の比較</h3>
+            <p>小・中・大の架空プロダクト6件で、共通CLIの全体検査と、模擬GitHub APIを使った変更ファイルの検査を比較した。同じ変更ファイルに対する対照実験では、6件すべてで所見が一致した。検査範囲による違いと、各方式で生成したSecurity Graphを補足レポートに掲載した。 <a href="./mode-comparison.html">PR型とAPI型の比較レポート</a></p>
           </section>
 
           <section class="paper-section" id="future-work" aria-labelledby="future-title">
