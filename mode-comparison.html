@@ -15,6 +15,7 @@
       <a class="brand" href="./index.html" aria-label="Guardrail Lab トップ"><span class="brand-mark" aria-hidden="true"></span>Guardrail<span class="brand-lab">Lab</span></a>
       <nav class="header-nav" aria-label="サイト内ナビゲーション">
         <a href="./index.html">研究概要</a>
+        <a href="./overview.html">やさしい解説</a>
         <a href="./report.html">技術レポート</a>
       </nav>
     </div>
@@ -35,6 +36,7 @@
           <a href="#results">比較結果</a>
           <a href="#graphs">Security Graph</a>
           <a href="#method">実験条件</a>
+          <a href="#why-l4">今回のL4の扱い</a>
         </nav>
 
         <section class="comparison-section" id="results" aria-labelledby="results-title">
@@ -238,6 +240,11 @@
           <p>この実験で測ったのは、合成データを使ったL3とSecurity Graphの動作です。実サービス上でのCI稼働やAPI接続、検出率・誤検知率の推定、L4のレビュー性能の測定は別の検証になります。グラフに表示する所見は、入力として指定したファイルの範囲に限られます。</p>
           <p class="table-note">検査器の版 2.1.0。エンジンのSHA-256 <code>079fe84dc10bbb80518565ec1f952bb84e28d6b837c849e989cdce6ac1692739</code>。</p>
           <p class="report-link"><a href="./assets/guardrail-mode-comparison.json" download>比較結果とグラフのJSONをダウンロード</a></p>
+        </section>
+        <section class="comparison-section" id="why-l4" aria-labelledby="why-l4-title">
+          <h2 id="why-l4-title">今回の比較にL4を含めなかった理由</h2>
+          <p>まず確かめたかったのは、同じファイルを渡せば、取得方法が違っても機械検査（L3）の結果がそろうかどうかです。両方式の標準の実行はL3までです。今回のSecurity Graphは、あらかじめ用意したファイルの関係と仕様に、実際のL3の指摘を結び付けて作りました。</p>
+          <p>L4のAIレビューは別のコマンドとして試作しています。2026年12月7日には公開テスト200件を1ファイルずつClaudeに渡し、1回測定しました。今回の6件でL4を比べるには、モデルや渡すファイル・仕様などの条件をそろえ、AIが加えた指摘とその根拠を別途採点する必要があります。 <a href="./report.html#l4-measurement">L4の単体測定</a></p>
         </section>
       </div>
     </article>

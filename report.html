@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="AI駆動開発の多層ガードレールの技術レポート。L3静的検査の評価、L4 AIレビューの設計と単体測定、別プロジェクトのPRでの利用事例を記載。">
+  <meta name="description" content="AI駆動開発の多層ガードレールの技術レポート。L3とL4の測定、PRでの利用事例、架空の6プロダクトを使ったPR型とAPI型の比較を記載。">
   <title>AI駆動開発の多層ガードレール — L3静的検査の評価とL4 AIレビューの設計・単体測定｜Guardrail Lab</title>
   <link rel="stylesheet" href="./assets/style.css">
 </head>
@@ -14,6 +14,7 @@
       <a class="brand" href="./index.html" aria-label="Guardrail Lab トップ"><span class="brand-mark" aria-hidden="true"></span>Guardrail<span class="brand-lab">Lab</span></a>
       <nav class="header-nav" aria-label="サイト内ナビゲーション">
         <a class="header-link" href="./index.html">研究概要</a>
+        <a class="header-link" href="./overview.html">やさしい解説</a>
         <a class="header-link" href="./report.html" aria-current="page">技術レポート</a>
       </nav>
     </div>
@@ -24,7 +25,7 @@
       <header class="shell paper-header">
         <h1 id="paper-title">AI駆動開発の多層ガードレール</h1>
         <p class="paper-deck">L3静的検査の評価とL4 AIレビューの設計・単体測定</p>
-        <p class="paper-meta">Guardrail Lab 技術レポート <span aria-hidden="true">·</span> <time datetime="2026-12-07">2026年12月7日</time></p>
+        <p class="paper-meta">Guardrail Lab 技術レポート <span aria-hidden="true">·</span> <time datetime="2026-12-07">2026年12月7日</time>公開・<time datetime="2026-12-09">12月9日</time>更新</p>
       </header>
 
       <div class="shell paper-layout">
@@ -55,6 +56,7 @@
             <p>実測の中心はL3の静的検査である。検査器 v2.1 は公開確認セット1,181件で検出率96.18%（529/550）、誤検知率9.67%（61/631）を記録した。 <a class="paper-cite" href="#ref-evaluation">[13]</a></p>
             <p>L4の試験では、同じ公開確認セットから抽出した200件を用い、言語と1ファイル分のコードをClaudeに渡す単体測定をCIの外で1回行った。L3が見逃した3件をL4はすべて指摘し、L3が指摘しなかった陰性99件に対する新たな誤検知は0件であった。モデルが学習時に同じコードと正解に接している可能性がある。 <a href="#l4-measurement">6.4節</a></p>
             <p>別の実プロジェクトのプルリクエスト全70件の記録を調べた。L3導入後にCIが実行された65件のうち3件で、L3が少なくとも一度不合格となった。同じコミットでL3の合格とL4の合否を確認できた56件のうち6件で、L4がマージ前の修正を少なくとも一度求めた。 <a href="#l4-case">7.1節</a></p>
+            <p>架空の6プロダクトを使ったPR型とAPI型の比較では、両方式に同じ変更ファイルを渡すとL3の所見が全6件で一致した。検査範囲を変えた際の結果とSecurity Graphを示す。 <a href="#mode-comparison">7.3節</a></p>
           </section>
 
           <section class="paper-section" id="introduction" aria-labelledby="introduction-title">
@@ -208,7 +210,8 @@
             <p>公開データ全体には過去の検査器の評価で利用した履歴がある。確認セットを今回の改善対象から分けたことで、同じ公開データ上での比較条件を明示できる。確認セットは改善用と同じベンチマークから分けたもので、両者の値がほぼ等しいことは、このベンチマークの問題の型に検査器が合っていることを示すにとどまる。今回の結果の解釈は、当該セットの言語、弱点、入力条件に限定される。実際のプロジェクトでは、複数ファイル間の入力の伝播や外部設定に依存する処理も評価対象になる。 <a class="paper-cite" href="#ref-evaluation">[13]</a></p>
             <p>アドバイザリの件数は、ソースコード上で判定済みの事例数と異なる。Vul4J、PrimeVul、NIST SARD／Julietは評価候補や参照資料であり、MITRE CWEは弱点分類、OWASP Cheat Sheet Seriesは対策の参照先である。CVEfixes、SAP Project KB、Big-Vul、PySecDB、CyberSecEval、OWASP Juice Shop、OWASP WebGoatも台帳で用途と利用条件を管理する。正解として採用する際は、対象の弱点、コードの版、ラベルの根拠および利用条件を確認する必要がある。 <a class="paper-cite" href="#ref-rebuild">[8]</a> <a class="paper-cite" href="#ref-db">[9]</a> <a class="paper-cite" href="#ref-protocol">[14]</a></p>
             <h3 id="mode-comparison">7.3 PR型とAPI型の比較</h3>
-            <p>小・中・大の架空プロダクト6件で、共通CLIの全体検査と、模擬GitHub APIを使った変更ファイルの検査を比較した。同じ変更ファイルに対する対照実験では、6件すべてで所見が一致した。検査範囲による違いと、各方式で生成したSecurity Graphを補足レポートに掲載した。 <a href="./mode-comparison.html">PR型とAPI型の比較レポート</a></p>
+            <p>小・中・大の架空プロダクト6件で、共通CLIの全体検査と、模擬GitHub APIを使った変更ファイルの検査を比較した。全体検査は101ファイルで所見7件、変更ファイルの検査は12ファイルで3件だった。差分の4件は未変更ファイルで報告された。同じ変更ファイルを両方式に渡した対照実験では、6件すべてでファイルのハッシュ、所見、未検査および対象外の件数が一致した。 <a href="./mode-comparison.html#results">比較結果と全12図</a></p>
+            <p>この実験では、両方式に共通するL3を使い、検査範囲とSecurity Graphによる根拠の追跡を検証した。両方式の標準の実行経路はL3までであり、L4単体測定とは実験条件が異なる。 <a href="./mode-comparison.html#why-l4">今回の比較にL4を含めなかった理由</a></p>
           </section>
 
           <section class="paper-section" id="future-work" aria-labelledby="future-title">
