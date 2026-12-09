@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="AIを使った開発をどう確認するか。Guardrail Labの5層の設計、評価で分かったこと、二つの検査方法の違いを、コードを読まない方向けに説明します。">
+  <meta name="theme-color" content="#ecf8f5">
+  <title>やさしい解説｜Guardrail Lab</title>
+  <link rel="stylesheet" href="./assets/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <header class="site-header">
+    <div class="shell header-row">
+      <a class="brand" href="./index.html" aria-label="Guardrail Lab トップ"><span class="brand-mark" aria-hidden="true"></span>Guardrail<span class="brand-lab">Lab</span></a>
+      <nav class="header-nav" aria-label="サイト内ナビゲーション">
+        <a href="./index.html">研究概要</a>
+        <a href="./overview.html" aria-current="page">やさしい解説</a>
+        <a href="./report.html">技術レポート</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <article class="paper" aria-labelledby="overview-title">
+      <header class="paper-header">
+        <div class="shell">
+          <h1 id="overview-title">やさしい解説</h1>
+          <p class="paper-deck">AIがコードを書くとき、何を確認し、誰が判断するのか。</p>
+          <p class="paper-meta">Guardrail Labの技術レポートを、開発の専門知識がない方にも伝わるようにまとめました。安全策の設計と、実際に試して分かったことを紹介します。</p>
+        </div>
+      </header>
+
+      <div class="shell paper-layout">
+        <nav class="paper-toc" aria-label="やさしい解説の目次">
+          <p>目次</p>
+          <ul>
+            <li><a href="#layers">5つの安全策</a></li>
+            <li><a href="#updates">検査を作り、見直す</a></li>
+            <li><a href="#measurements">試して分かったこと</a></li>
+            <li><a href="#comparison">二つの検査方法</a></li>
+            <li><a href="#why-l4">L4を比較に入れなかった理由</a></li>
+            <li><a href="#next">これから確かめること</a></li>
+          </ul>
+        </nav>
+
+        <div class="paper-content">
+          <section class="paper-abstract" id="layers" aria-labelledby="layers-title">
+            <h2 id="layers-title">AI開発に5つの安全策を置く</h2>
+            <p>AIが作るコードにも、人が書くコードと同じように間違いが入り得ます。Guardrail Labでは、作業を始める前に決めることと、変更ができた後に確かめることを、5つの段階に整理しました。</p>
+            <ol>
+              <li><strong>L1 開発方針。</strong>チームが守ってほしいルールをAIに伝えます。</li>
+              <li><strong>L2 実行制御。</strong>AIが触れるファイルや実行できる操作を、開発環境の設定で制限します。</li>
+              <li><strong>L3 静的検査。</strong>コードを動かさず、決めたルールに照らして問題の候補を探します。</li>
+              <li><strong>L4 AIレビュー。</strong>仕様（ソフトがどう動くべきかの取り決め）や検査結果を手がかりに、AIが問題の候補とその理由を説明する設計です。</li>
+              <li><strong>L5 人の承認。</strong>担当者が根拠を読み、変更を取り込むか、例外を認めるかを決めて記録します。</li>
+            </ol>
+            <p><a href="./report.html#architecture">5つの段階の設計を読む</a></p>
+          </section>
+
+          <section class="paper-section" id="updates" aria-labelledby="updates-title">
+            <h2 id="updates-title">検査を作り、新しい情報に照らして見直す</h2>
+            <p>L3では、チームがコードの変更を提出するたびに自動で検査できるよう、同じ検査コマンドを複数の開発環境から呼び出す仕組みを試作しました。検査結果には、指摘に加えて、どこまで調べられたかも残します。</p>
+            <p>新しい弱点が公表されたら、出典や影響のある範囲を確認し、検査を見直します。そのために公開情報を集めたデータベースの初回版を作りました。情報の収集、評価用の問題の準備、採点などを8つの役割に分ける仕組みは設計段階です。</p>
+            <p>検査を更新するときは、改善に使う問題と確認用の問題を分け、同じ条件で更新前後を比べます。見つけられた数と、問題がないのに指摘した数の両方を見ます。</p>
+            <p><a href="./report.html#method">情報を集めて検査を更新する方法を読む</a></p>
+          </section>
+
+          <section class="paper-section" id="measurements" aria-labelledby="measurements-title">
+            <h2 id="measurements-title">試して分かったこと</h2>
+            <h3>公開テストで静的検査を試した</h3>
+            <p>Java・Pythonの公開テスト1,181件では、対象の弱点がある550件のうち529件を見つけました（96.18%）。対象の弱点がない631件のうち、61件にも指摘を出しました（誤検知率9.67%）。いずれもこの公開テストで得た値です。</p>
+            <p><a href="./report.html#results">静的検査の評価方法と結果を読む</a></p>
+
+            <h3>AIレビューをファイル単位で試した</h3>
+            <p>同じ公開テストから選んだ200件を、1件につき1ファイルずつAIに渡して、1回測定しました。AIは静的検査が見逃した3件を指摘しました。別の1件は応答が長さの上限で途切れ、AI単独の結果を採点できませんでした。</p>
+            <p>AIは学習時に公開テストを見ていた可能性があります。今回は一つの設定で、1ファイルだけを読ませた結果です。仕様や複数のファイルを読ませた場合の性能は、別途確かめる必要があります。</p>
+            <p><a href="./report.html#l4-measurement">AIレビューの単体測定を読む</a></p>
+
+            <h3>実際の開発での運用記録を調べた</h3>
+            <p>別の開発事例では、自動検査を実行した変更の取り込み申請（PR）65件のうち、3件が少なくとも一度、L3で不合格になりました。内訳は、検証用のダミー情報の検出、品質チェックの失敗、検査環境の準備の失敗が各1件です。</p>
+            <p>同じ版のコードでL3の合格とL4の結果を確認できた56件のうち、L4が修正を求めたのは6件で、そのうち1件は検証用でした。ここで数えたのは運用中の判定です。指摘に実際の脆弱性があったかは、個別には確認していません。</p>
+            <p><a href="./report.html#l4-case">運用事例の集計条件を読む</a></p>
+          </section>
+
+          <section class="paper-section" id="comparison" aria-labelledby="comparison-title">
+            <h2 id="comparison-title">同じ検査でも、どこを読むかで結果が変わる</h2>
+            <p>架空の6製品で、変更の提出に合わせて自動で検査する方法（PR/CI型）と、GitHubが用意した読み取り窓口から外部ツールが変更を取得する方法（API型）を比較しました。実験用の環境で、GitHubの応答を再現し、自動検査用のプログラムを動かしました。</p>
+            <p><strong>検査する変更ファイルをそろえると、6製品すべてで指摘が一致しました。</strong>PR/CI型で全体を調べると101ファイルで7件、API型で変更ファイルを調べると12ファイルで3件の指摘が出ました。差の4件は、今回変更していないファイルにありました。</p>
+            <h3>図で、指摘の根拠をたどる</h3>
+            <p>「Security Graph」は、何を変えたか、その変更に関係する仕様やファイルは何か、検査がどこを指摘したかを結ぶ図です。たとえばPR/CI型の図で関連ファイルに指摘があり、API型で同じファイルが「検査記録なし」なら、調べた範囲の違いをその場で確認できます。</p>
+            <p><a href="./mode-comparison.html#graphs">6製品の図を見る</a></p>
+          </section>
+
+          <section class="paper-section" id="why-l4" aria-labelledby="why-l4-title">
+            <h2 id="why-l4-title">なぜ6製品の比較にL4を入れなかったのか</h2>
+            <p>最初に、ファイルを集める方法と調べる範囲によって、指摘や根拠のたどりやすさがどう変わるかを確かめたかったためです。両方式の標準の検査はL3で、今回も同じL3検査器を使いました。</p>
+            <p>以前のL4測定では、AIが1ファイルずつを読みました。変更を取り込む前のレビューでは、仕様や関連ファイルもAIに渡せます。次は同じ変更、同じモデル、同じ判定基準で、渡す情報を変えたときに、指摘とその根拠がどう変わるかを別に比べます。</p>
+            <p><a href="./mode-comparison.html#why-l4">今回の比較でのL4の扱いを確認する</a></p>
+          </section>
+
+          <section class="paper-section" id="next" aria-labelledby="next-title">
+            <h2 id="next-title">これから確かめること</h2>
+            <p>別のコードや言語で検査がどこまで通用するか、AIレビューが人の判断に役立つ根拠を示せるかを調べます。作業前の権限が意図どおりに働くか、承認と例外の記録が残るかも、それぞれ確認します。</p>
+            <p><a href="./report.html#future-work">技術レポートの今後の課題を読む</a></p>
+          </section>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-row">
+      <a class="brand" href="./index.html" aria-label="Guardrail Lab トップ"><span class="brand-mark" aria-hidden="true"></span>Guardrail<span class="brand-lab">Lab</span></a>
+      <nav aria-label="関連ページ">
+        <a href="./report.html">技術レポート</a>
+        <a href="./mode-comparison.html">PR型とAPI型の検査比較</a>
+      </nav>
+    </div>
+    <div class="shell"><p class="license-note">本文と導入ガイドは <a href="https://creativecommons.org/licenses/by/4.0/deed.ja" rel="license">CC BY 4.0</a> で利用できます。© 2026 Guardrail Lab</p></div>
+  </footer>
+</body>
+</html>

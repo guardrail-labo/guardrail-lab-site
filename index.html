@@ -32,7 +32,10 @@
       <div class="shell hero-content">
         <h1 id="hero-title">AI駆動開発のガードレール</h1>
         <p class="hero-description">Guardrail Labは、AIを使ったソフトウェア開発の安全性を高める方法を調べるオープンな研究プロジェクトです。ガードレールの設計や、検査ツールを試作して分かったことを公開しています。</p>
-        <p class="hero-link"><a href="./report.html">技術レポート <span aria-hidden="true">→</span></a></p>
+        <p class="hero-link hero-resources">
+          <a href="./overview.html">やさしい解説を読む <span aria-hidden="true">→</span></a>
+          <a href="./report.html">技術レポート</a>
+        </p>
       </div>
     </section>
 
@@ -82,6 +85,17 @@
           <h2 id="research-title">評価と利用事例</h2>
           <p>公開ベンチマークで検査結果を測り、公開アドバイザリを追って検査を更新できる設計を検討しています。</p>
         </div>
+        <article class="research-feature" aria-labelledby="mode-study-title">
+          <div>
+            <h3 id="mode-study-title">PR型とAPI型を6プロダクトで比較</h3>
+            <p>同じ変更ファイルに絞ると、6件すべてで機械検査（L3）の指摘が一致しました。全体を調べる方式で増えた4件は、変更していないファイルの指摘でした。</p>
+            <p><a href="./mode-comparison.html">比較結果とSecurity Graphを見る <span aria-hidden="true">→</span></a></p>
+          </div>
+          <dl>
+            <div><dt>PR/CI型の全体検査</dt><dd>101ファイルで所見7件</dd></div>
+            <div><dt>API型の変更ファイル検査</dt><dd>12ファイルで所見3件</dd></div>
+          </dl>
+        </article>
         <dl class="metric-grid" id="evaluation" aria-label="静的検査器 v2.1の公開確認セットの結果">
           <div class="metric"><dt>検出率</dt><dd><strong>96.18%</strong><span>陽性550件中529件を検出</span></dd></div>
           <div class="metric"><dt>誤検知率</dt><dd><strong>9.67%</strong><span>陰性631件中61件を誤検知</span></dd></div>
@@ -105,7 +119,6 @@
           <div><h3>検査とレビューの更新</h3><p>情報収集からDB整備、ケース選定、レビュー、採点までを8つの役割に分け、L3の検査とL4のレビューの改善に使う構想です。継続運用は設計段階です。</p></div>
         </div>
         <p class="report-link"><a href="./report.html">技術レポート <span aria-hidden="true">→</span></a></p>
-        <p class="report-link"><a href="./mode-comparison.html">PR型とAPI型の比較を読む（6プロダクト・Security Graph付き）</a></p>
       </div>
     </section>
 
@@ -153,6 +166,7 @@
     <div class="shell footer-row">
       <a class="brand" href="#top" aria-label="Guardrail Lab ページの先頭へ"><span class="brand-mark" aria-hidden="true"></span>Guardrail<span class="brand-lab">Lab</span></a>
       <nav aria-label="関連資料">
+        <a href="./overview.html">やさしい解説</a>
         <a href="./report.html">技術レポート</a>
         <a href="./implementation-guide.md" download>導入ガイド</a>
         <a href="https://github.com/guardrail-labo/guardrail-lab-site">サイトのソース（GitHub） <span aria-hidden="true">↗</span></a>
