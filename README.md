@@ -10,6 +10,7 @@ AI駆動開発における多層ガードレール（L1〜L5）の研究を紹�
 | `overview.html` | 経営者や非エンジニア向けの読み物 |
 | `report.html` | 技術レポート（L3とL4の測定、設計、利用事例） |
 | `mode-comparison.html` | 2つの検査方式の比較とSecurity Graph |
+| `context-selection.html` | AIレビューに追加で渡すファイルの選定とSecurity Graphの連続試験 |
 | `implementation-guide.md` | AIに渡せる導入ガイド |
 | `versions/` | 過去に公開した資料の保存先 |
 | `research.html` | 旧レポートからの転送ページ |
