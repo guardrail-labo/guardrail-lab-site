@@ -11,17 +11,15 @@ AI駆動開発における多層ガードレール（L1〜L5）の研究を紹�
 | `report.html` | 技術レポート（L3とL4の測定、設計、利用事例） |
 | `mode-comparison.html` | 2つの検査方式の比較とSecurity Graph |
 | `implementation-guide.md` | AIに渡せる導入ガイド |
-| `versions/` | 公開版の履歴と過去のサイト |
+| `versions/` | 過去に公開した資料の保存先 |
 | `research.html` | 旧レポートからの転送ページ |
 | `assets/style.css` | スタイル |
 
 ビルド手順はありません。静的なHTMLとCSSだけで、外部のスクリプトは読み込みません。
 
-## 公開版の履歴
+## 公開した資料の保存先
 
-通常のURLでは、現在の公開版（v2）を配信します。[公開版の履歴](versions/index.html)から各版を読めます。`versions/v1/` は、改訂前の公開コミット [`a937753`](https://github.com/guardrail-labo/guardrail-lab-site/commit/a93775334c5e828e2bc377c767b5edc01d4fa729) のファイルとアセットをそのまま保存しています。
-
-次の版を公開する際は、それまでの版を別のディレクトリに保存し、履歴ページに追加します。公開済みの版に訂正がある場合は、履歴から訂正版へ案内します。
+通常のURLで、研究の方針、検証の過程、結果を通して読めます。`versions/v1/` には、公開コミット [`a937753`](https://github.com/guardrail-labo/guardrail-lab-site/commit/a93775334c5e828e2bc377c767b5edc01d4fa729) のファイルを保存しています。
 
 ## このリポジトリに含まれないもの
 
