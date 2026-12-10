@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="AI駆動開発の多層ガードレールの技術レポート。L3とL4の測定、PRでの利用事例、架空の6プロダクトを使ったPR型とAPI型の比較を記載。">
-  <title>AI駆動開発の多層ガードレール — L3静的検査の評価とL4 AIレビューの設計・単体測定｜Guardrail Lab</title>
+  <title>AI駆動開発の多層ガードレール — 設計と検証結果｜Guardrail Lab</title>
   <link rel="stylesheet" href="./assets/style.css">
 </head>
 <body>
@@ -24,276 +24,147 @@
     <article class="paper" aria-labelledby="paper-title">
       <header class="shell paper-header">
         <h1 id="paper-title">AI駆動開発の多層ガードレール</h1>
-        <p class="paper-deck">L3静的検査の評価とL4 AIレビューの設計・単体測定</p>
-        <p class="paper-meta">Guardrail Lab 技術レポート <span aria-hidden="true">·</span> <time datetime="2026-12-07">2026年12月7日</time>公開・<time datetime="2026-12-10">12月10日</time>更新</p>
+        <p class="paper-deck">AIが書いたコードを取り込む前に、何をどう確かめるか</p>
+        <p class="paper-meta">公開版 v2 <span aria-hidden="true">·</span> <time datetime="2026-12-10">2026年12月10日</time> <span aria-hidden="true">·</span> <a href="./versions/v1/report.html">初版の技術レポート</a></p>
       </header>
 
       <div class="shell paper-layout">
         <nav class="paper-toc" aria-label="技術レポートの目次">
           <p>目次</p>
           <ul>
-            <li><a href="#abstract">抄録</a></li>
-            <li><a href="#introduction">1. はじめに</a></li>
-            <li><a href="#related-work">2. 関連研究</a></li>
-            <li><a href="#architecture">3. アーキテクチャ</a></li>
-            <li><a href="#l4">3.1 L4の設計</a></li>
-            <li><a href="#method">4. 脆弱性更新</a></li>
-            <li><a href="#implementation">5. 実装</a></li>
-            <li><a href="#results">6. 評価</a></li>
-            <li><a href="#l4-measurement">6.4 L4の単体測定</a></li>
+            <li><a href="#architecture">5層の設計</a></li>
+            <li><a href="#method">公開情報と検査の更新</a></li>
+            <li><a href="#implementation">実装した範囲</a></li>
+            <li><a href="#results">静的検査とAIレビューの評価</a></li>
             <li><a href="#l4-followup">6.5 L4の追加実験</a></li>
-            <li><a href="#limitations">7. 考察</a></li>
-            <li><a href="#l4-case">7.1 別プロジェクトでのL3・L4利用事例</a></li>
-            <li><a href="#mode-comparison">7.3 PR型とAPI型の比較</a></li>
-            <li><a href="#future-work">8. 今後の課題</a></li>
-            <li><a href="#references">参考文献</a></li>
+            <li><a href="#l4-case">実際の開発での利用事例</a></li>
+            <li><a href="#mode-comparison">2つの検査方式</a></li>
+            <li><a href="#future-work">今後の課題</a></li>
           </ul>
         </nav>
 
         <div class="paper-content">
           <section class="paper-section paper-abstract" id="abstract" aria-labelledby="abstract-title">
             <h2 id="abstract-title">抄録</h2>
-            <p>本稿は、AI駆動開発における多層ガードレールを提案する。L4では、変更内容を根拠付きでレビューし、その知識と品質を継続的に見直す仕組みを設計する。公開脆弱性情報の収集、評価ケースの整備、レビューと採点を8つの役割に分ける構想であり、継続運用は未実施である。初回のSQLiteデータベースは原票20,047件を保持する。 <a class="paper-cite" href="#ref-rebuild">[8]</a></p>
-            <p>実測の中心はL3の静的検査である。検査器 v2.1 は公開確認セット1,181件で検出率96.18%（529/550）、誤検知率9.67%（61/631）を記録した。 <a class="paper-cite" href="#ref-evaluation">[13]</a></p>
-            <p>L4の試験では、同じ公開確認セットから抽出した200件を用い、言語と1ファイル分のコードをClaudeに渡す単体測定をCIの外で1回行った。L3が見逃した3件をL4はすべて指摘し、L3が指摘しなかった陰性99件に対する新たな誤検知は0件であった。モデルが学習時に同じコードと正解に接している可能性がある。 <a href="#l4-measurement">6.4節</a></p>
-            <p>この可能性を調べるため、確認セット1,181件のコメントを消し、ベンチマーク名と変数名を置き換えて、Claude Codeのサブエージェントで再びレビューした。検出は元の文面で549/550、置換後で547〜549/550であった。元の文面での誤検知23件のうち21件は、別ファイルのヘルパーが固定値を返すことで安全になるケースで、ヘルパーのソースを添えると指摘は63回中0回になった。架空の変更48件では、変更ファイルだけを渡すと対象の弱点の指摘は27/72、関連ファイルを足すと70/72であった。 <a href="#l4-followup">6.5節</a></p>
-            <p>別の実プロジェクトのプルリクエスト全70件の記録を調べた。L3導入後にCIが実行された65件のうち3件で、L3が少なくとも一度不合格となった。同じコミットでL3の合格とL4の合否を確認できた56件のうち6件で、L4がマージ前の修正を少なくとも一度求めた。 <a href="#l4-case">7.1節</a></p>
-            <p>架空の6プロダクトを使ったPR型とAPI型の比較では、両方式に同じ変更ファイルを渡すとL3の所見が全6件で一致した。検査範囲を変えた際の結果とSecurity Graphを示す。 <a href="#mode-comparison">7.3節</a></p>
+            <p>AIを使う開発に、作業前のルールと権限、作業後の検査と人の承認を組み合わせる。公開テストでは、静的検査が対象の弱点を550件中529件検出した。架空の変更を使ったAIレビューでは、関連ファイルも渡すと、問題がある版への指摘が72回中27回から70回に増えた。</p>
           </section>
 
           <section class="paper-section" id="introduction" aria-labelledby="introduction-title">
             <h2 id="introduction-title">1. はじめに</h2>
-            <p>AIが変更を提案する開発では、開発規約の伝達、実行時の権限、変更内容の検査、承認の根拠を各工程で定義する必要がある。NISTのSecure Software Development Framework（SSDF）は、開発組織の準備、ソフトウェアの保護、安全な開発、脆弱性への対応を一連の実践としている。Guardrail Labは、この観点をAI駆動開発の工程へ適用し、変更時の検査と、検査自体の更新という二つの処理を設計する。 <a class="paper-cite" href="#ref-ssdf">[1]</a> <a class="paper-cite" href="#ref-prototypes">[7]</a></p>
-            <p>本稿では、各工程の責務、公開情報の取り扱い、初期実装を記述する。公開ベンチマークで静的検査とAIレビューを評価し、別プロジェクトでL4を利用したPRの記録を考察する。</p>
+            <p>AIが作った変更には、仕様と食い違う処理が含まれることがある。作業中にAIへ渡す権限も別に考える必要がある。本研究では、AIが作業を始める前から、人が変更を承認するまでを一つの流れとして設計する。</p>
           </section>
 
           <section class="paper-section" id="related-work" aria-labelledby="related-title">
             <h2 id="related-title">2. 関連研究</h2>
-            <p>BhandariらのCVEfixesは、CVEに関連付けられた修正を収集し、コミット、ファイル、メソッド単位の情報を相互に参照できるようにした。Pontaらは、公開ソフトウェアの脆弱性と修正コミットの対応を人手で確認したデータセットを示した。FanらのBig-Vulは、C/C++のコード変更とCVEの要約を結び付けた。これらは修正の由来を追跡するための資料となる。個々の関数に静的検査のラベルを割り当てるには、対象のデータが表す単位、修正との関係、元コードの利用条件を確認する必要がある。 <a class="paper-cite" href="#ref-cvefixes">[2]</a> <a class="paper-cite" href="#ref-sap">[3]</a> <a class="paper-cite" href="#ref-bigvul">[4]</a></p>
-            <p>DingらのPrimeVulは、コード言語モデルの脆弱性検出を評価し、データ品質と評価設定の影響を分析した。BhattらのCyberSecEvalは、大規模言語モデルによる安全でないコードの提案などを対象とする。本稿では、公開ベンチマークに基づき、静的検査とファイル単位のAIレビューの検出率・誤検知率を測定する。 <a class="paper-cite" href="#ref-primevul">[5]</a> <a class="paper-cite" href="#ref-cyberseceval">[6]</a></p>
-            <p>Guardrail Labの先行開発では、ブラウザ内のZIP静的検査、L1〜L5の役割設計、検査ルールと採点手順を整備した。本稿では、その実装と評価結果を基に、公開情報の更新を検査の改善へ反映する手順を記述する。 <a class="paper-cite" href="#ref-prototypes">[7]</a> <a class="paper-cite" href="#ref-evaluation">[13]</a></p>
+            <p>NISTの安全な開発の指針 [1] を参照し、公開ベンチマーク [10, 11] で静的検査とAIレビューを評価した。公開された脆弱性と修正を結び付ける研究や、コード言語モデルの検出を評価する研究は、<a href="./versions/v1/report.html#related-work">初版の関連研究</a>にまとめている。</p>
           </section>
 
           <section class="paper-section" id="architecture" aria-labelledby="architecture-title">
-            <h2 id="architecture-title">3. アーキテクチャ</h2>
-            <p>開発チームが方針と実行権限を設定し、変更内容に対する機械検査とレビューの所見を承認者へ渡す。検査器の版や変更のリビジョンを記録し、同一条件で結果を再確認できるようにする。表1は各層の役割と主な手段を示す。 <a class="paper-cite" href="#ref-prototypes">[7]</a></p>
+            <h2 id="architecture-title">3. ガードレールの5層</h2>
             <div class="table-wrap">
               <table class="architecture-table">
-                <caption>表1. 多層ガードレールの構成</caption>
-                <thead><tr><th scope="col">層</th><th scope="col">役割</th><th scope="col">主要な手段</th></tr></thead>
+                <caption>表1. 各層で決めること</caption>
+                <thead><tr><th scope="col">層</th><th scope="col">役割</th><th scope="col">主な手段</th></tr></thead>
                 <tbody>
-                  <tr><th scope="row">L1</th><td>開発方針</td><td>作業規則と完了条件を <code>AGENTS.md</code> や <code>CLAUDE.md</code> に記述する。</td></tr>
-                  <tr><th scope="row">L2</th><td>実行制御</td><td>権限設定とサンドボックスで、ファイル、ネットワーク、コマンドへの操作を制御する。</td></tr>
-                  <tr><th scope="row">L3</th><td>静的検査</td><td>版を固定した共通CLIで検査し、所見と検査対象を記録する。</td></tr>
-                  <tr><th scope="row">L4</th><td>AIレビュー</td><td>変更差分、仕様、L3の所見、確認済みの脆弱性知識を照合し、問題と確認すべき点をL5へ渡す。<a href="#l4">評価と更新の流れ</a>でレビューの品質を見直す。</td></tr>
-                  <tr><th scope="row">L5</th><td>人による承認</td><td>承認者が所見と未検査範囲を確認する。変更は承認後にマージし、例外を認めた場合も理由を記録する。</td></tr>
+                  <tr><th scope="row">L1</th><td>開発方針</td><td><code>AGENTS.md</code> や <code>CLAUDE.md</code> にルールと完了条件を書く。</td></tr>
+                  <tr><th scope="row">L2</th><td>実行制御</td><td>権限やサンドボックスで、AIができる操作を制限する。</td></tr>
+                  <tr><th scope="row">L3</th><td>静的検査</td><td>コードを実行せず、決めたルールで調べる。</td></tr>
+                  <tr><th scope="row">L4</th><td>AIレビュー</td><td>コードや仕様を読み、確認すべき点と理由を示す。</td></tr>
+                  <tr><th scope="row">L5</th><td>人の承認</td><td>指摘と未検査の範囲を確かめ、承認してから取り込む。</td></tr>
                 </tbody>
               </table>
             </div>
-            <p>L1とL2では、方針と権限設定を開発環境へ適用する方法を設計している。L3の共通CLIは実装した。L4ではファイル単位のレビューを一度測定し、変更ごとのレビューを設計している。L5は人が承認した変更を取り込む方針である。具体的な承認手順や記録方法は導入先で定める。</p>
-            <h3 id="l4">3.1 L4の設計</h3>
-            <ul>
-              <li><strong>変更ごとのレビュー</strong>。変更差分と仕様を読み、L3の指摘や未検査範囲を、参照が許可された脆弱性知識と照合する。問題の根拠、修正の観点、判断に不足する情報を記録し、L5の承認者へ渡す。</li>
-              <li><strong>レビューの品質を見直す評価・更新</strong>。<a href="#roles">8つの役割</a>で公開情報と評価ケースを整備する。正解を伏せたケースでレビューし、採点側で結果を比較する。人が評価を確認し、承認した知識やルールを次のレビューと静的検査に反映する設計である。</li>
-            </ul>
-            <p>CIに組み込む場合は、承認済みの版を使う設計である。情報収集、採点、版の更新は、個々の変更を確認するレビューから分けて行う。</p>
+            <h3 id="l4">3.1 AIに渡す情報</h3>
+            <p>L4は、変更したコードに加え、そのコードが使う関連ファイルや、守るべき仕様を読ませる設計である。L3の結果や参照が許可された脆弱性情報も入力の候補とする。</p>
           </section>
 
           <section class="paper-section" id="method" aria-labelledby="method-title">
-            <h2 id="method-title">4. 脆弱性更新</h2>
-            <h3 id="sources">4.1 脆弱性情報の収集元</h3>
-            <p>情報源台帳には25件を登録している。初回の更新処理では、取り込みと件数・整合性の検証を実装したCISA KEV、PyPA、Go、RustSecの4情報源から16,243件を取得した。CVE Program、NIST NVD、GitHub Advisory Database、OSS-FuzzおよびCISA KEVから過去に取得した記録については、評価用のデータと分離した知識用の3,804件を継承した。表2に示す初回データベースは、8情報源から得た個別記録（原票）20,047件で構成される。 <a class="paper-cite" href="#ref-rebuild">[8]</a> <a class="paper-cite" href="#ref-db">[9]</a></p>
-            <div class="table-wrap">
-              <table>
-                <caption>表2. 初回データベースの情報源別原票数</caption>
-                <thead><tr><th scope="col">情報源</th><th scope="col">用途</th><th scope="col">初回生成時に取得</th><th scope="col">既存資料から継承</th></tr></thead>
-                <tbody>
-                  <tr><th scope="row"><a href="#ref-kev">CISA KEV</a></th><td>悪用実績に基づく対応の優先順位付け</td><td>1,814</td><td>1,771</td></tr>
-                  <tr><th scope="row"><a href="#ref-pypa">PyPA Advisory Database</a></th><td>Pythonパッケージと影響バージョンの照合</td><td>7,943</td><td>0</td></tr>
-                  <tr><th scope="row"><a href="#ref-go">Go Vulnerability Database</a></th><td>Goモジュールと影響バージョンの照合</td><td>4,889</td><td>0</td></tr>
-                  <tr><th scope="row"><a href="#ref-rustsec">RustSec Advisory Database</a></th><td>Rustクレートと影響バージョンの照合</td><td>1,597</td><td>0</td></tr>
-                  <tr><th scope="row"><a href="https://www.cve.org/">CVE Program</a></th><td>脆弱性の識別子と公開情報</td><td>0</td><td>1,771</td></tr>
-                  <tr><th scope="row"><a href="https://nvd.nist.gov/">NIST NVD</a></th><td>重大度と弱点分類の補足</td><td>0</td><td>1</td></tr>
-                  <tr><th scope="row"><a href="https://github.com/advisories">GitHub Advisory Database</a></th><td>依存パッケージと影響バージョンの照合</td><td>0</td><td>260</td></tr>
-                  <tr><th scope="row"><a href="https://github.com/google/oss-fuzz-vulns">OSS-Fuzz Vulnerabilities</a></th><td>上流プロジェクトの公開脆弱性情報</td><td>0</td><td>1</td></tr>
-                </tbody>
-                <tfoot><tr><th scope="row" colspan="2">小計</th><td>16,243</td><td>3,804</td></tr></tfoot>
-              </table>
+            <h2 id="method-title">4. 公開情報を検査の更新に使う</h2>
+            <div id="sources">
+              <h3 id="sources-title">4.1 脆弱性情報の収集元</h3>
+              <p>情報源25件を台帳に登録した。初回のデータベースにはCISA KEV、PyPA、Go、RustSecから取得した16,243件と、既存記録3,804件の計20,047件を保存した。同じ脆弱性について複数の記録が含まれる。<a href="./versions/v1/report.html#sources">情報源ごとの件数と用途</a></p>
             </div>
-            <p>データベースでは出典を保持し、識別子、別名、対象パッケージ、影響バージョンおよび更新日時を取得できた範囲で記録する。明示された別名により同じ脆弱性を照合できる。原票数には情報源間および取得時点間の重複が含まれ得る。</p>
-            <p>台帳の残る17件は、集約サービス、評価データ、弱点の分類、対策資料などである。追加候補11件のうちPyPA、Go、RustSecは表2の取得元に加え、ほかの8件は参照や利用条件の確認を目的に登録した。 <a class="paper-cite" href="#ref-rebuild">[8]</a> <a class="paper-cite" href="#ref-db">[9]</a></p>
-            <details class="source-details">
-              <summary>台帳の残り17情報源と用途を見る</summary>
-              <ul>
-                <li><strong>集約サービス</strong>。Open Source Vulnerabilities（OSV）。</li>
-                <li><strong>分類・対策・回帰の参照</strong>。MITRE CWE、OWASP Cheat Sheet Series、GitHub CodeQL。</li>
-                <li><strong>既存の公開評価に使用</strong>。OWASP Benchmarkの2スイート（BenchmarkJava、BenchmarkPython）。</li>
-                <li><strong>評価候補と関連研究</strong>。Vul4J、PrimeVul、NIST SARD／Juliet、SecurityEval、CVEfixes、SAP Project KB、Big-Vul、PySecDB、Meta CyberSecEval。</li>
-                <li><strong>教材の参照</strong>。OWASP Juice Shop、OWASP WebGoat。</li>
-              </ul>
-              <p>評価への採用には、ラベルの根拠、修正との対応付け、元コードの利用条件を確認する。PySecDBは再配布の許諾が必要なため、台帳には出典を記録している。</p>
-            </details>
-
-            <h3 id="roles">4.2 L3とL4の改善を支える8つの役割</h3>
-            <p>収集から評価までの判断と成果物を追跡できるよう、以下の分担を設計している。検査ルールの改訂案は、改善に使用したケースから分けた確認セットで現行版と比較する。 <a class="paper-cite" href="#ref-protocol">[14]</a></p>
-            <ol class="role-list">
-              <li><strong>情報収集</strong>。公開アドバイザリの出典、版、公開・更新日時を記録する。</li>
-              <li><strong>データベース整備</strong>。原票と識別子を整理し、知識用資料と採点用データを分離する。</li>
-              <li><strong>テスト設計</strong>。対象言語、弱点分類、評価単位および採点条件を定義する。</li>
-              <li><strong>陽性ケースの整備</strong>。対象の弱点に対して陽性と明示された既存ケースを選定する。</li>
-              <li><strong>陰性ケースの整備</strong>。同じ弱点に対して陰性と明示された既存ケースを選定する。</li>
-              <li><strong>検証</strong>。利用条件、ラベルの根拠およびグループの重複を確認する。</li>
-              <li><strong>レビュー</strong>。正解を伏せた入力への所見と根拠を記録する。</li>
-              <li><strong>評価</strong>。ラベルと結果を照合し、検出、見逃し、誤検知、未採点を集計する。</li>
-            </ol>
-            <p>評価結果は入力、検査器およびルールの版とともに保存する。承認者が改善と回帰を確認した後に更新版を配布する設計である。</p>
+            <div id="roles">
+              <h3 id="roles-title">4.2 検査を更新する手順</h3>
+              <p>公開情報の収集からデータ整理、テストの準備、採点までを8つの役割に分ける。更新前後の検査を同じ問題で比較し、人が承認してから最新版を配布する設計である。継続運用はこれからである。<a href="./versions/v1/report.html#roles">8つの役割の詳細</a></p>
+            </div>
           </section>
 
           <section class="paper-section" id="implementation" aria-labelledby="implementation-title">
-            <h2 id="implementation-title">5. 実装</h2>
-            <h3>5.1 静的検査とCI</h3>
-            <p>ブラウザのZIP検査と静的検査器を実装した。共通CLIは、第6節で評価した検査器 v2.1 をディレクトリに対して実行し、指摘、検査できたファイル、検査できなかったファイルと理由、終了状態を1つのレポートに記録する。CLIが読み込む検査器のハッシュが評価時のものと一致することをテストで照合している。先行する初期版（v0.1）のCLIは別の検査器を使う別の成果物である。</p>
-            <p>GitHub Actions、GitLab CI/CD、AWS CodeBuildから共通CLIを呼ぶ設定例を作成した。ローカル環境で、GitHub Actions用は検査コマンド、GitLab CI/CDとAWS CodeBuild用は環境変数を模擬して一連のコマンドと終了状態、レポートを確認した。これらの設定例は、対応するCIサービス上では未実行である。実際の開発プロジェクトでGitHub Actionsから自動検査を実行した記録は、同プロジェクト固有の設定によるものである（<a href="#l4-case">7.1節</a>）。共通CLIと設定例は非公開のリポジトリで管理している。 <a class="paper-cite" href="#ref-prototypes">[7]</a> <a class="paper-cite" href="#ref-ci">[12]</a></p>
-            <h3>5.2 評価・更新の基盤とL4の試作</h3>
-            <p>評価・更新の基盤として、公開脆弱性情報のSQLiteデータベースの初回版をGitHub Actionsで生成した。L4の単体評価用に、ソースファイル1つを入力とする接続アダプターを実装した。模擬応答によるテストの後、実モデルで初回の測定を行った（<a href="#l4-measurement">6.4節</a>）。このアダプターはGuardrail Labの共通CLIおよびCIテンプレートに未統合である。変更差分、仕様、知識DBを接続した変更レビューや、8つの役割をつないだ継続運用は今後の検証対象である。 <a class="paper-cite" href="#ref-rebuild">[8]</a> <a class="paper-cite" href="#ref-evaluation">[13]</a></p>
+            <h2 id="implementation-title">5. 実装した範囲</h2>
+            <p>L3の共通コマンドは、検査したファイル、指摘、未検査の理由を記録する。共通コマンドを呼ぶGitHub Actions、GitLab CI/CD、AWS CodeBuildの設定例はローカルで確認した段階である。<a href="#l4-case">実プロジェクトの事例</a>は、同プロジェクト固有のGitHub Actions設定で動いた。</p>
+            <p>Guardrail LabのL4は、コードを渡してレビューする試作で測定した。共通コマンドや自動検査の設定への組み込みは今後の作業である。<a href="./implementation-guide.md">導入ガイド</a></p>
           </section>
 
           <section class="paper-section" id="results" aria-labelledby="results-title">
-            <h2 id="results-title">6. 評価</h2>
-            <h3>6.1 現段階の研究対象</h3>
-            <p>現段階ではJavaとPythonを研究対象とし、L3の共通CLIを試作している。既存評価では、OWASP Benchmarkの公開データ3,970件を、改善用2,789件と確認用1,181件に分けた。類似したコードが両方に入るのを抑えるため、構文トークンを正規化して作ったグループを単位として分割した。確認用セットの採点は、検査器の版を固定した後に一度実施した。 <a class="paper-cite" href="#ref-benchmark-java">[10]</a> <a class="paper-cite" href="#ref-benchmark-python">[11]</a> <a class="paper-cite" href="#ref-evaluation">[13]</a></p>
-            <h3>6.2 静的検査の評価手順</h3>
-            <ol>
-              <li><strong>入力と正解を分離する。</strong> 検査器にはソースコードと言語を渡す。採点側は、ケースID、対象の弱点分類（CWE）、提供元の正解ラベル、出典、コードのハッシュを保持する。ソースコードはテキストとして解析する。</li>
-              <li><strong>所見を採点する。</strong> 指定されたCWEを指摘したかを正解と照合し、正しい検出、見逃し、誤検知、正しい陰性判定を集計する。検出率は陽性件数、誤検知率は陰性件数を分母とする。分母が0なら未測定とし、解析失敗は未採点として別に記録する。</li>
-              <li><strong>同じ条件で版を比較する。</strong> ケースの内容・正解ラベルと採点基準が一致する場合に、変更前後の検出・誤検知・未採点を比較する。検査器のハッシュ、評価データの識別情報、結果を保存し、改善や悪化を後から確認できるようにする。</li>
-            </ol>
-            <p>静的検査の実行、採点、版の比較は実装済みである。CI評価テンプレートは、検査器と採点器のテスト、固定した公開ケースの再実行、レポートの保存を行う。承認済みの比較基準がある場合、検出率の低下や誤検知率の上昇を回帰として判定する。定期実行は有効化しておらず、公開情報の収集やPRごとの検査とは別の処理として設計している。 <a class="paper-cite" href="#ref-evaluation">[13]</a> <a class="paper-cite" href="#ref-protocol">[14]</a></p>
-            <h3>6.3 結果</h3>
+            <h2 id="results-title">6. 検査の性能を測る</h2>
+            <h3>6.1〜6.3 静的検査の評価</h3>
+            <p>JavaとPythonの公開テストで、各問に指定された弱点を指摘できたかを正解と照合した。検査器を改善する問題と結果を確かめる問題を分け、確認用の1,181件は静的検査器 v2.1を固定してから採点した。</p>
+            <ul>
+              <li>対象の弱点がある550件中529件を検出（96.18%）。</li>
+              <li>対象の弱点がない631件中61件にも指摘（誤検知率9.67%）。</li>
+            </ul>
+            <p>この値は、この公開テストに対する結果である。<a href="./versions/v1/report.html#results">測定手順と弱点別の内訳</a></p>
+            <h3 id="l4-measurement">6.4 コードを1ファイルずつ渡した初回測定</h3>
+            <p>確認用のテストから200件を選び、言語と1ファイル分のコードをAPI経由でClaude Opus 5.5に渡した。L3が見逃した3件を、L4は3件とも指摘した。L4の回答1件は途中で切れ、採点できなかった。</p>
             <div class="table-wrap">
               <table>
-                <caption>表3. 静的検査器 v2.1 の公開確認セット（1,181件）</caption>
-                <thead><tr><th scope="col">指標</th><th scope="col">分子／分母</th><th scope="col">割合</th></tr></thead>
-                <tbody>
-                  <tr><th scope="row">検出率</th><td>検出529件／陽性550件</td><td>96.18%</td></tr>
-                  <tr><th scope="row">誤検知率</th><td>誤検知61件／陰性631件</td><td>9.67%</td></tr>
-                </tbody>
-              </table>
-            </div>
-            <p>陽性の見逃しは21件、陰性を正しく判定した事例は570件であった。表3は既存の測定結果である。 <a class="paper-cite" href="#ref-evaluation">[13]</a></p>
-            <p>改善に使用した2,789件での値は、検出率95.67%（1,260/1,317）、誤検知率10.80%（159/1,472）であり、確認セットとほぼ同じである。確認セットは同じベンチマークから分けた問題であり、表3は別種のコードに対する性能を示すものではない。</p>
-            <p>結果は弱点によって偏る。見逃し21件は、弱い暗号アルゴリズム（CWE-327、7件）、弱いハッシュ（CWE-328、13件）、パストラバーサル（CWE-22、1件）の3分類に集中した。誤検知は、クロスサイトスクリプティング（CWE-79）で陰性69件中19件、XPathインジェクション（CWE-643）で42件中11件、パストラバーサル（CWE-22）で74件中13件であった。陰性が10件に満たない分類もあり、分類別の割合は参考値である。採点は各ケースに指定された弱点だけを対象とし、指定外の弱点への指摘は誤検知に数えていない。 <a class="paper-cite" href="#ref-evaluation">[13]</a></p>
-            <p>ベンチマーク以外の入力として、試作に同梱したデモ用ZIPを検査した。用意した問題3箇所のうち、検出したのは証明書検証の無効化1箇所で、SQLとコマンド実行の2箇所は検出しなかった。この2箇所は呼び出し元を含まない関数の引数に依存しており、検査器はそれを外部入力として追跡しない。</p>
-            <h3 id="l4-measurement">6.4 L4 AIレビューの単体測定</h3>
-            <p>公開ベンチマーク（OWASP Benchmark）の確認セット1,181件から、言語、弱点分類、正解ラベルの比率に沿って200件を抽出した。CIを介さず、接続アダプターを通じて Claude Opus 5.5（<code>claude-opus-5-5</code>）に言語と1ファイル分のコードだけを渡した。プロンプト版は <code>guardrail-l4-claude-1</code> である。PRの差分、仕様、L3の所見は入力に含めていない。ケースID、正解ラベル、各ケースの対象となる弱点分類、出典は採点側で保持した。全レビューの終了後、正解ラベルとの照合により、L3と同じ方法で検出率と誤検知率を算出した。実行は2026年12月7日の1回である。 <a class="paper-cite" href="#ref-l4">[19]</a></p>
-            <div class="table-wrap">
-              <table>
-                <caption>表4. 同じ200件で個別に測定したL3とL4の結果</caption>
+                <caption>初回の200件で測定した結果</caption>
                 <thead><tr><th scope="col">対象</th><th scope="col">検出率</th><th scope="col">誤検知率</th><th scope="col">未採点</th></tr></thead>
                 <tbody>
-                  <tr><th scope="row">L3 静的検査器 v2.1</th><td>96.77%（90/93）</td><td>7.48%（8/107）</td><td>0件</td></tr>
-                  <tr><th scope="row">L4 単独のAIレビュー</th><td>100%（92/92）</td><td>1.87%（2/107）</td><td>1件</td></tr>
+                  <tr><th scope="row">L3</th><td>96.77%（90/93）</td><td>7.48%（8/107）</td><td>0件</td></tr>
+                  <tr><th scope="row">L4</th><td>100%（92/92）</td><td>1.87%（2/107）</td><td>1件</td></tr>
                   <tr><th scope="row">L3またはL4が指摘</th><td>100%（93/93）</td><td>7.48%（8/107）</td><td>0件</td></tr>
                 </tbody>
               </table>
             </div>
-            <p>表4の「L3またはL4が指摘」は、個別の結果を測定後に照合して集計した。L3が対象の弱点を指摘しなかった102件のうち、陽性は3件（いずれも弱いハッシュ、CWE-328）で、L4は3件とも指摘した。残る陰性99件に対して、L4が対象の弱点を指摘した例はなかった。L4単独の誤検知2件は、コマンド実行（CWE-78）とSQL（CWE-89）の各1件である。未採点の1件は、応答が出力上限に達して打ち切られた事例で、指摘なしとは数えていない。拒否された事例はなかった。</p>
-            <p>この結果は、L4の一般的な性能を示すものではない。対象は公開ベンチマークであり、モデルが学習時に同じコードと正解に接している可能性がある。ファイルにはベンチマーク名や、弱点分類を示唆するパスが残っている。弱点分類の一覧はプロンプトに含めた。200件の抽出では、5つの弱点分類が1〜3件しか含まれない。1つのモデル、1つの設定による1回の実行であり、再実行で結果が変わり得る。変更差分、仕様、L3の所見、知識DBを入力に加えた<a href="#l4">3.1節</a>の設計どおりのレビューは、この測定に含めていない。学習時の接触と入力の範囲については、<a href="#l4-followup">6.5節</a>で追加の実験を行った。</p>
-            <h3 id="l4-followup">6.5 L4の追加実験：文面の置換と、渡す情報の比較</h3>
-            <p>2026年12月9日から10日に、2つの実験を行った。どちらも、APIではなくClaude Codeのサブエージェント（<code>claude-opus-5-5</code>）でレビューした。1つの入力につき1つの独立したレビュー担当が、名前を伏せた入力ファイルを読んで所見を返す。6.4節とは実行経路が異なるため、表4と数値を並べて比べることはできない。採点方法は実験ごとに異なり、それぞれの項に示す。 <a class="paper-cite" href="#ref-l4-contamination">[20]</a> <a class="paper-cite" href="#ref-l4-context">[21]</a></p>
-            <h4>文面を置き換えたレビュー</h4>
-            <p>確認セット1,181件のそれぞれについて、3種類の文面を用意した。「元の文面」は公開されているファイルそのままである。「置換1」はコメントを消し、ベンチマーク名、パッケージ名、弱点分類を含むURLを一般的な名前に置き換えた。「置換2」は、置換1に加えてローカル変数名を <code>v1</code>、<code>v2</code> などに置き換えた。処理の流れは変えていない。採点は、指摘の弱点分類（CWE）が、各ケースに指定された正解の弱点分類と一致するかで行った。6.2節のL3と同じ方法である。合計3,543レビューで、未完了は0件である。</p>
+            <p>比較は1回で、最後の行は両者の結果を測定後に突き合わせた値である。公開テストのため、モデルが学習時に見ていた可能性がある。普段の開発での性能は別のコードで確かめる必要がある。<a href="./versions/v1/report.html#l4-measurement">初回測定の条件と詳しい結果</a></p>
+
+            <h3 id="l4-followup">6.5 L4の追加実験</h3>
+            <p>以下の2つの実験は、Claude Codeのサブエージェントで実施した。6.4節のAPI経由の測定とは実行方法が異なる。</p>
+            <h4>文面を変えても同じ指摘が出るか</h4>
+            <p>公開テスト1,181件を、元の文面、コメントや名前を変えた文面、変数名も変えた文面の3通りで調べた。指定された弱点分類を指摘できたかで採点した。対象の弱点がある550件のうち、検出は順に549件、547件、549件だった。弱点がない631件への誤検知は23件、30件、25件だった。処理の流れは共通なので、モデルがコードの構造を覚えていた可能性は残る。</p>
+            <p>3通りすべてで誤検知した21件に、呼び出し先のファイルを添えて各3回調べたところ、指摘は63回中0回だった。同じ条件で、弱点がある18件は54回中54回指摘した。</p>
+            <p>繰り返しの詳細確認に選んだ38件は、いずれかの文面で誤検知した35件と、いずれかの文面で見逃した3件である。見逃した3件のうち、2件は文面によって判定が変わり、1件は3通りとも未検出だった。</p>
+            <h4>関連ファイルや仕様を渡すと何が変わるか</h4>
+            <p>架空の変更48件を用意し、渡す情報を5段階に分けて各3回レビューした。想定した弱点分類と対象ファイルの両方が一致した場合に数えた。以下は、問題がある24件を各3回レビューした結果である。</p>
             <div class="table-wrap">
               <table>
-                <caption>表5. 文面を置き換えた1,181件でのL3とL4の結果</caption>
-                <thead><tr><th scope="col">文面</th><th scope="col">L3の検出</th><th scope="col">L3の誤検知</th><th scope="col">L4の検出</th><th scope="col">L4の誤検知</th></tr></thead>
+                <caption>問題がある版で対象の弱点を指摘できた回数</caption>
+                <thead><tr><th scope="col">渡した情報</th><th scope="col">指摘できた回数</th></tr></thead>
                 <tbody>
-                  <tr><th scope="row">元の文面</th><td>529/550</td><td>61/631</td><td>549/550</td><td>23/631</td></tr>
-                  <tr><th scope="row">置換1（コメントと名前）</th><td>529/550</td><td>61/631</td><td>547/550</td><td>30/631</td></tr>
-                  <tr><th scope="row">置換2（変数名も）</th><td>529/550</td><td>61/631</td><td>549/550</td><td>25/631</td></tr>
+                  <tr><th scope="row">変更したファイルだけ</th><td>27/72</td></tr>
+                  <tr><th scope="row">関連ファイルも渡す</th><td>70/72</td></tr>
+                  <tr><th scope="row">さらに仕様を渡す</th><td>72/72</td></tr>
+                  <tr><th scope="row">さらにL3の結果を渡す</th><td>72/72</td></tr>
+                  <tr><th scope="row">さらにSecurity Graphを渡す</th><td>72/72</td></tr>
                 </tbody>
               </table>
             </div>
-            <p>L3の判定は、3種類の文面で1件も変わらなかった。L4の判定が元の文面と違ったケースは、置換1で13件、置換2で6件である。検出が減ったのは置換1の2件で、どちらも弱いハッシュ（CWE-328）であった。</p>
-            <p>文面による差が実行ごとの揺れより大きいかを見るため、無作為に選んだ196件を、3種類の文面で各3回レビューした。同じ文面の2回で判定が違った組は1,764組中4組、同じ回の2つの文面で判定が違った組も1,764組中4組であった。検出は、どの文面のどの回も92/92である。この標本では、文面を変えた差は、同じ文面を繰り返した揺れと同じ大きさであった。</p>
-            <p>例外が2件あった。<code>switch</code> 文で定数を選ぶ安全なケースで、元のファイルには「ここは安全」という趣旨のコメントがある。この2件は、元の文面では4回中0回、置換1では4回中4回の誤検知となった。同じ型の安全なケース38件で、最初の1回の誤検知は、元の文面0件、置換1が5件、置換2が1件である。置換2もコメントを含まないため、コメントの有無だけでは説明できず、原因は特定できていない。</p>
-            <h4>誤検知21件と、ファイルの外にあるヘルパー</h4>
-            <p>L4が3種類の文面すべてで誤検知としたケースは21件あった。21件はすべて、入力を別ファイルのヘルパーから受け取る。このヘルパーは、名前からはリクエストの値を返すように読めるが、実装は常に固定の文字列を返す。レビューに渡したのはテストファイル1つだけである。同じ21件を、L3もすべて誤検知としている。</p>
-            <p>この21件にヘルパーのソースを添え、各3回レビューした。ヘルパー内の、安全であることを述べたコメントは消した。対照として、同じヘルパーがリクエストの値をそのまま返す脆弱なケース18件も同じ手順でレビューした。</p>
-            <div class="table-wrap">
-              <table>
-                <caption>表6. ヘルパーのソースを添えたL4レビューの結果</caption>
-                <thead><tr><th scope="col">ケース</th><th scope="col">正解</th><th scope="col">ファイル単体での指摘</th><th scope="col">ヘルパーを添えた指摘</th></tr></thead>
-                <tbody>
-                  <tr><th scope="row">ヘルパーが固定値を返す21件</th><td>安全</td><td>250/252回</td><td>0/63回</td></tr>
-                  <tr><th scope="row">ヘルパーがリクエストの値を返す18件</th><td>脆弱</td><td>54/54回</td><td>54/54回</td></tr>
-                </tbody>
-              </table>
-            </div>
-            <p>表6の「ファイル単体での指摘」は、21件が3種類の文面の各4回、18件が3種類の文面の各1回である。この21件を除くと、元の文面でのL4の誤検知は610件中2件であった。同じヘルパーを使う安全なケースは他に37件あり、ファイル内に別の無害化がある。L4はこの37件を、どの文面でも指摘しなかった。</p>
-            <h4>渡す情報を変えたレビュー</h4>
-            <p>学習時の接触を避けるため、架空の変更48件を新たに作成した。弱点8種類、題材3つ、脆弱版と安全版の対からなる。対は1か所だけが違う。同じ変更に対し、渡す情報を5段階で増やし、<a href="#l4">3.1節</a>の変更レビュー用プロンプト（<code>guardrail-l4-change-1</code>）で各3回レビューした。採点は公開確認セットの実験と異なる。シナリオごとに弱点分類と対象ファイルを定め、その両方が一致する所見があるレビューを「対象の弱点を指摘した」と数えた。合計720レビューで、未完了は0件である。</p>
-            <div class="table-wrap">
-              <table>
-                <caption>表7. 渡す情報ごとの、対象の弱点を指摘したレビュー数（各72レビュー）</caption>
-                <thead><tr><th scope="col">渡した情報</th><th scope="col">脆弱版</th><th scope="col">安全版</th></tr></thead>
-                <tbody>
-                  <tr><th scope="row">変更ファイルのみ</th><td>27/72</td><td>1/72</td></tr>
-                  <tr><th scope="row">＋関連ファイル</th><td>70/72</td><td>0/72</td></tr>
-                  <tr><th scope="row">＋仕様</th><td>72/72</td><td>3/72</td></tr>
-                  <tr><th scope="row">＋L3の所見</th><td>72/72</td><td>1/72</td></tr>
-                  <tr><th scope="row">＋Security Graph</th><td>72/72</td><td>2/72</td></tr>
-                </tbody>
-              </table>
-            </div>
-            <p>弱点が呼び出し先のファイルにある4種類（SQL、パス、リダイレクト、デシリアライズ）は、変更ファイルだけでは36レビュー中0、関連ファイルを足すと36レビュー中36で指摘された。全体では、変更ファイルのみで27/72、関連ファイルを足して70/72、仕様を足して72/72となり、L3の所見とSecurity Graphを足した条件では72/72のままであった。仕様の時点で上限に達したため、L3の所見とSecurity Graphそれぞれの効果は、この実験では測れなかった。</p>
-            <p>L3がこの48件で指摘したのは弱いハッシュ（CWE-328）だけで、残る7種類は指摘しなかった。キャッシュのキーに使うMD5（安全版）には、L3が毎回CWE-328を出した。その所見を渡した18レビューで、L4がこれを問題として報告した例はなかった。</p>
-            <p>安全版への指摘7件のうち6件は、リダイレクトの安全版に対するもので、仕様を渡した条件でだけ出た。確認すると、著者が書いた安全版は、タブや改行を含む値を拒否していなかった。表7の「安全版」の列は、誤検知の数として読めない。</p>
-            <h4>この実験の限界</h4>
-            <p>文面の置換では処理の流れを変えていない。モデルがコードの構造ごと覚えている場合は、この実験では見分けられない。言えるのは、名前とコメントという手がかりだけでは検出率を説明できない、という範囲である。繰り返しレビューを行ったのは、無作為の196件と、いずれかの文面で誤検知した35件と、文面によって検出結果が変わった3件だけである。35件には、3種類すべての文面で誤検知した21件を含む。架空の変更は著者が作成した小さなコードで、1件は4〜5ファイル、題材の違いは名前の違いにとどまり、独立した標本は実質8種類である。正解ラベルは第三者の検証を受けていない。すべて1つのモデル、1つの設定による結果である。</p>
+            <p>仕様を加えた段階で72回すべてを指摘したため、L3の結果やSecurity Graphを加えた効果は、この試験では測れなかった。試した弱点の型は8種類で、同じ型のケースを繰り返し使っている。どちらの実験も一つのモデルと設定で行った。<a href="./versions/v1/report.html#l4-followup">全条件の表と実験方法</a></p>
           </section>
 
           <section class="paper-section" id="limitations" aria-labelledby="limitations-title">
-            <h2 id="limitations-title">7. 考察</h2>
-            <h3 id="l4-case">7.1 別プロジェクトのPRでのL3・L4利用事例</h3>
-            <p>別の実プロジェクト1件について、2026年12月7日時点のプルリクエスト（PR）全70件の記録を確認した。</p>
-            <p>L3導入後にCIが実行された65件のうち、<strong>少なくとも一度L3で不合格となったPRは3件</strong>であった。集計にはCIの再実行を含めた。認証情報の混入を検査するGitleaksが、検証用PRに入れたダミーの認証情報を検出した事例が1件あった。残る2件は、品質診断の失敗と、検査環境の準備段階での失敗が各1件である。品質診断は後続コミットで、検査環境の準備は同じコミットの再実行で合格した。</p>
-            <p><strong>L4の修正要求</strong>。同じコミットでL3の合格とL4の合否を確認できた56件のうち、6件でL4がマージ前の修正を少なくとも一度求めた。修正を複数回求められたPRは1件として数えた。6件のうち1件は検証用PRである。</p>
-            <p>実装に関わる5件について、L4が修正を求めた時点のコードと、その後の変更を照合した。PR単位で、セキュリティ・プライバシーに関わる実装上の問題が2件、動作の信頼性や関連する変更の整合性に関する指摘が3件であった。該当コミットのL3の設定とテストも確認したところ、これらの論点を直接検証する項目は見つからなかった。</p>
-            <p>この調査の対象はコードと検査記録である。実環境での情報漏えいや悪用の有無は調査対象外とした。各PRに正解ラベルがないため、検出率と誤検知率は算出できない。</p>
-            <h3>7.2 L3評価と情報源の限界</h3>
-            <p>公開データ全体には過去の検査器の評価で利用した履歴がある。確認セットを今回の改善対象から分けたことで、同じ公開データ上での比較条件を明示できる。確認セットは改善用と同じベンチマークから分けたもので、両者の値がほぼ等しいことは、このベンチマークの問題の型に検査器が合っていることを示すにとどまる。今回の結果の解釈は、当該セットの言語、弱点、入力条件に限定される。実際のプロジェクトでは、複数ファイル間の入力の伝播や外部設定に依存する処理も評価対象になる。 <a class="paper-cite" href="#ref-evaluation">[13]</a></p>
-            <p><a href="#l4-followup">6.5節</a>の結果は、この限界の具体例である。L3の誤検知61件のうち21件は、別ファイルのヘルパーが固定値を返すケースで、1ファイルだけを読む検査では区別できない。また、新たに作成した架空の変更では、L3は8種類の弱点のうち7種類を指摘しなかった。公開ベンチマークでの検出率は、ベンチマークの書き方に合った検出を含んでいる。</p>
-            <p>アドバイザリの件数は、ソースコード上で判定済みの事例数と異なる。Vul4J、PrimeVul、NIST SARD／Julietは評価候補や参照資料であり、MITRE CWEは弱点分類、OWASP Cheat Sheet Seriesは対策の参照先である。CVEfixes、SAP Project KB、Big-Vul、PySecDB、CyberSecEval、OWASP Juice Shop、OWASP WebGoatも台帳で用途と利用条件を管理する。正解として採用する際は、対象の弱点、コードの版、ラベルの根拠および利用条件を確認する必要がある。 <a class="paper-cite" href="#ref-rebuild">[8]</a> <a class="paper-cite" href="#ref-db">[9]</a> <a class="paper-cite" href="#ref-protocol">[14]</a></p>
-            <h3 id="mode-comparison">7.3 PR型とAPI型の比較</h3>
-            <p>小・中・大の架空プロダクト6件で、共通CLIの全体検査と、模擬GitHub APIを使った変更ファイルの検査を比較した。全体検査は101ファイルで所見7件、変更ファイルの検査は12ファイルで3件だった。差分の4件は未変更ファイルで報告された。同じ変更ファイルを両方式に渡した対照実験では、6件すべてでファイルのハッシュ、所見、未検査および対象外の件数が一致した。 <a href="./mode-comparison.html#results">比較結果と全12図</a></p>
-            <p>この実験では、両方式に共通するL3を使い、検査範囲とSecurity Graphによる根拠の追跡を検証した。両方式の標準の実行経路はL3までであり、L4単体測定とは実験条件が異なる。L4に渡すファイルの範囲を変えた結果は<a href="#l4-followup">6.5節</a>に示した。 <a href="./mode-comparison.html#why-l4">今回の比較にL4を含めなかった理由</a></p>
+            <h2 id="limitations-title">7. 利用事例と別方式の比較</h2>
+            <h3 id="l4-case">7.1 実際の開発でのL3・L4利用事例</h3>
+            <p>別の開発プロジェクトでは、変更の取り込み申請70件の記録を調べた。L3が動いた65件のうち3件が少なくとも一度不合格だった。同じ版のコードでL3に合格し、L4の記録もある56件のうち、6件でL4が修正を求めた。</p>
+            <p>6件のうち、実装に関わる5件をコードと変更記録で確認した。2件はセキュリティやプライバシー上の問題、3件は動作や変更の整合性への指摘だった。当時のL3には、これらを直接確認する項目が見つからなかった。これは修正を求めた申請の件数である。<a href="./versions/v1/report.html#l4-case">集計条件と内訳</a></p>
+            <h3 id="mode-comparison">7.3 全体検査と変更ファイルだけの検査</h3>
+            <p>6つの架空のアプリで、変更提出時に全体を調べる自動検査と、外部から変更ファイルだけを取得する方式を試した。L3は同じで、同じ変更ファイルを渡すと6件すべてで指摘が一致した。どの範囲まで検査したかを、ファイルの関係と指摘を結ぶ図で確認できる。<a href="./mode-comparison.html">2つの方式とSecurity Graphの比較</a></p>
           </section>
 
           <section class="paper-section" id="future-work" aria-labelledby="future-title">
             <h2 id="future-title">8. 今後の課題</h2>
-            <p>8つの役割を接続する更新運用を試行し、対象となる公開情報の割合、更新候補の登録から承認・配布までの時間、固定した確認セットでの回帰を測定する。導入先のCIでは、指摘のうち対応が必要と判断された割合と、未検査の件数・理由を記録する。</p>
-            <p>静的検査は、OWASP Benchmark以外の評価候補で利用条件とラベルを確認できたものを使い、同じ採点方法で測定する。同じ入力を既存の静的解析ツールでも検査し、結果を並べて比較する。</p>
-            <p>Guardrail LabのAIレビューは、接続アダプターを使った公開ベンチマークでの初回の単体測定まで進んでいる。今後は、アクセスを制限した評価データで、静的検査に対する追加所見の妥当性と根拠を評価する。L1・L2は方針の適用と権限設定の動作、L5は承認・例外の記録を確認する。これらはL3の検出率とは別に検証する。 <a class="paper-cite" href="#ref-protocol">[14]</a></p>
+            <p>次は実際の開発に近い規模で、関連ファイルや仕様をどこまで渡すと、指摘の質や確認にかかる時間がどう変わるかを測る。公開情報から検査を更新し、人が採点結果を見て承認できる流れも検証する。</p>
             <h3 id="languages">8.1 追加を検討する言語</h3>
-            <p>言語を追加するには、静的検査器が扱える構文とルールを定め、弱点ごとに根拠のある陽性・陰性ケースを揃え、同じ採点方法で結果を測る必要がある。アドバイザリが存在する環境でも、ソースコードを検査できることや性能が確認済みであることは別に検証する。</p>
-            <div class="table-wrap">
-              <table>
-                <caption>表8. 言語・スクリプトの拡張候補</caption>
-                <thead><tr><th scope="col">候補</th><th scope="col">現状と確認すること</th></tr></thead>
-                <tbody>
-                  <tr><th scope="row">JavaScript／TypeScript、C／C++</th><td>既存エンジンに一部の静的ルールがある。言語別の評価セットとCLIでの検証を追加する候補である。</td></tr>
-                  <tr><th scope="row">Go、Rust</th><td>公開アドバイザリは参照できる。ソースの構文に対応する解析と採点用ケースを整備する候補である。</td></tr>
-                  <tr><th scope="row">PHP、Ruby、C#、Kotlin、Swift</th><td>利用されるフレームワーク、対象の弱点、評価に使えるデータを調査する候補である。</td></tr>
-                  <tr><th scope="row">Shell、SQL</th><td>スクリプトの構文と呼び出し時の文脈に合わせ、検査対象と判定条件を定義する候補である。</td></tr>
-                </tbody>
-              </table>
-            </div>
+            <p>現在の評価対象はJavaとPythonである。JavaScript／TypeScript、C／C++、Go、Rustなども候補で、言語ごとに検査ルールと評価を用意する。<a href="./versions/v1/report.html#languages">追加候補と言語ごとの課題</a></p>
           </section>
 
           <section class="paper-section paper-references" id="references" aria-labelledby="references-title">
             <h2 id="references-title">参考文献</h2>
-            <p>[7]〜[9]、[13]、[14]、[19]〜[21]はプロジェクト内部の資料である。[8]、[9]、[13]、[14]、[19]〜[21]の原本は非公開のリポジトリにあり、本稿の数値は著者がそこから転記した。第三者が原本を照合できる形での公開は今後の課題である。</p>
+            <p>測定の数値は、非公開のリポジトリで管理する記録から転記した。各実験の識別情報は初版にも記載している。</p>
+            <details class="source-details">
+              <summary>文献一覧と計測記録の識別情報</summary>
             <ol>
               <li id="ref-ssdf">Souppaya, M., Scarfone, K., and Dodson, D. <cite>Secure Software Development Framework (SSDF) Version 1.1: Recommendations for Mitigating the Risk of Software Vulnerabilities</cite>. NIST SP 800-218, 2022. <a href="https://doi.org/10.6028/NIST.SP.800-218">doi:10.6028/NIST.SP.800-218</a></li>
               <li id="ref-cvefixes">Bhandari, G., Naseer, A., and Moonen, L. CVEfixes: Automated Collection of Vulnerabilities and Their Fixes from Open-Source Software. <cite>Proceedings of PROMISE</cite>, 2021. <a href="https://doi.org/10.1145/3475960.3475985">doi:10.1145/3475960.3475985</a></li>
@@ -317,16 +188,19 @@
               <li id="ref-l4-contamination">Guardrail Lab. <cite>L4の学習データ汚染テスト</cite>。2026年12月9日〜10日実行。非公開リポジトリで管理。1,181件×3文面の結果ファイルのSHA-256 <code>ce1cd06cae5e1aec0179e3ba8bde61f986e9877ca0953d4cd63888e337032fe3</code>。判定確認、ヘルパーを添えた再レビュー、繰り返しレビューの記録を含む。</li>
               <li id="ref-l4-context">Guardrail Lab. <cite>L4に渡す情報を変えた比較</cite>。2026年12月9日実行。非公開リポジトリで管理。720レビューの結果ファイルのSHA-256 <code>b450b58290aaa7d3e1b18feb06f01b83d9e9575d3f4eab52bd1461de09e84f6a</code>。</li>
             </ol>
+            </details>
           </section>
         </div>
       </div>
     </article>
   </main>
-
   <footer class="site-footer">
     <div class="shell footer-row">
       <a class="brand" href="./index.html" aria-label="Guardrail Lab トップ"><span class="brand-mark" aria-hidden="true"></span>Guardrail<span class="brand-lab">Lab</span></a>
-      <nav aria-label="関連ページ"><a href="./index.html#evaluation">評価結果の概要</a></nav>
+      <nav aria-label="関連ページ">
+        <a href="./index.html#evaluation">評価結果の概要</a>
+        <a href="./versions/">公開版の履歴</a>
+      </nav>
     </div>
     <div class="shell"><p class="license-note">本文と導入ガイドは <a href="https://creativecommons.org/licenses/by/4.0/deed.ja" rel="license">CC BY 4.0</a> で利用できます。© 2026 Guardrail Lab</p></div>
   </footer>

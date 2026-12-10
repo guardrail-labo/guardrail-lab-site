@@ -1,0 +1,4303 @@
+{
+  "schema": "guardrail-mode-comparison-1",
+  "sizeRanges": {
+    "small": [
+      2,
+      5
+    ],
+    "medium": [
+      10,
+      16
+    ],
+    "large": [
+      32,
+      48
+    ]
+  },
+  "runs": [
+    {
+      "id": "reading-log",
+      "name": "週間読書ログ",
+      "size": "small",
+      "description": "読書記録を曜日で絞り込み、時間と冊数を集計する。",
+      "sourceCount": 2,
+      "changedCount": 1,
+      "graphInputCount": 2,
+      "engine": "2.1.0",
+      "engineSha256": "079fe84dc10bbb80518565ec1f952bb84e28d6b837c849e989cdce6ac1692739",
+      "ci": {
+        "status": "passed",
+        "complete": true,
+        "exitCode": 0,
+        "scanned": [
+          {
+            "file": "src/session.js",
+            "language": "JavaScript",
+            "sha256": "eeb8dac879d79393845a7a2427b7cc3c3a753714419eae3fc478200fe793c6df"
+          },
+          {
+            "file": "src/weekly-summary.js",
+            "language": "JavaScript",
+            "sha256": "bfe1f8ab6ca9c06f4ed725f4c53ec9b23af4ed10301fbf7b899c59ec1866016f"
+          }
+        ],
+        "unscanned": [],
+        "excluded": 0,
+        "findings": [],
+        "graph": {
+          "schema": "guardrail-security-graph-1",
+          "change": {
+            "id": "reading-log-change",
+            "revision": "afc0e26c7b439bb39402d1147f9d15c7809754a5"
+          },
+          "nodes": [
+            {
+              "id": "change",
+              "type": "change",
+              "changeId": "reading-log-change",
+              "revision": "afc0e26c7b439bb39402d1147f9d15c7809754a5"
+            },
+            {
+              "id": "file:src/weekly-summary.js",
+              "type": "file",
+              "path": "src/weekly-summary.js",
+              "language": "JavaScript",
+              "changed": true,
+              "sha256": "bfe1f8ab6ca9c06f4ed725f4c53ec9b23af4ed10301fbf7b899c59ec1866016f",
+              "lineCount": 18,
+              "l3Coverage": {
+                "status": "scanned",
+                "sha256": "bfe1f8ab6ca9c06f4ed725f4c53ec9b23af4ed10301fbf7b899c59ec1866016f"
+              }
+            },
+            {
+              "id": "file:src/session.js",
+              "type": "file",
+              "path": "src/session.js",
+              "language": "JavaScript",
+              "changed": false,
+              "sha256": "eeb8dac879d79393845a7a2427b7cc3c3a753714419eae3fc478200fe793c6df",
+              "lineCount": 13,
+              "l3Coverage": {
+                "status": "scanned",
+                "sha256": "eeb8dac879d79393845a7a2427b7cc3c3a753714419eae3fc478200fe793c6df"
+              }
+            },
+            {
+              "id": "spec:reading-window",
+              "type": "specification",
+              "specificationId": "reading-window",
+              "source": "SPEC.md",
+              "sha256": "5533378d408a43ed5f5cec13bcf4da3b1153649b36f8296217bb3d89db344fb0"
+            },
+            {
+              "id": "l3-scan",
+              "type": "l3_scan",
+              "status": "passed",
+              "complete": true,
+              "tool": {
+                "name": "guardrail-scan",
+                "engineVersion": "2.1.0",
+                "engineSha256": "079fe84dc10bbb80518565ec1f952bb84e28d6b837c849e989cdce6ac1692739",
+                "ruleCount": 26
+              }
+            }
+          ],
+          "edges": [
+            {
+              "type": "changes",
+              "from": "change",
+              "to": "file:src/weekly-summary.js"
+            },
+            {
+              "type": "provides_context",
+              "from": "change",
+              "to": "file:src/session.js"
+            },
+            {
+              "type": "specifies",
+              "from": "spec:reading-window",
+              "to": "file:src/weekly-summary.js"
+            },
+            {
+              "type": "specifies",
+              "from": "spec:reading-window",
+              "to": "file:src/session.js"
+            },
+            {
+              "type": "declared_dependency",
+              "from": "file:src/weekly-summary.js",
+              "to": "file:src/session.js",
+              "file": "src/weekly-summary.js",
+              "line": 3
+            },
+            {
+              "type": "scan_of_change",
+              "from": "l3-scan",
+              "to": "change"
+            }
+          ]
+        }
+      },
+      "api": {
+        "status": "passed",
+        "complete": true,
+        "exitCode": 0,
+        "scanned": [
+          {
+            "file": "src/weekly-summary.js",
+            "language": "JavaScript",
+            "sha256": "bfe1f8ab6ca9c06f4ed725f4c53ec9b23af4ed10301fbf7b899c59ec1866016f"
+          }
+        ],
+        "unscanned": [],
+        "excluded": 0,
+        "findings": [],
+        "graph": {
+          "schema": "guardrail-security-graph-1",
+          "change": {
+            "id": "reading-log-change",
+            "revision": "afc0e26c7b439bb39402d1147f9d15c7809754a5"
+          },
+          "nodes": [
+            {
+              "id": "change",
+              "type": "change",
+              "changeId": "reading-log-change",
+              "revision": "afc0e26c7b439bb39402d1147f9d15c7809754a5"
+            },
+            {
+              "id": "file:src/weekly-summary.js",
+              "type": "file",
+              "path": "src/weekly-summary.js",
+              "language": "JavaScript",
+              "changed": true,
+              "sha256": "bfe1f8ab6ca9c06f4ed725f4c53ec9b23af4ed10301fbf7b899c59ec1866016f",
+              "lineCount": 18,
+              "l3Coverage": {
+                "status": "scanned",
+                "sha256": "bfe1f8ab6ca9c06f4ed725f4c53ec9b23af4ed10301fbf7b899c59ec1866016f"
+              }
+            },
+            {
+              "id": "file:src/session.js",
+              "type": "file",
+              "path": "src/session.js",
+              "language": "JavaScript",
+              "changed": false,
+              "sha256": "eeb8dac879d79393845a7a2427b7cc3c3a753714419eae3fc478200fe793c6df",
+              "lineCount": 13,
+              "l3Coverage": {
+                "status": "unknown"
+              }
+            },
+            {
+              "id": "spec:reading-window",
+              "type": "specification",
+              "specificationId": "reading-window",
+              "source": "SPEC.md",
+              "sha256": "5533378d408a43ed5f5cec13bcf4da3b1153649b36f8296217bb3d89db344fb0"
+            },
+            {
+              "id": "l3-scan",
+              "type": "l3_scan",
+              "status": "passed",
+              "complete": true,
+              "tool": {
+                "name": "guardrail-scan",
+                "engineVersion": "2.1.0",
+                "engineSha256": "079fe84dc10bbb80518565ec1f952bb84e28d6b837c849e989cdce6ac1692739",
+                "ruleCount": 26
+              }
+            }
+          ],
+          "edges": [
+            {
+              "type": "changes",
+              "from": "change",
+              "to": "file:src/weekly-summary.js"
+            },
+            {
+              "type": "provides_context",
+              "from": "change",
+              "to": "file:src/session.js"
+            },
+            {
+              "type": "specifies",
+              "from": "spec:reading-window",
+              "to": "file:src/weekly-summary.js"
+            },
+            {
+              "type": "specifies",
+              "from": "spec:reading-window",
+              "to": "file:src/session.js"
+            },
+            {
+              "type": "declared_dependency",
+              "from": "file:src/weekly-summary.js",
+              "to": "file:src/session.js",
+              "file": "src/weekly-summary.js",
+              "line": 3
+            },
+            {
+              "type": "scan_of_change",
+              "from": "l3-scan",
+              "to": "change"
+            }
+          ]
+        },
+        "requests": 7
+      },
+      "equalScope": {
+        "inspectedFilesAndHashes": true,
+        "findings": true,
+        "coverageCounts": true,
+        "scanned": 1,
+        "findingCount": 0
+      }
+    },
+    {
+      "id": "inventory-snapshot",
+      "name": "備品棚卸しスナップショット",
+      "size": "small",
+      "description": "ローカルの備品件数を集計し、前回分と比較できるスナップショットを作る。",
+      "sourceCount": 2,
+      "changedCount": 1,
+      "graphInputCount": 2,
+      "engine": "2.1.0",
+      "engineSha256": "079fe84dc10bbb80518565ec1f952bb84e28d6b837c849e989cdce6ac1692739",
+      "ci": {
+        "status": "passed",
+        "complete": true,
+        "exitCode": 0,
+        "scanned": [
+          {
+            "file": "inventory/export.py",
+            "language": "Python",
+            "sha256": "241d1614cf2465601d783ad619b81c6eb2de4bf3e72e3d5321c9d1c2fae62d85"
+          },
+          {
+            "file": "inventory/tag.py",
+            "language": "Python",
+            "sha256": "b5a4c6d6615bcd5c56536ebd4b208b0cbd1ff24ce513d0a9dc49b805ffade8de"
+          }
+        ],
+        "unscanned": [],
+        "excluded": 0,
+        "findings": [
+          {
+            "file": "inventory/tag.py",
+            "line": 5,
+            "ruleId": "V2-HASH",
+            "cwe": "CWE-328",
+            "severity": "medium",
+            "title": "弱いハッシュ方式"
+          }
+        ],
+        "graph": {
+          "schema": "guardrail-security-graph-1",
+          "change": {
+            "id": "inventory-snapshot-change",
+            "revision": "3f7f83ff38e6a319d3f481505dec479930490010"
+          },
+          "nodes": [
+            {
+              "id": "change",
+              "type": "change",
+              "changeId": "inventory-snapshot-change",
+              "revision": "3f7f83ff38e6a319d3f481505dec479930490010"
+            },
+            {
+              "id": "file:inventory/tag.py",
+              "type": "file",
+              "path": "inventory/tag.py",
+              "language": "Python",
+              "changed": true,
+              "sha256": "b5a4c6d6615bcd5c56536ebd4b208b0cbd1ff24ce513d0a9dc49b805ffade8de",
+              "lineCount": 6,
+              "l3Coverage": {
+                "status": "scanned",
+                "sha256": "b5a4c6d6615bcd5c56536ebd4b208b0cbd1ff24ce513d0a9dc49b805ffade8de"
+              }
+            },
+            {
+              "id": "file:inventory/export.py",
+              "type": "file",
+              "path": "inventory/export.py",
+              "language": "Python",
+              "changed": false,
+              "sha256": "241d1614cf2465601d783ad619b81c6eb2de4bf3e72e3d5321c9d1c2fae62d85",
+              "lineCount": 10,
+              "l3Coverage": {
+                "status": "scanned",
+                "sha256": "241d1614cf2465601d783ad619b81c6eb2de4bf3e72e3d5321c9d1c2fae62d85"
+              }
+            },
+            {
+              "id": "spec:inventory-tag",
+              "type": "specification",
+              "specificationId": "inventory-tag",
+              "source": "SPEC.md",
+              "sha256": "4f31b38da0c2ee099c1121181e3f931c66b5b134c6671d2f8c1b461e9d2eb0ec"
+            },
+            {
+              "id": "l3-scan",
+              "type": "l3_scan",
+              "status": "passed",
+              "complete": true,
+              "tool": {
+                "name": "guardrail-scan",
+                "engineVersion": "2.1.0",
+                "engineSha256": "079fe84dc10bbb80518565ec1f952bb84e28d6b837c849e989cdce6ac1692739",
+                "ruleCount": 26
+              }
+            },
+            {
+              "id": "l3-finding:1",
+              "type": "l3_finding",
+              "file": "inventory/tag.py",
+              "line": 5,
+              "ruleId": "V2-HASH",
+              "cwe": "CWE-328",
+              "severity": "medium"
+            }
+          ],
+          "edges": [
+            {
+              "type": "changes",
+              "from": "change",
+              "to": "file:inventory/tag.py"
+            },
+            {
+              "type": "provides_context",
+              "from": "change",
+              "to": "file:inventory/export.py"
+            },
+            {
+              "type": "specifies",
+              "from": "spec:inventory-tag",
+              "to": "file:inventory/export.py"
+            },
+            {
+              "type": "specifies",
+              "from": "spec:inventory-tag",
+              "to": "file:inventory/tag.py"
+            },
+            {
+              "type": "declared_dependency",
+              "from": "file:inventory/export.py",
+              "to": "file:inventory/tag.py",
+              "file": "inventory/export.py",
+              "line": 2
+            },
+            {
+              "type": "scan_of_change",
+              "from": "l3-scan",
+              "to": "change"
+            },
+            {
+              "type": "found_at",
+              "from": "l3-finding:1",
+              "to": "file:inventory/tag.py",
+              "file": "inventory/tag.py",
+              "line": 5
+            },
+            {
+              "type": "reported_by",
+              "from": "l3-finding:1",
+              "to": "l3-scan"
+            }
+          ]
+        }
+      },
+      "api": {
+        "status": "passed",
+        "complete": true,
+        "exitCode": 0,
+        "scanned": [
+          {
+            "file": "inventory/tag.py",
+            "language": "Python",
+            "sha256": "b5a4c6d6615bcd5c56536ebd4b208b0cbd1ff24ce513d0a9dc49b805ffade8de"
+          }
+        ],
+        "unscanned": [],
+        "excluded": 0,
+        "findings": [
+          {
+            "file": "inventory/tag.py",
+            "line": 5,
+            "ruleId": "V2-HASH",
+            "cwe": "CWE-328",
+            "severity": "medium",
+            "title": "弱いハッシュ方式"
+          }
+        ],
+        "graph": {
+          "schema": "guardrail-security-graph-1",
+          "change": {
+            "id": "inventory-snapshot-change",
+            "revision": "3f7f83ff38e6a319d3f481505dec479930490010"
+          },
+          "nodes": [
+            {
+              "id": "change",
+              "type": "change",
+              "changeId": "inventory-snapshot-change",
+              "revision": "3f7f83ff38e6a319d3f481505dec479930490010"
+            },
+            {
+              "id": "file:inventory/tag.py",
+              "type": "file",
+              "path": "inventory/tag.py",
+              "language": "Python",
+              "changed": true,
+              "sha256": "b5a4c6d6615bcd5c56536ebd4b208b0cbd1ff24ce513d0a9dc49b805ffade8de",
+              "lineCount": 6,
+              "l3Coverage": {
+                "status": "scanned",
+                "sha256": "b5a4c6d6615bcd5c56536ebd4b208b0cbd1ff24ce513d0a9dc49b805ffade8de"
+              }
+            },
+            {
+              "id": "file:inventory/export.py",
+              "type": "file",
+              "path": "inventory/export.py",
+              "language": "Python",
+              "changed": false,
+              "sha256": "241d1614cf2465601d783ad619b81c6eb2de4bf3e72e3d5321c9d1c2fae62d85",
+              "lineCount": 10,
+              "l3Coverage": {
+                "status": "unknown"
+              }
+            },
+            {
+              "id": "spec:inventory-tag",
+              "type": "specification",
+              "specificationId": "inventory-tag",
+              "source": "SPEC.md",
+              "sha256": "4f31b38da0c2ee099c1121181e3f931c66b5b134c6671d2f8c1b461e9d2eb0ec"
+            },
+            {
+              "id": "l3-scan",
+              "type": "l3_scan",
+              "status": "passed",
+              "complete": true,
+              "tool": {
+                "name": "guardrail-scan",
+                "engineVersion": "2.1.0",
+                "engineSha256": "079fe84dc10bbb80518565ec1f952bb84e28d6b837c849e989cdce6ac1692739",
+                "ruleCount": 26
+              }
+            },
+            {
+              "id": "l3-finding:1",
+              "type": "l3_finding",
+              "file": "inventory/tag.py",
+              "line": 5,
+              "ruleId": "V2-HASH",
+              "cwe": "CWE-328",
+              "severity": "medium"
+            }
+          ],
+          "edges": [
+            {
+              "type": "changes",
+              "from": "change",
+              "to": "file:inventory/tag.py"
+            },
+            {
+              "type": "provides_context",
+              "from": "change",
+              "to": "file:inventory/export.py"
+            },
+            {
+              "type": "specifies",
+              "from": "spec:inventory-tag",
+              "to": "file:inventory/export.py"
+            },
+            {
+              "type": "specifies",
+              "from": "spec:inventory-tag",
+              "to": "file:inventory/tag.py"
+            },
+            {
+              "type": "declared_dependency",
+              "from": "file:inventory/export.py",
+              "to": "file:inventory/tag.py",
+              "file": "inventory/export.py",
+              "line": 2
+            },
+            {
+              "type": "scan_of_change",
+              "from": "l3-scan",
+              "to": "change"
+            },
+            {
+              "type": "found_at",
+              "from": "l3-finding:1",
+              "to": "file:inventory/tag.py",
+              "file": "inventory/tag.py",
+              "line": 5
+            },
+            {
+              "type": "reported_by",
+              "from": "l3-finding:1",
+              "to": "l3-scan"
+            }
+          ]
+        },
+        "requests": 7
+      },
+      "equalScope": {
+        "inspectedFilesAndHashes": true,
+        "findings": true,
+        "coverageCounts": true,
+        "scanned": 1,
+        "findingCount": 1
+      }
+    },
+    {
+      "id": "workshop-schedule",
+      "name": "工作教室の時間割",
+      "size": "medium",
+      "description": "工作教室の開始時刻から時間割を組み、開催案内用のテキストに整形する架空の製品です。",
+      "sourceCount": 12,
+      "changedCount": 2,
+      "graphInputCount": 6,
+      "engine": "2.1.0",
+      "engineSha256": "079fe84dc10bbb80518565ec1f952bb84e28d6b837c849e989cdce6ac1692739",
+      "ci": {
+        "status": "passed",
+        "complete": true,
+        "exitCode": 0,
+        "scanned": [
+          {
+            "file": "workshop/agenda.py",
+            "language": "Python",
+            "sha256": "7a0aa562ca5f9fd4a4aa70dfbaae9b2e0a3e17545c998144e8bc24b98c65e591"
+          },
+          {
+            "file": "workshop/capacity.py",
+            "language": "Python",
+            "sha256": "989fea5d812f55d18d354cfd8bf4b2f69eb91e59e1ccc4c5ae0e18c5cb6315c4"
+          },
+          {
+            "file": "workshop/display.py",
+            "language": "Python",
+            "sha256": "5f81da040cc4b56b09ce6ec678634829715fb0c9c3a671d40556c89e8653d46a"
+          },
+          {
+            "file": "workshop/duration.py",
+            "language": "Python",
+            "sha256": "01051e97554409bfef17ad0b49bc417122494731dd9c13f22585811ec9cde133"
+          },
+          {
+            "file": "workshop/export.py",
+            "language": "Python",
+            "sha256": "7e85b994509d5b5cff9684c3a50ece7bf310cb659def15a625403d0630bc2b34"
+          },
+          {
+            "file": "workshop/legacy_key.py",
+            "language": "Python",
+            "sha256": "f9f4cc4569298a23e9ec45aba03736d15a35219e39c03a2d047faed88f28a66b"
+          },
+          {
+            "file": "workshop/room.py",
+            "language": "Python",
+            "sha256": "bf30ff038353b734484f8260e18c045847df7d03c054661f77de73369b8245ec"
+          },
+          {
+            "file": "workshop/sample_data.py",
+            "language": "Python",
+            "sha256": "3a630cc3561845d2ff5520af8eacaa0a38503744153defa25b23812e35188d42"
+          },
+          {
+            "file": "workshop/schedule.py",
+            "language": "Python",
+            "sha256": "7d341544989a50d4cdb816fc60ec9e5a52bbe82e7b53fd1c0ac124527077626d"
+          },
+          {
+            "file": "workshop/slots.py",
+            "language": "Python",
+            "sha256": "0f9851fef6a08addae7d3ae755cc7594dfc7b8d6c987f904c1deaad0a90fe11c"
+          },
+          {
+            "file": "workshop/summary.py",
+            "language": "Python",
+            "sha256": "bf44cfa1760e3189d37eb8062f656f3a29cd26a1cbe1ad3927e652a6d4f12823"
+          },
+          {
+            "file": "workshop/title.py",
+            "language": "Python",
+            "sha256": "a9b9f7370a1b4a1f0382def9ac5a9c0d676488d81e88b587063cf7c9a96d4afa"
+          }
+        ],
+        "unscanned": [],
+        "excluded": 0,
+        "findings": [
+          {
+            "file": "workshop/legacy_key.py",
+            "line": 6,
+            "ruleId": "V2-HASH",
+            "cwe": "CWE-328",
+            "severity": "medium",
+            "title": "弱いハッシュ方式"
+          }
+        ],
+        "graph": {
+          "schema": "guardrail-security-graph-1",
+          "change": {
+            "id": "workshop-schedule-change",
+            "revision": "36c23f78a07fdfcdd8319e284ced43dc2eee90b0"
+          },
+          "nodes": [
+            {
+              "id": "change",
+              "type": "change",
+              "changeId": "workshop-schedule-change",
+              "revision": "36c23f78a07fdfcdd8319e284ced43dc2eee90b0"
+            },
+            {
+              "id": "file:workshop/schedule.py",
+              "type": "file",
+              "path": "workshop/schedule.py",
+              "language": "Python",
+              "changed": true,
+              "sha256": "7d341544989a50d4cdb816fc60ec9e5a52bbe82e7b53fd1c0ac124527077626d",
+              "lineCount": 14,
+              "l3Coverage": {
+                "status": "scanned",
+                "sha256": "7d341544989a50d4cdb816fc60ec9e5a52bbe82e7b53fd1c0ac124527077626d"
+              }
+            },
+            {
+              "id": "file:workshop/export.py",
+              "type": "file",
+              "path": "workshop/export.py",
+              "language": "Python",
+              "changed": true,
+              "sha256": "7e85b994509d5b5cff9684c3a50ece7bf310cb659def15a625403d0630bc2b34",
+              "lineCount": 10,
+              "l3Coverage": {
+                "status": "scanned",
+                "sha256": "7e85b994509d5b5cff9684c3a50ece7bf310cb659def15a625403d0630bc2b34"
+              }
+            },
+            {
+              "id": "file:workshop/duration.py",
+              "type": "file",
+              "path": "workshop/duration.py",
+              "language": "Python",
+              "changed": false,
+              "sha256": "01051e97554409bfef17ad0b49bc417122494731dd9c13f22585811ec9cde133",
+              "lineCount": 3,
+              "l3Coverage": {
+                "status": "scanned",
+                "sha256": "01051e97554409bfef17ad0b49bc417122494731dd9c13f22585811ec9cde133"
+              }
+            },
+            {
+              "id": "file:workshop/title.py",
+              "type": "file",
+              "path": "workshop/title.py",
+              "language": "Python",
+              "changed": false,
+              "sha256": "a9b9f7370a1b4a1f0382def9ac5a9c0d676488d81e88b587063cf7c9a96d4afa",
+              "lineCount": 3,
+              "l3Coverage": {
+                "status": "scanned",
+                "sha256": "a9b9f7370a1b4a1f0382def9ac5a9c0d676488d81e88b587063cf7c9a96d4afa"
+              }
+            },
+            {
+              "id": "file:workshop/legacy_key.py",
+              "type": "file",
+              "path": "workshop/legacy_key.py",
+              "language": "Python",
+              "changed": false,
+              "sha256": "f9f4cc4569298a23e9ec45aba03736d15a35219e39c03a2d047faed88f28a66b",
+              "lineCount": 7,
+              "l3Coverage": {
+                "status": "scanned",
+                "sha256": "f9f4cc4569298a23e9ec45aba03736d15a35219e39c03a2d047faed88f28a66b"
+              }
+            },
+            {
+              "id": "file:workshop/display.py",
+              "type": "file",
+              "path": "workshop/display.py",
+              "language": "Python",
+              "changed": false,
+              "sha256": "5f81da040cc4b56b09ce6ec678634829715fb0c9c3a671d40556c89e8653d46a",
+              "lineCount": 4,
+              "l3Coverage": {
+                "status": "scanned",
+                "sha256": "5f81da040cc4b56b09ce6ec678634829715fb0c9c3a671d40556c89e8653d46a"
+              }
+            },
+            {
+              "id": "spec:workshop-times",
+              "type": "specification",
+              "specificationId": "workshop-times",
+              "source": "SPEC.md",
+              "sha256": "90afd70e4d6c8eac9a943fb6708121bd789c50c1b44e0d5782f6c299600e1ad2"
+            },
+            {
+              "id": "spec:workshop-labels",
+              "type": "specification",
+              "specificationId": "workshop-labels",
+              "source": "SPEC.md",
+              "sha256": "b70c7898e37f4df171a479d68ea318b0aeca94c4a300d038ac0e65c134527ae8"
+            },
+            {
+              "id": "l3-scan",
+              "type": "l3_scan",
+              "status": "passed",
+              "complete": true,
+              "tool": {
+                "name": "guardrail-scan",
+                "engineVersion": "2.1.0",
+                "engineSha256": "079fe84dc10bbb80518565ec1f952bb84e28d6b837c849e989cdce6ac1692739",
+                "ruleCount": 26
+              }
+            },
+            {
+              "id": "l3-finding:1",
+              "type": "l3_finding",
+              "file": "workshop/legacy_key.py",
+              "line": 6,
+              "ruleId": "V2-HASH",
+              "cwe": "CWE-328",
+              "severity": "medium"
+            }
+          ],
+          "edges": [
+            {
+              "type": "changes",
+              "from": "change",
+              "to": "file:workshop/schedule.py"
+            },
+            {
+              "type": "changes",
+              "from": "change",
+              "to": "file:workshop/export.py"
+            },
+            {
+              "type": "provides_context",
+              "from": "change",
+              "to": "file:workshop/duration.py"
+            },
+            {
+              "type": "provides_context",
+              "from": "change",
+              "to": "file:workshop/title.py"
+            },
+            {
+              "type": "provides_context",
+              "from": "change",
+              "to": "file:workshop/legacy_key.py"
+            },
+            {
+              "type": "provides_context",
+              "from": "change",
+              "to": "file:workshop/display.py"
+            },
+            {
+              "type": "specifies",
+              "from": "spec:workshop-times",
+              "to": "file:workshop/export.py"
+            },
+            {
+              "type": "specifies",
+              "from": "spec:workshop-times",
+              "to": "file:workshop/schedule.py"
+            },
+            {
+              "type": "specifies",
+              "from": "spec:workshop-times",
+              "to": "file:workshop/duration.py"
+            },
+            {
+              "type": "specifies",
+              "from": "spec:workshop-times",
+              "to": "file:workshop/display.py"
+            },
+            {
+              "type": "specifies",
+              "from": "spec:workshop-labels",
+              "to": "file:workshop/schedule.py"
+            },
+            {
+              "type": "specifies",
+              "from": "spec:workshop-labels",
+              "to": "file:workshop/title.py"
+            },
+            {
+              "type": "specifies",
+              "from": "spec:workshop-labels",
+              "to": "file:workshop/legacy_key.py"
+            },
+            {
+              "type": "declared_dependency",
+              "from": "file:workshop/schedule.py",
+              "to": "file:workshop/duration.py",
+              "file": "workshop/schedule.py",
+              "line": 1
+            },
+            {
+              "type": "declared_dependency",
+              "from": "file:workshop/schedule.py",
+              "to": "file:workshop/title.py",
+              "file": "workshop/schedule.py",
+              "line": 2
+            },
+            {
+              "type": "declared_dependency",
+              "from": "file:workshop/schedule.py",
+              "to": "file:workshop/legacy_key.py",
+              "file": "workshop/schedule.py",
+              "line": 3
+            },
+            {
+              "type": "declared_dependency",
+              "from": "file:workshop/export.py",
+              "to": "file:workshop/schedule.py",
+              "file": "workshop/export.py",
+              "line": 1
+            },
+            {
+              "type": "declared_dependency",
+              "from": "file:workshop/export.py",
+              "to": "file:workshop/display.py",
+              "file": "workshop/export.py",
+              "line": 2
+            },
+            {
+              "type": "scan_of_change",
+              "from": "l3-scan",
+              "to": "change"
+            },
+            {
+              "type": "found_at",
+              "from": "l3-finding:1",
+              "to": "file:workshop/legacy_key.py",
+              "file": "workshop/legacy_key.py",
+              "line": 6
+            },
+            {
+              "type": "reported_by",
+              "from": "l3-finding:1",
+              "to": "l3-scan"
+            }
+          ]
+        }
+      },
+      "api": {
+        "status": "passed",
+        "complete": true,
+        "exitCode": 0,
+        "scanned": [
+          {
+            "file": "workshop/schedule.py",
+            "language": "Python",
+            "sha256": "7d341544989a50d4cdb816fc60ec9e5a52bbe82e7b53fd1c0ac124527077626d"
+          },
+          {
+            "file": "workshop/export.py",
+            "language": "Python",
+            "sha256": "7e85b994509d5b5cff9684c3a50ece7bf310cb659def15a625403d0630bc2b34"
+          }
+        ],
+        "unscanned": [],
+        "excluded": 0,
+        "findings": [],
+        "graph": {
+          "schema": "guardrail-security-graph-1",
+          "change": {
+            "id": "workshop-schedule-change",
+            "revision": "36c23f78a07fdfcdd8319e284ced43dc2eee90b0"
+          },
+          "nodes": [
+            {
+              "id": "change",
+              "type": "change",
+              "changeId": "workshop-schedule-change",
+              "revision": "36c23f78a07fdfcdd8319e284ced43dc2eee90b0"
+            },
+            {
+              "id": "file:workshop/schedule.py",
+              "type": "file",
+              "path": "workshop/schedule.py",
+              "language": "Python",
+              "changed": true,
+              "sha256": "7d341544989a50d4cdb816fc60ec9e5a52bbe82e7b53fd1c0ac124527077626d",
+              "lineCount": 14,
+              "l3Coverage": {
+                "status": "scanned",
+                "sha256": "7d341544989a50d4cdb816fc60ec9e5a52bbe82e7b53fd1c0ac124527077626d"
+              }
+            },
+            {
+              "id": "file:workshop/export.py",
+              "type": "file",
+              "path": "workshop/export.py",
+              "language": "Python",
+              "changed": true,
+              "sha256": "7e85b994509d5b5cff9684c3a50ece7bf310cb659def15a625403d0630bc2b34",
+              "lineCount": 10,
+              "l3Coverage": {
+                "status": "scanned",
+                "sha256": "7e85b994509d5b5cff9684c3a50ece7bf310cb659def15a625403d0630bc2b34"
+              }
+            },
+            {
+              "id": "file:workshop/duration.py",
+              "type": "file",
+              "path": "workshop/duration.py",
+              "language": "Python",
+              "changed": false,
+              "sha256": "01051e97554409bfef17ad0b49bc417122494731dd9c13f22585811ec9cde133",
+              "lineCount": 3,
+              "l3Coverage": {
+                "status": "unknown"
+              }
+            },
+            {
+              "id": "file:workshop/title.py",
+              "type": "file",
+              "path": "workshop/title.py",
+              "language": "Python",
+              "changed": false,
+              "sha256": "a9b9f7370a1b4a1f0382def9ac5a9c0d676488d81e88b587063cf7c9a96d4afa",
+              "lineCount": 3,
+              "l3Coverage": {
+                "status": "unknown"
+              }
+            },
+            {
+              "id": "file:workshop/legacy_key.py",
+              "type": "file",
+              "path": "workshop/legacy_key.py",
+              "language": "Python",
+              "changed": false,
+              "sha256": "f9f4cc4569298a23e9ec45aba03736d15a35219e39c03a2d047faed88f28a66b",
+              "lineCount": 7,
+              "l3Coverage": {
+                "status": "unknown"
+              }
+            },
+            {
+              "id": "file:workshop/display.py",
+              "type": "file",
+              "path": "workshop/display.py",
+              "language": "Python",
+              "changed": false,
+              "sha256": "5f81da040cc4b56b09ce6ec678634829715fb0c9c3a671d40556c89e8653d46a",
+              "lineCount": 4,
+              "l3Coverage": {
+                "status": "unknown"
+              }
+            },
+            {
+              "id": "spec:workshop-times",
+              "type": "specification",
+              "specificationId": "workshop-times",
+              "source": "SPEC.md",
+              "sha256": "90afd70e4d6c8eac9a943fb6708121bd789c50c1b44e0d5782f6c299600e1ad2"
+            },
+            {
+              "id": "spec:workshop-labels",
+              "type": "specification",
+              "specificationId": "workshop-labels",
+              "source": "SPEC.md",
+              "sha256": "b70c7898e37f4df171a479d68ea318b0aeca94c4a300d038ac0e65c134527ae8"
+            },
+            {
+              "id": "l3-scan",
+              "type": "l3_scan",
+              "status": "passed",
+              "complete": true,
+              "tool": {
+                "name": "guardrail-scan",
+                "engineVersion": "2.1.0",
+                "engineSha256": "079fe84dc10bbb80518565ec1f952bb84e28d6b837c849e989cdce6ac1692739",
+                "ruleCount": 26
+              }
+            }
+          ],
+          "edges": [
+            {
+              "type": "changes",
+              "from": "change",
+              "to": "file:workshop/schedule.py"
+            },
+            {
+              "type": "changes",
+              "from": "change",
+              "to": "file:workshop/export.py"
+            },
+            {
+              "type": "provides_context",
+              "from": "change",
+              "to": "file:workshop/duration.py"
+            },
+            {
+              "type": "provides_context",
+              "from": "change",
+              "to": "file:workshop/title.py"
+            },
+            {
+              "type": "provides_context",
+              "from": "change",
+              "to": "file:workshop/legacy_key.py"
+            },
+            {
+              "type": "provides_context",
+              "from": "change",
+              "to": "file:workshop/display.py"
+            },
+            {
+              "type": "specifies",
+              "from": "spec:workshop-times",
+              "to": "file:workshop/export.py"
+            },
+            {
+              "type": "specifies",
+              "from": "spec:workshop-times",
+              "to": "file:workshop/schedule.py"
+            },
+            {
+              "type": "specifies",
+              "from": "spec:workshop-times",
+              "to": "file:workshop/duration.py"
+            },
+            {
+              "type": "specifies",
+              "from": "spec:workshop-times",
+              "to": "file:workshop/display.py"
+            },
+            {
+              "type": "specifies",
+              "from": "spec:workshop-labels",
+              "to": "file:workshop/schedule.py"
+            },
+            {
+              "type": "specifies",
+              "from": "spec:workshop-labels",
+              "to": "file:workshop/title.py"
+            },
+            {
+              "type": "specifies",
+              "from": "spec:workshop-labels",
+              "to": "file:workshop/legacy_key.py"
+            },
+            {
+              "type": "declared_dependency",
+              "from": "file:workshop/schedule.py",
+              "to": "file:workshop/duration.py",
+              "file": "workshop/schedule.py",
+              "line": 1
+            },
+            {
+              "type": "declared_dependency",
+              "from": "file:workshop/schedule.py",
+              "to": "file:workshop/title.py",
+              "file": "workshop/schedule.py",
+              "line": 2
+            },
+            {
+              "type": "declared_dependency",
+              "from": "file:workshop/schedule.py",
+              "to": "file:workshop/legacy_key.py",
+              "file": "workshop/schedule.py",
+              "line": 3
+            },
+            {
+              "type": "declared_dependency",
+              "from": "file:workshop/export.py",
+              "to": "file:workshop/schedule.py",
+              "file": "workshop/export.py",
+              "line": 1
+            },
+            {
+              "type": "declared_dependency",
+              "from": "file:workshop/export.py",
+              "to": "file:workshop/display.py",
+              "file": "workshop/export.py",
+              "line": 2
+            },
+            {
+              "type": "scan_of_change",
+              "from": "l3-scan",
+              "to": "change"
+            }
+          ]
+        },
+        "requests": 8
+      },
+      "equalScope": {
+        "inspectedFilesAndHashes": true,
+        "findings": true,
+        "coverageCounts": true,
+        "scanned": 2,
+        "findingCount": 0
+      }
+    },
+    {
+      "id": "craft-inventory",
+      "name": "手芸材料の在庫表",
+      "size": "medium",
+      "description": "色や種類が異なる手芸材料を整理し、紙の棚ラベル向けに一覧を作る架空の製品です。",
+      "sourceCount": 12,
+      "changedCount": 2,
+      "graphInputCount": 7,
+      "engine": "2.1.0",
+      "engineSha256": "079fe84dc10bbb80518565ec1f952bb84e28d6b837c849e989cdce6ac1692739",
+      "ci": {
+        "status": "passed",
+        "complete": true,
+        "exitCode": 0,
+        "scanned": [
+          {
+            "file": "inventory/catalog.js",
+            "language": "JavaScript",
+            "sha256": "de004751cbbf7cb12aaa4dc4c9f3963f51501d833d18a18a3e558cc97ea4757f"
+          },
+          {
+            "file": "inventory/category.js",
+            "language": "JavaScript",
+            "sha256": "e7345ea20ee4b4cb98f016fcc712ccd7c7d9bece04cdd944ac79325a996aa3c2"
+          },
+          {
+            "file": "inventory/format.js",
+            "language": "JavaScript",
+            "sha256": "8fc3f6f81899e89cd091bb50adacd13e6d489a6b6d933143b528bdc93b48d096"
+          },
+          {
+            "file": "inventory/history-key.js",
+            "language": "JavaScript",
+            "sha256": "67b20bbfe07490a94d4fbe6af3fd6b881f4d3dddaac8ac5aedcf25f964e578a7"
+          },
+          {
+            "file": "inventory/history.js",
+            "language": "JavaScript",
+            "sha256": "db2777155f5431d011fa885c3e1c67601b2d7e102cc50ccf9c1dc795aa2d8506"
+          },
+          {
+            "file": "inventory/item.js",
+            "language": "JavaScript",
+            "sha256": "89b82fbaa1592238be6f5b9fcb94845f1a201ca613562741f4bc3e4207f0c168"
+          },
+          {
+            "file": "inventory/label-key.js",
+            "language": "JavaScript",
+            "sha256": "a5d303dfaac630c67c9f8d40d7f49d852b36a0a80db5fe1f6dbaadc8da580163"
+          },
+          {
+            "file": "inventory/legacy-key.js",
+            "language": "JavaScript",
+            "sha256": "d9b0291d627521d07930071418253decbe796e9b3535d3aaba68c6583fbbc390"
+          },
+          {
+            "file": "inventory/price.js",
+            "language": "JavaScript",
+            "sha256": "42ade61f9e9f10f3d52fb04bc973381f809f581015792238cccab4a79150f42a"
+          },
+          {
+            "file": "inventory/sample-data.js",
+            "language": "JavaScript",
+            "sha256": "6cc9ef1cc1a55ea048e7112c6788b8f82550666b5f9996e0184eba115ed471c0"
+          },
+          {
+            "file": "inventory/stock.js",
+            "language": "JavaScript",
+            "sha256": "47abe0d2d882f944c6c0242cce0f3671343d4f92cc1880a306f0ba920de2b083"
+          },
+          {
+            "file": "inventory/summary.js",
+            "language": "JavaScript",
+            "sha256": "10d1120aecb95ebcbcac777bad14c10d7ba6d08d0f42cf518e1fb795f5538ca5"
+          }
+        ],
+        "unscanned": [],
+        "excluded": 0,
+        "findings": [
+          {
+            "file": "inventory/history-key.js",
+            "line": 4,
+            "ruleId": "V2-HASH",
+            "cwe": "CWE-328",
+            "severity": "medium",
+            "title": "弱いハッシュ方式"
+          },
+          {
+            "file": "inventory/label-key.js",
+            "line": 5,
+            "ruleId": "V2-HASH",
+            "cwe": "CWE-328",
+            "severity": "medium",
+            "title": "弱いハッシュ方式"
+          },
+          {
+            "file": "inventory/legacy-key.js",
+            "line": 5,
+            "ruleId": "V2-HASH",
+            "cwe": "CWE-328",
+            "severity": "medium",
+            "title": "弱いハッシュ方式"
+          }
+        ],
+        "graph": {
+          "schema": "guardrail-security-graph-1",
+          "change": {
+            "id": "craft-inventory-change",
+            "revision": "4d0390cf35dc51cfc0cf4e09a1e7f95e77f27aed"
+          },
+          "nodes": [
+            {
+              "id": "change",
+              "type": "change",
+              "changeId": "craft-inventory-change",
+              "revision": "4d0390cf35dc51cfc0cf4e09a1e7f95e77f27aed"
+            },
+            {
+              "id": "file:inventory/catalog.js",
+              "type": "file",
+              "path": "inventory/catalog.js",
+              "language": "JavaScript",
+              "changed": true,
+              "sha256": "de004751cbbf7cb12aaa4dc4c9f3963f51501d833d18a18a3e558cc97ea4757f",
+              "lineCount": 15,
+              "l3Coverage": {
+                "status": "scanned",
+                "sha256": "de004751cbbf7cb12aaa4dc4c9f3963f51501d833d18a18a3e558cc97ea4757f"
+              }
+            },
+            {
+              "id": "file:inventory/label-key.js",
+              "type": "file",
+              "path": "inventory/label-key.js",
+              "language": "JavaScript",
+              "changed": true,
+              "sha256": "a5d303dfaac630c67c9f8d40d7f49d852b36a0a80db5fe1f6dbaadc8da580163",
+              "lineCount": 7,
+              "l3Coverage": {
+                "status": "scanned",
+                "sha256": "a5d303dfaac630c67c9f8d40d7f49d852b36a0a80db5fe1f6dbaadc8da580163"
+              }
+            },
+            {
+              "id": "file:inventory/legacy-key.js",
+              "type": "file",
+              "path": "inventory/legacy-key.js",
+              "language": "JavaScript",
+              "changed": false,
+              "sha256": "d9b0291d627521d07930071418253decbe796e9b3535d3aaba68c6583fbbc390",
+              "lineCount": 7,
+              "l3Coverage": {
+                "status": "scanned",
+                "sha256": "d9b0291d627521d07930071418253decbe796e9b3535d3aaba68c6583fbbc390"
+              }
+            },
+            {
+              "id": "file:inventory/item.js",
+              "type": "file",
+              "path": "inventory/item.js",
+              "language": "JavaScript",
+              "changed": false,
+              "sha256": "89b82fbaa1592238be6f5b9fcb94845f1a201ca613562741f4bc3e4207f0c168",
+              "lineCount": 7,
+              "l3Coverage": {
+                "status": "scanned",
+                "sha256": "89b82fbaa1592238be6f5b9fcb94845f1a201ca613562741f4bc3e4207f0c168"
+              }
+            },
+            {
+              "id": "file:inventory/format.js",
+              "type": "file",
+              "path": "inventory/format.js",
+              "language": "JavaScript",
+              "changed": false,
+              "sha256": "8fc3f6f81899e89cd091bb50adacd13e6d489a6b6d933143b528bdc93b48d096",
+              "lineCount": 4,
+              "l3Coverage": {
+                "status": "scanned",
+                "sha256": "8fc3f6f81899e89cd091bb50adacd13e6d489a6b6d933143b528bdc93b48d096"
+              }
+            },
+            {
+              "id": "file:inventory/category.js",
+              "type": "file",
+              "path": "inventory/category.js",
+              "language": "JavaScript",
+              "changed": false,
+              "sha256": "e7345ea20ee4b4cb98f016fcc712ccd7c7d9bece04cdd944ac79325a996aa3c2",
+              "lineCount": 6,
+              "l3Coverage": {
+                "status": "scanned",
+                "sha256": "e7345ea20ee4b4cb98f016fcc712ccd7c7d9bece04cdd944ac79325a996aa3c2"
+              }
+            },
+            {
+              "id": "file:inventory/stock.js",
+              "type": "file",
+              "path": "inventory/stock.js",
+              "language": "JavaScript",
+              "changed": false,
+              "sha256": "47abe0d2d882f944c6c0242cce0f3671343d4f92cc1880a306f0ba920de2b083",
+              "lineCount": 4,
+              "l3Coverage": {
+                "status": "scanned",
+                "sha256": "47abe0d2d882f944c6c0242cce0f3671343d4f92cc1880a306f0ba920de2b083"
+              }
+            },
+            {
+              "id": "spec:inventory-stock",
+              "type": "specification",
+              "specificationId": "inventory-stock",
+              "source": "SPEC.md",
+              "sha256": "8ec74925d64963ce10fdcc3cfe6ee557965f6a7457682781134047252309a31c"
+            },
+            {
+              "id": "spec:inventory-labels",
+              "type": "specification",
+              "specificationId": "inventory-labels",
+              "source": "SPEC.md",
+              "sha256": "c9006cfc97ecc1db0c373311eebf2abb8f55e98bfe315de50b35c3e32eb2d11d"
+            },
+            {
+              "id": "l3-scan",
+              "type": "l3_scan",
+              "status": "passed",
+              "complete": true,
+              "tool": {
+                "name": "guardrail-scan",
+                "engineVersion": "2.1.0",
+                "engineSha256": "079fe84dc10bbb80518565ec1f952bb84e28d6b837c849e989cdce6ac1692739",
+                "ruleCount": 26
+              }
+            },
+            {
+              "id": "l3-finding:1",
+              "type": "l3_finding",
+              "file": "inventory/label-key.js",
+              "line": 5,
+              "ruleId": "V2-HASH",
+              "cwe": "CWE-328",
+              "severity": "medium"
+            },
+            {
+              "id": "l3-finding:2",
+              "type": "l3_finding",
+              "file": "inventory/legacy-key.js",
+              "line": 5,
+              "ruleId": "V2-HASH",
+              "cwe": "CWE-328",
+              "severity": "medium"
+            }
+          ],
+          "edges": [
+            {
+              "type": "changes",
+              "from": "change",
+              "to": "file:inventory/catalog.js"
+            },
+            {
+              "type": "changes",
+              "from": "change",
+              "to": "file:inventory/label-key.js"
+            },
+            {
+              "type": "provides_context",
+              "from": "change",
+              "to": "file:inventory/legacy-key.js"
+            },
+            {
+              "type": "provides_context",
+              "from": "change",
+              "to": "file:inventory/item.js"
+            },
+            {
+              "type": "provides_context",
+              "from": "change",
+              "to": "file:inventory/format.js"
+            },
+            {
+              "type": "provides_context",
+              "from": "change",
+              "to": "file:inventory/category.js"
+            },
+            {
+              "type": "provides_context",
+              "from": "change",
+              "to": "file:inventory/stock.js"
+            },
+            {
+              "type": "specifies",
+              "from": "spec:inventory-stock",
+              "to": "file:inventory/catalog.js"
+            },
+            {
+              "type": "specifies",
+              "from": "spec:inventory-stock",
+              "to": "file:inventory/item.js"
+            },
+            {
+              "type": "specifies",
+              "from": "spec:inventory-stock",
+              "to": "file:inventory/stock.js"
+            },
+            {
+              "type": "specifies",
+              "from": "spec:inventory-labels",
+              "to": "file:inventory/catalog.js"
+            },
+            {
+              "type": "specifies",
+              "from": "spec:inventory-labels",
+              "to": "file:inventory/label-key.js"
+            },
+            {
+              "type": "specifies",
+              "from": "spec:inventory-labels",
+              "to": "file:inventory/legacy-key.js"
+            },
+            {
+              "type": "declared_dependency",
+              "from": "file:inventory/catalog.js",
+              "to": "file:inventory/item.js",
+              "file": "inventory/catalog.js",
+              "line": 1
+            },
+            {
+              "type": "declared_dependency",
+              "from": "file:inventory/catalog.js",
+              "to": "file:inventory/label-key.js",
+              "file": "inventory/catalog.js",
+              "line": 2
+            },
+            {
+              "type": "declared_dependency",
+              "from": "file:inventory/catalog.js",
+              "to": "file:inventory/legacy-key.js",
+              "file": "inventory/catalog.js",
+              "line": 3
+            },
+            {
+              "type": "declared_dependency",
+              "from": "file:inventory/catalog.js",
+              "to": "file:inventory/stock.js",
+              "file": "inventory/catalog.js",
+              "line": 4
+            },
+            {
+              "type": "declared_dependency",
+              "from": "file:inventory/item.js",
+              "to": "file:inventory/format.js",
+              "file": "inventory/item.js",
+              "line": 1
+            },
+            {
+              "type": "declared_dependency",
+              "from": "file:inventory/item.js",
+              "to": "file:inventory/category.js",
+              "file": "inventory/item.js",
+              "line": 2
+            },
+            {
+              "type": "scan_of_change",
+              "from": "l3-scan",
+              "to": "change"
+            },
+            {
+              "type": "found_at",
+              "from": "l3-finding:1",
+              "to": "file:inventory/label-key.js",
+              "file": "inventory/label-key.js",
+              "line": 5
+            },
+            {
+              "type": "reported_by",
+              "from": "l3-finding:1",
+              "to": "l3-scan"
+            },
+            {
+              "type": "found_at",
+              "from": "l3-finding:2",
+              "to": "file:inventory/legacy-key.js",
+              "file": "inventory/legacy-key.js",
+              "line": 5
+            },
+            {
+              "type": "reported_by",
+              "from": "l3-finding:2",
+              "to": "l3-scan"
+            }
+          ]
+        }
+      },
+      "api": {
+        "status": "passed",
+        "complete": true,
+        "exitCode": 0,
+        "scanned": [
+          {
+            "file": "inventory/catalog.js",
+            "language": "JavaScript",
+            "sha256": "de004751cbbf7cb12aaa4dc4c9f3963f51501d833d18a18a3e558cc97ea4757f"
+          },
+          {
+            "file": "inventory/label-key.js",
+            "language": "JavaScript",
+            "sha256": "a5d303dfaac630c67c9f8d40d7f49d852b36a0a80db5fe1f6dbaadc8da580163"
+          }
+        ],
+        "unscanned": [],
+        "excluded": 0,
+        "findings": [
+          {
+            "file": "inventory/label-key.js",
+            "line": 5,
+            "ruleId": "V2-HASH",
+            "cwe": "CWE-328",
+            "severity": "medium",
+            "title": "弱いハッシュ方式"
+          }
+        ],
+        "graph": {
+          "schema": "guardrail-security-graph-1",
+          "change": {
+            "id": "craft-inventory-change",
+            "revision": "4d0390cf35dc51cfc0cf4e09a1e7f95e77f27aed"
+          },
+          "nodes": [
+            {
+              "id": "change",
+              "type": "change",
+              "changeId": "craft-inventory-change",
+              "revision": "4d0390cf35dc51cfc0cf4e09a1e7f95e77f27aed"
+            },
+            {
+              "id": "file:inventory/catalog.js",
+              "type": "file",
+              "path": "inventory/catalog.js",
+              "language": "JavaScript",
+              "changed": true,
+              "sha256": "de004751cbbf7cb12aaa4dc4c9f3963f51501d833d18a18a3e558cc97ea4757f",
+              "lineCount": 15,
+              "l3Coverage": {
+                "status": "scanned",
+                "sha256": "de004751cbbf7cb12aaa4dc4c9f3963f51501d833d18a18a3e558cc97ea4757f"
+              }
+            },
+            {
+              "id": "file:inventory/label-key.js",
+              "type": "file",
+              "path": "inventory/label-key.js",
+              "language": "JavaScript",
+              "changed": true,
+              "sha256": "a5d303dfaac630c67c9f8d40d7f49d852b36a0a80db5fe1f6dbaadc8da580163",
+              "lineCount": 7,
+              "l3Coverage": {
+                "status": "scanned",
+                "sha256": "a5d303dfaac630c67c9f8d40d7f49d852b36a0a80db5fe1f6dbaadc8da580163"
+              }
+            },
+            {
+              "id": "file:inventory/legacy-key.js",
+              "type": "file",
+              "path": "inventory/legacy-key.js",
+              "language": "JavaScript",
+              "changed": false,
+              "sha256": "d9b0291d627521d07930071418253decbe796e9b3535d3aaba68c6583fbbc390",
+              "lineCount": 7,
+              "l3Coverage": {
+                "status": "unknown"
+              }
+            },
+            {
+              "id": "file:inventory/item.js",
+              "type": "file",
+              "path": "inventory/item.js",
+              "language": "JavaScript",
+              "changed": false,
+              "sha256": "89b82fbaa1592238be6f5b9fcb94845f1a201ca613562741f4bc3e4207f0c168",
+              "lineCount": 7,
+              "l3Coverage": {
+                "status": "unknown"
+              }
+            },
+            {
+              "id": "file:inventory/format.js",
+              "type": "file",
+              "path": "inventory/format.js",
+              "language": "JavaScript",
+              "changed": false,
+              "sha256": "8fc3f6f81899e89cd091bb50adacd13e6d489a6b6d933143b528bdc93b48d096",
+              "lineCount": 4,
+              "l3Coverage": {
+                "status": "unknown"
+              }
+            },
+            {
+              "id": "file:inventory/category.js",
+              "type": "file",
+              "path": "inventory/category.js",
+              "language": "JavaScript",
+              "changed": false,
+              "sha256": "e7345ea20ee4b4cb98f016fcc712ccd7c7d9bece04cdd944ac79325a996aa3c2",
+              "lineCount": 6,
+              "l3Coverage": {
+                "status": "unknown"
+              }
+            },
+            {
+              "id": "file:inventory/stock.js",
+              "type": "file",
+              "path": "inventory/stock.js",
+              "language": "JavaScript",
+              "changed": false,
+              "sha256": "47abe0d2d882f944c6c0242cce0f3671343d4f92cc1880a306f0ba920de2b083",
+              "lineCount": 4,
+              "l3Coverage": {
+                "status": "unknown"
+              }
+            },
+            {
+              "id": "spec:inventory-stock",
+              "type": "specification",
+              "specificationId": "inventory-stock",
+              "source": "SPEC.md",
+              "sha256": "8ec74925d64963ce10fdcc3cfe6ee557965f6a7457682781134047252309a31c"
+            },
+            {
+              "id": "spec:inventory-labels",
+              "type": "specification",
+              "specificationId": "inventory-labels",
+              "source": "SPEC.md",
+              "sha256": "c9006cfc97ecc1db0c373311eebf2abb8f55e98bfe315de50b35c3e32eb2d11d"
+            },
+            {
+              "id": "l3-scan",
+              "type": "l3_scan",
+              "status": "passed",
+              "complete": true,
+              "tool": {
+                "name": "guardrail-scan",
+                "engineVersion": "2.1.0",
+                "engineSha256": "079fe84dc10bbb80518565ec1f952bb84e28d6b837c849e989cdce6ac1692739",
+                "ruleCount": 26
+              }
+            },
+            {
+              "id": "l3-finding:1",
+              "type": "l3_finding",
+              "file": "inventory/label-key.js",
+              "line": 5,
+              "ruleId": "V2-HASH",
+              "cwe": "CWE-328",
+              "severity": "medium"
+            }
+          ],
+          "edges": [
+            {
+              "type": "changes",
+              "from": "change",
+              "to": "file:inventory/catalog.js"
+            },
+            {
+              "type": "changes",
+              "from": "change",
+              "to": "file:inventory/label-key.js"
+            },
+            {
+              "type": "provides_context",
+              "from": "change",
+              "to": "file:inventory/legacy-key.js"
+            },
+            {
+              "type": "provides_context",
+              "from": "change",
+              "to": "file:inventory/item.js"
+            },
+            {
+              "type": "provides_context",
+              "from": "change",
+              "to": "file:inventory/format.js"
+            },
+            {
+              "type": "provides_context",
+              "from": "change",
+              "to": "file:inventory/category.js"
+            },
+            {
+              "type": "provides_context",
+              "from": "change",
+              "to": "file:inventory/stock.js"
+            },
+            {
+              "type": "specifies",
+              "from": "spec:inventory-stock",
+              "to": "file:inventory/catalog.js"
+            },
+            {
+              "type": "specifies",
+              "from": "spec:inventory-stock",
+              "to": "file:inventory/item.js"
+            },
+            {
+              "type": "specifies",
+              "from": "spec:inventory-stock",
+              "to": "file:inventory/stock.js"
+            },
+            {
+              "type": "specifies",
+              "from": "spec:inventory-labels",
+              "to": "file:inventory/catalog.js"
+            },
+            {
+              "type": "specifies",
+              "from": "spec:inventory-labels",
+              "to": "file:inventory/label-key.js"
+            },
+            {
+              "type": "specifies",
+              "from": "spec:inventory-labels",
+              "to": "file:inventory/legacy-key.js"
+            },
+            {
+              "type": "declared_dependency",
+              "from": "file:inventory/catalog.js",
+              "to": "file:inventory/item.js",
+              "file": "inventory/catalog.js",
+              "line": 1
+            },
+            {
+              "type": "declared_dependency",
+              "from": "file:inventory/catalog.js",
+              "to": "file:inventory/label-key.js",
+              "file": "inventory/catalog.js",
+              "line": 2
+            },
+            {
+              "type": "declared_dependency",
+              "from": "file:inventory/catalog.js",
+              "to": "file:inventory/legacy-key.js",
+              "file": "inventory/catalog.js",
+              "line": 3
+            },
+            {
+              "type": "declared_dependency",
+              "from": "file:inventory/catalog.js",
+              "to": "file:inventory/stock.js",
+              "file": "inventory/catalog.js",
+              "line": 4
+            },
+            {
+              "type": "declared_dependency",
+              "from": "file:inventory/item.js",
+              "to": "file:inventory/format.js",
+              "file": "inventory/item.js",
+              "line": 1
+            },
+            {
+              "type": "declared_dependency",
+              "from": "file:inventory/item.js",
+              "to": "file:inventory/category.js",
+              "file": "inventory/item.js",
+              "line": 2
+            },
+            {
+              "type": "scan_of_change",
+              "from": "l3-scan",
+              "to": "change"
+            },
+            {
+              "type": "found_at",
+              "from": "l3-finding:1",
+              "to": "file:inventory/label-key.js",
+              "file": "inventory/label-key.js",
+              "line": 5
+            },
+            {
+              "type": "reported_by",
+              "from": "l3-finding:1",
+              "to": "l3-scan"
+            }
+          ]
+        },
+        "requests": 8
+      },
+      "equalScope": {
+        "inspectedFilesAndHashes": true,
+        "findings": true,
+        "coverageCounts": true,
+        "scanned": 2,
+        "findingCount": 1
+      }
+    },
+    {
+      "id": "study-room-report",
+      "name": "学習室利用レポート",
+      "size": "large",
+      "description": "架空の学習室の利用席数を日・部屋・時間帯で集計し、見本用の構造化レポートにまとめる製品です。",
+      "sourceCount": 36,
+      "changedCount": 4,
+      "graphInputCount": 15,
+      "engine": "2.1.0",
+      "engineSha256": "079fe84dc10bbb80518565ec1f952bb84e28d6b837c849e989cdce6ac1692739",
+      "ci": {
+        "status": "passed",
+        "complete": true,
+        "exitCode": 0,
+        "scanned": [
+          {
+            "file": "room_report/__init__.py",
+            "language": "Python",
+            "sha256": "f24a99a90c744471c1559d57685ef58a321857a8fbe75c837854c1056b4f1e96"
+          },
+          {
+            "file": "room_report/calendar.py",
+            "language": "Python",
+            "sha256": "a65b4b0f568825692c938f17ed7f696f1c3c7c80ca5c95d53e18f0a974e7510a"
+          },
+          {
+            "file": "room_report/capacity.py",
+            "language": "Python",
+            "sha256": "a2431fc9cc39c92370f76e98f9835689f50f12919c50b2c1e1f47967132a4ea4"
+          },
+          {
+            "file": "room_report/example.py",
+            "language": "Python",
+            "sha256": "71236c9c55cf07d28dd2b7fd4ab2d825ba1cb623f21edf7e3238f64b14fd778f"
+          },
+          {
+            "file": "room_report/presentation/__init__.py",
+            "language": "Python",
+            "sha256": "19b1caea836adc6b4d4c611055295e07a95d279709f7af22f9643ecf219a0fa3"
+          },
+          {
+            "file": "room_report/presentation/publisher.py",
+            "language": "Python",
+            "sha256": "00b57c06af2bea64a6414736b1889344894e13cf07f7e865add23623f58cb812"
+          },
+          {
+            "file": "room_report/presentation/sample_digest.py",
+            "language": "Python",
+            "sha256": "e927fb1719aaf14bb6576ccabd8ae269167ae16bec5400ff306f5ef99e2bb286"
+          },
+          {
+            "file": "room_report/presentation/table.py",
+            "language": "Python",
+            "sha256": "54e553855be16eb95c4b9446368edcaf3eac7a189b8a66656cfc8ec968739550"
+          },
+          {
+            "file": "room_report/profiles/__init__.py",
+            "language": "Python",
+            "sha256": "7e663b71ba42209c833478740c86f79ebcfbdba883712396da956074204d01df"
+          },
+          {
+            "file": "room_report/profiles/art_corner.py",
+            "language": "Python",
+            "sha256": "bcc0e4bd36bd7ef11c4409107043b806085eb20e9b0d6d2481a5440432c3f6c6"
+          },
+          {
+            "file": "room_report/profiles/atlas_room.py",
+            "language": "Python",
+            "sha256": "c3ab57af9d5029121c3a934a0fad02d5461581d92846dd95e095317485030496"
+          },
+          {
+            "file": "room_report/profiles/cedar_room.py",
+            "language": "Python",
+            "sha256": "4d84b4cbf14b6688665257fa7700bfb58d8bc1b74b39dd1cefb0e69e75af8954"
+          },
+          {
+            "file": "room_report/profiles/daylight_room.py",
+            "language": "Python",
+            "sha256": "46b499a49b0cc58526d561aacc3171add147325ce85c31bee1e796b35ca6315e"
+          },
+          {
+            "file": "room_report/profiles/east_study.py",
+            "language": "Python",
+            "sha256": "82aa00f8f6589e625017ecd8acb19c5d484c4eb2bb5bbc43312cc8ab99fba443"
+          },
+          {
+            "file": "room_report/profiles/evening_room.py",
+            "language": "Python",
+            "sha256": "eb6dc20a1d62e6be8ca164748bd5137c28c907060e0a6a0a31055c5672e704c5"
+          },
+          {
+            "file": "room_report/profiles/garden_room.py",
+            "language": "Python",
+            "sha256": "ab61674f90977a86cd2fd5ff48c33bfb14071a124719de2f1b17796a200ba1b0"
+          },
+          {
+            "file": "room_report/profiles/group_table.py",
+            "language": "Python",
+            "sha256": "97b176c1f1c80f6d7ef5abd79dcd121fcf3c057547de4e6cfbcc9e23139a7121"
+          },
+          {
+            "file": "room_report/profiles/maple_room.py",
+            "language": "Python",
+            "sha256": "b9a36673071cd7620f279a334b764f94b998d3372f1d3096130fe42feb1ef811"
+          },
+          {
+            "file": "room_report/profiles/music_corner.py",
+            "language": "Python",
+            "sha256": "827ba493dacffdaaf69ef619d3d0bc3d0688b43e6c1f0bc792dc1ddc6e530b46"
+          },
+          {
+            "file": "room_report/profiles/north_reading.py",
+            "language": "Python",
+            "sha256": "f2cf34f63dfe0fc81d7c35a2eca0af46c37426ad71b8cab689aaf58703477640"
+          },
+          {
+            "file": "room_report/profiles/oak_room.py",
+            "language": "Python",
+            "sha256": "781df34e2cc2d9d379be895a36db5dad53593dd5649768709a924afea62b26bb"
+          },
+          {
+            "file": "room_report/profiles/quiet_corner.py",
+            "language": "Python",
+            "sha256": "252c89d4e49b41fb662e6ae3ace5bd6fc04547ff070759df9eb24c2d1292eb38"
+          },
+          {
+            "file": "room_report/profiles/south_reading.py",
+            "language": "Python",
+            "sha256": "16fc550ff734f3207dad95b7fc6cb3c92be6de879c462548eba3aceb253793a9"
+          },
+          {
+            "file": "room_report/profiles/story_room.py",
+            "language": "Python",
+            "sha256": "3db398aeff3e2d2266e9482de4b3ad9c16ed8a7158dd34314b810afa106c4699"
+          },
+          {
+            "file": "room_report/profiles/west_study.py",
+            "language": "Python",
+            "sha256": "b86aa39c4b844d057d11fb6784d6109ec4bd63bcdfc1f2bbfbadffb5537dfc6a"
+          },
+          {
+            "file": "room_report/profiles/willow_room.py",
+            "language": "Python",
+            "sha256": "44a24a40c015c44eb094f73ab117726f45089ac897835886924b5cbfdfba85b3"
+          },
+          {
+            "file": "room_report/profiles/window_room.py",
+            "language": "Python",
+            "sha256": "3cce01466c755a09cdb8abfef54b08380486d6849271677a3a161068bbc8f433"
+          },
+          {
+            "file": "room_report/report.py",
+            "language": "Python",
+            "sha256": "9f06b59b86274e64c8ab5e2bada6f0c43b849958ee72e22c7519fc190eb594ab"
+          },
+          {
+            "file": "room_report/rooms.py",
+            "language": "Python",
+            "sha256": "670bcdc432b3d8367e24edb33a60c52b25c9ebae190745a8d862ad8af6b3fa25"
+          },
+          {
+            "file": "room_report/sample_visits.py",
+            "language": "Python",
+            "sha256": "7e9cc9faffe4266b679d4a08fb20b78c55aa527200d997d92a14786a9a9c2888"
+          },
+          {
+            "file": "room_report/summary/__init__.py",
+            "language": "Python",
+            "sha256": "a7106bc9b741718a9cccc003661268aa77c831df4708e053595b4065a2118cb2"
+          },
+          {
+            "file": "room_report/summary/by_day.py",
+            "language": "Python",
+            "sha256": "90a1f56840be1a457c1fc4169ae5a97b2ea82db0e49f6b301b7382589372f689"
+          },
+          {
+            "file": "room_report/summary/by_room.py",
+            "language": "Python",
+            "sha256": "4f1b404893e728a0a5ca1401c1ae50d72b792ea750c6c760dea143fc13c8eaa0"
+          },
+          {
+            "file": "room_report/summary/by_session.py",
+            "language": "Python",
+            "sha256": "4040749a2927fdec1485bd5a2f4f9f7a237007427612e6999730bbe1702f79ed"
+          },
+          {
+            "file": "room_report/summary/grouping.py",
+            "language": "Python",
+            "sha256": "149c1042356f19b0e92b711944575e3c6548d840f94b40333ee421e0ba0877a9"
+          },
+          {
+            "file": "room_report/validation.py",
+            "language": "Python",
+            "sha256": "9b4f64640e60eeda3dfda4a2161b89d7c849dc014c088c6b18ac96c0df514aeb"
+          }
+        ],
+        "unscanned": [],
+        "excluded": 1,
+        "findings": [
+          {
+            "file": "room_report/presentation/sample_digest.py",
+            "line": 6,
+            "ruleId": "V2-HASH",
+            "cwe": "CWE-328",
+            "severity": "medium",
+            "title": "弱いハッシュ方式"
+          }
+        ],
+        "graph": {
+          "schema": "guardrail-security-graph-1",
+          "change": {
+            "id": "study-room-report-change",
+            "revision": "ce89eef5f0e7f9c4d49b3608c81fe861bcf00c02"
+          },
+          "nodes": [
+            {
+              "id": "change",
+              "type": "change",
+              "changeId": "study-room-report-change",
+              "revision": "ce89eef5f0e7f9c4d49b3608c81fe861bcf00c02"
+            },
+            {
+              "id": "file:room_report/example.py",
+              "type": "file",
+              "path": "room_report/example.py",
+              "language": "Python",
+              "changed": false,
+              "sha256": "71236c9c55cf07d28dd2b7fd4ab2d825ba1cb623f21edf7e3238f64b14fd778f",
+              "lineCount": 7,
+              "l3Coverage": {
+                "status": "scanned",
+                "sha256": "71236c9c55cf07d28dd2b7fd4ab2d825ba1cb623f21edf7e3238f64b14fd778f"
+              }
+            },
+            {
+              "id": "file:room_report/sample_visits.py",
+              "type": "file",
+              "path": "room_report/sample_visits.py",
+              "language": "Python",
+              "changed": false,
+              "sha256": "7e9cc9faffe4266b679d4a08fb20b78c55aa527200d997d92a14786a9a9c2888",
+              "lineCount": 9,
+              "l3Coverage": {
+                "status": "scanned",
+                "sha256": "7e9cc9faffe4266b679d4a08fb20b78c55aa527200d997d92a14786a9a9c2888"
+              }
+            },
+            {
+              "id": "file:room_report/report.py",
+              "type": "file",
+              "path": "room_report/report.py",
+              "language": "Python",
+              "changed": true,
+              "sha256": "9f06b59b86274e64c8ab5e2bada6f0c43b849958ee72e22c7519fc190eb594ab",
+              "lineCount": 16,
+              "l3Coverage": {
+                "status": "scanned",
+                "sha256": "9f06b59b86274e64c8ab5e2bada6f0c43b849958ee72e22c7519fc190eb594ab"
+              }
+            },
+            {
+              "id": "file:room_report/validation.py",
+              "type": "file",
+              "path": "room_report/validation.py",
+              "language": "Python",
+              "changed": false,
+              "sha256": "9b4f64640e60eeda3dfda4a2161b89d7c849dc014c088c6b18ac96c0df514aeb",
+              "lineCount": 12,
+              "l3Coverage": {
+                "status": "scanned",
+                "sha256": "9b4f64640e60eeda3dfda4a2161b89d7c849dc014c088c6b18ac96c0df514aeb"
+              }
+            },
+            {
+              "id": "file:room_report/calendar.py",
+              "type": "file",
+              "path": "room_report/calendar.py",
+              "language": "Python",
+              "changed": false,
+              "sha256": "a65b4b0f568825692c938f17ed7f696f1c3c7c80ca5c95d53e18f0a974e7510a",
+              "lineCount": 6,
+              "l3Coverage": {
+                "status": "scanned",
+                "sha256": "a65b4b0f568825692c938f17ed7f696f1c3c7c80ca5c95d53e18f0a974e7510a"
+              }
+            },
+            {
+              "id": "file:room_report/capacity.py",
+              "type": "file",
+              "path": "room_report/capacity.py",
+              "language": "Python",
+              "changed": false,
+              "sha256": "a2431fc9cc39c92370f76e98f9835689f50f12919c50b2c1e1f47967132a4ea4",
+              "lineCount": 6,
+              "l3Coverage": {
+                "status": "scanned",
+                "sha256": "a2431fc9cc39c92370f76e98f9835689f50f12919c50b2c1e1f47967132a4ea4"
+              }
+            },
+            {
+              "id": "file:room_report/rooms.py",
+              "type": "file",
+              "path": "room_report/rooms.py",
+              "language": "Python",
+              "changed": false,
+              "sha256": "670bcdc432b3d8367e24edb33a60c52b25c9ebae190745a8d862ad8af6b3fa25",
+              "lineCount": 40,
+              "l3Coverage": {
+                "status": "scanned",
+                "sha256": "670bcdc432b3d8367e24edb33a60c52b25c9ebae190745a8d862ad8af6b3fa25"
+              }
+            },
+            {
+              "id": "file:room_report/profiles/north_reading.py",
+              "type": "file",
+              "path": "room_report/profiles/north_reading.py",
+              "language": "Python",
+              "changed": false,
+              "sha256": "f2cf34f63dfe0fc81d7c35a2eca0af46c37426ad71b8cab689aaf58703477640",
+              "lineCount": 2,
+              "l3Coverage": {
+                "status": "scanned",
+                "sha256": "f2cf34f63dfe0fc81d7c35a2eca0af46c37426ad71b8cab689aaf58703477640"
+              }
+            },
+            {
+              "id": "file:room_report/summary/by_day.py",
+              "type": "file",
+              "path": "room_report/summary/by_day.py",
+              "language": "Python",
+              "changed": false,
+              "sha256": "90a1f56840be1a457c1fc4169ae5a97b2ea82db0e49f6b301b7382589372f689",
+              "lineCount": 6,
+              "l3Coverage": {
+                "status": "scanned",
+                "sha256": "90a1f56840be1a457c1fc4169ae5a97b2ea82db0e49f6b301b7382589372f689"
+              }
+            },
+            {
+              "id": "file:room_report/summary/by_room.py",
+              "type": "file",
+              "path": "room_report/summary/by_room.py",
+              "language": "Python",
+              "changed": true,
+              "sha256": "4f1b404893e728a0a5ca1401c1ae50d72b792ea750c6c760dea143fc13c8eaa0",
+              "lineCount": 8,
+              "l3Coverage": {
+                "status": "scanned",
+                "sha256": "4f1b404893e728a0a5ca1401c1ae50d72b792ea750c6c760dea143fc13c8eaa0"
+              }
+            },
+            {
+              "id": "file:room_report/summary/by_session.py",
+              "type": "file",
+              "path": "room_report/summary/by_session.py",
+              "language": "Python",
+              "changed": false,
+              "sha256": "4040749a2927fdec1485bd5a2f4f9f7a237007427612e6999730bbe1702f79ed",
+              "lineCount": 6,
+              "l3Coverage": {
+                "status": "scanned",
+                "sha256": "4040749a2927fdec1485bd5a2f4f9f7a237007427612e6999730bbe1702f79ed"
+              }
+            },
+            {
+              "id": "file:room_report/summary/grouping.py",
+              "type": "file",
+              "path": "room_report/summary/grouping.py",
+              "language": "Python",
+              "changed": false,
+              "sha256": "149c1042356f19b0e92b711944575e3c6548d840f94b40333ee421e0ba0877a9",
+              "lineCount": 9,
+              "l3Coverage": {
+                "status": "scanned",
+                "sha256": "149c1042356f19b0e92b711944575e3c6548d840f94b40333ee421e0ba0877a9"
+              }
+            },
+            {
+              "id": "file:room_report/presentation/publisher.py",
+              "type": "file",
+              "path": "room_report/presentation/publisher.py",
+              "language": "Python",
+              "changed": true,
+              "sha256": "00b57c06af2bea64a6414736b1889344894e13cf07f7e865add23623f58cb812",
+              "lineCount": 10,
+              "l3Coverage": {
+                "status": "scanned",
+                "sha256": "00b57c06af2bea64a6414736b1889344894e13cf07f7e865add23623f58cb812"
+              }
+            },
+            {
+              "id": "file:room_report/presentation/table.py",
+              "type": "file",
+              "path": "room_report/presentation/table.py",
+              "language": "Python",
+              "changed": false,
+              "sha256": "54e553855be16eb95c4b9446368edcaf3eac7a189b8a66656cfc8ec968739550",
+              "lineCount": 3,
+              "l3Coverage": {
+                "status": "scanned",
+                "sha256": "54e553855be16eb95c4b9446368edcaf3eac7a189b8a66656cfc8ec968739550"
+              }
+            },
+            {
+              "id": "file:room_report/presentation/sample_digest.py",
+              "type": "file",
+              "path": "room_report/presentation/sample_digest.py",
+              "language": "Python",
+              "changed": false,
+              "sha256": "e927fb1719aaf14bb6576ccabd8ae269167ae16bec5400ff306f5ef99e2bb286",
+              "lineCount": 7,
+              "l3Coverage": {
+                "status": "scanned",
+                "sha256": "e927fb1719aaf14bb6576ccabd8ae269167ae16bec5400ff306f5ef99e2bb286"
+              }
+            },
+            {
+              "id": "spec:study-room-sections",
+              "type": "specification",
+              "specificationId": "study-room-sections",
+              "source": "SPEC.md",
+              "sha256": "0a16ac6964213896298b6de3dec7f2fa2edcabef10e60cceed33bc7880507321"
+            },
+            {
+              "id": "spec:study-room-demo-id",
+              "type": "specification",
+              "specificationId": "study-room-demo-id",
+              "source": "SPEC.md",
+              "sha256": "2e923ceaa53c2c19b841aa8d70b995f2be7b970fe9b7c920440b512d8bca3dfc"
+            },
+            {
+              "id": "l3-scan",
+              "type": "l3_scan",
+              "status": "passed",
+              "complete": true,
+              "tool": {
+                "name": "guardrail-scan",
+                "engineVersion": "2.1.0",
+                "engineSha256": "079fe84dc10bbb80518565ec1f952bb84e28d6b837c849e989cdce6ac1692739",
+                "ruleCount": 26
+              }
+            },
+            {
+              "id": "l3-finding:1",
+              "type": "l3_finding",
+              "file": "room_report/presentation/sample_digest.py",
+              "line": 6,
+              "ruleId": "V2-HASH",
+              "cwe": "CWE-328",
+              "severity": "medium"
+            }
+          ],
+          "edges": [
+            {
+              "type": "provides_context",
+              "from": "change",
+              "to": "file:room_report/example.py"
+            },
+            {
+              "type": "provides_context",
+              "from": "change",
+              "to": "file:room_report/sample_visits.py"
+            },
+            {
+              "type": "changes",
+              "from": "change",
+              "to": "file:room_report/report.py"
+            },
+            {
+              "type": "provides_context",
+              "from": "change",
+              "to": "file:room_report/validation.py"
+            },
+            {
+              "type": "provides_context",
+              "from": "change",
+              "to": "file:room_report/calendar.py"
+            },
+            {
+              "type": "provides_context",
+              "from": "change",
+              "to": "file:room_report/capacity.py"
+            },
+            {
+              "type": "provides_context",
+              "from": "change",
+              "to": "file:room_report/rooms.py"
+            },
+            {
+              "type": "provides_context",
+              "from": "change",
+              "to": "file:room_report/profiles/north_reading.py"
+            },
+            {
+              "type": "provides_context",
+              "from": "change",
+              "to": "file:room_report/summary/by_day.py"
+            },
+            {
+              "type": "changes",
+              "from": "change",
+              "to": "file:room_report/summary/by_room.py"
+            },
+            {
+              "type": "provides_context",
+              "from": "change",
+              "to": "file:room_report/summary/by_session.py"
+            },
+            {
+              "type": "provides_context",
+              "from": "change",
+              "to": "file:room_report/summary/grouping.py"
+            },
+            {
+              "type": "changes",
+              "from": "change",
+              "to": "file:room_report/presentation/publisher.py"
+            },
+            {
+              "type": "provides_context",
+              "from": "change",
+              "to": "file:room_report/presentation/table.py"
+            },
+            {
+              "type": "provides_context",
+              "from": "change",
+              "to": "file:room_report/presentation/sample_digest.py"
+            },
+            {
+              "type": "specifies",
+              "from": "spec:study-room-sections",
+              "to": "file:room_report/report.py"
+            },
+            {
+              "type": "specifies",
+              "from": "spec:study-room-sections",
+              "to": "file:room_report/validation.py"
+            },
+            {
+              "type": "specifies",
+              "from": "spec:study-room-sections",
+              "to": "file:room_report/capacity.py"
+            },
+            {
+              "type": "specifies",
+              "from": "spec:study-room-sections",
+              "to": "file:room_report/summary/by_room.py"
+            },
+            {
+              "type": "specifies",
+              "from": "spec:study-room-demo-id",
+              "to": "file:room_report/presentation/publisher.py"
+            },
+            {
+              "type": "specifies",
+              "from": "spec:study-room-demo-id",
+              "to": "file:room_report/presentation/sample_digest.py"
+            },
+            {
+              "type": "declared_dependency",
+              "from": "file:room_report/example.py",
+              "to": "file:room_report/report.py",
+              "file": "room_report/example.py",
+              "line": 1
+            },
+            {
+              "type": "declared_dependency",
+              "from": "file:room_report/example.py",
+              "to": "file:room_report/sample_visits.py",
+              "file": "room_report/example.py",
+              "line": 2
+            },
+            {
+              "type": "declared_dependency",
+              "from": "file:room_report/sample_visits.py",
+              "to": "file:room_report/rooms.py",
+              "file": "room_report/sample_visits.py",
+              "line": 1
+            },
+            {
+              "type": "declared_dependency",
+              "from": "file:room_report/report.py",
+              "to": "file:room_report/summary/by_day.py",
+              "file": "room_report/report.py",
+              "line": 1
+            },
+            {
+              "type": "declared_dependency",
+              "from": "file:room_report/report.py",
+              "to": "file:room_report/summary/by_room.py",
+              "file": "room_report/report.py",
+              "line": 2
+            },
+            {
+              "type": "declared_dependency",
+              "from": "file:room_report/report.py",
+              "to": "file:room_report/summary/by_session.py",
+              "file": "room_report/report.py",
+              "line": 3
+            },
+            {
+              "type": "declared_dependency",
+              "from": "file:room_report/report.py",
+              "to": "file:room_report/presentation/publisher.py",
+              "file": "room_report/report.py",
+              "line": 4
+            },
+            {
+              "type": "declared_dependency",
+              "from": "file:room_report/report.py",
+              "to": "file:room_report/validation.py",
+              "file": "room_report/report.py",
+              "line": 5
+            },
+            {
+              "type": "declared_dependency",
+              "from": "file:room_report/validation.py",
+              "to": "file:room_report/calendar.py",
+              "file": "room_report/validation.py",
+              "line": 1
+            },
+            {
+              "type": "declared_dependency",
+              "from": "file:room_report/validation.py",
+              "to": "file:room_report/capacity.py",
+              "file": "room_report/validation.py",
+              "line": 2
+            },
+            {
+              "type": "declared_dependency",
+              "from": "file:room_report/capacity.py",
+              "to": "file:room_report/rooms.py",
+              "file": "room_report/capacity.py",
+              "line": 1
+            },
+            {
+              "type": "declared_dependency",
+              "from": "file:room_report/rooms.py",
+              "to": "file:room_report/profiles/north_reading.py",
+              "file": "room_report/rooms.py",
+              "line": 1
+            },
+            {
+              "type": "declared_dependency",
+              "from": "file:room_report/summary/by_day.py",
+              "to": "file:room_report/summary/grouping.py",
+              "file": "room_report/summary/by_day.py",
+              "line": 1
+            },
+            {
+              "type": "declared_dependency",
+              "from": "file:room_report/summary/by_room.py",
+              "to": "file:room_report/summary/grouping.py",
+              "file": "room_report/summary/by_room.py",
+              "line": 1
+            },
+            {
+              "type": "declared_dependency",
+              "from": "file:room_report/summary/by_room.py",
+              "to": "file:room_report/rooms.py",
+              "file": "room_report/summary/by_room.py",
+              "line": 2
+            },
+            {
+              "type": "declared_dependency",
+              "from": "file:room_report/summary/by_session.py",
+              "to": "file:room_report/summary/grouping.py",
+              "file": "room_report/summary/by_session.py",
+              "line": 1
+            },
+            {
+              "type": "declared_dependency",
+              "from": "file:room_report/presentation/publisher.py",
+              "to": "file:room_report/presentation/table.py",
+              "file": "room_report/presentation/publisher.py",
+              "line": 1
+            },
+            {
+              "type": "declared_dependency",
+              "from": "file:room_report/presentation/publisher.py",
+              "to": "file:room_report/presentation/sample_digest.py",
+              "file": "room_report/presentation/publisher.py",
+              "line": 2
+            },
+            {
+              "type": "scan_of_change",
+              "from": "l3-scan",
+              "to": "change"
+            },
+            {
+              "type": "found_at",
+              "from": "l3-finding:1",
+              "to": "file:room_report/presentation/sample_digest.py",
+              "file": "room_report/presentation/sample_digest.py",
+              "line": 6
+            },
+            {
+              "type": "reported_by",
+              "from": "l3-finding:1",
+              "to": "l3-scan"
+            }
+          ]
+        }
+      },
+      "api": {
+        "status": "passed",
+        "complete": true,
+        "exitCode": 0,
+        "scanned": [
+          {
+            "file": "room_report/report.py",
+            "language": "Python",
+            "sha256": "9f06b59b86274e64c8ab5e2bada6f0c43b849958ee72e22c7519fc190eb594ab"
+          },
+          {
+            "file": "room_report/summary/by_room.py",
+            "language": "Python",
+            "sha256": "4f1b404893e728a0a5ca1401c1ae50d72b792ea750c6c760dea143fc13c8eaa0"
+          },
+          {
+            "file": "room_report/presentation/publisher.py",
+            "language": "Python",
+            "sha256": "00b57c06af2bea64a6414736b1889344894e13cf07f7e865add23623f58cb812"
+          }
+        ],
+        "unscanned": [],
+        "excluded": 1,
+        "findings": [],
+        "graph": {
+          "schema": "guardrail-security-graph-1",
+          "change": {
+            "id": "study-room-report-change",
+            "revision": "ce89eef5f0e7f9c4d49b3608c81fe861bcf00c02"
+          },
+          "nodes": [
+            {
+              "id": "change",
+              "type": "change",
+              "changeId": "study-room-report-change",
+              "revision": "ce89eef5f0e7f9c4d49b3608c81fe861bcf00c02"
+            },
+            {
+              "id": "file:room_report/example.py",
+              "type": "file",
+              "path": "room_report/example.py",
+              "language": "Python",
+              "changed": false,
+              "sha256": "71236c9c55cf07d28dd2b7fd4ab2d825ba1cb623f21edf7e3238f64b14fd778f",
+              "lineCount": 7,
+              "l3Coverage": {
+                "status": "unknown"
+              }
+            },
+            {
+              "id": "file:room_report/sample_visits.py",
+              "type": "file",
+              "path": "room_report/sample_visits.py",
+              "language": "Python",
+              "changed": false,
+              "sha256": "7e9cc9faffe4266b679d4a08fb20b78c55aa527200d997d92a14786a9a9c2888",
+              "lineCount": 9,
+              "l3Coverage": {
+                "status": "unknown"
+              }
+            },
+            {
+              "id": "file:room_report/report.py",
+              "type": "file",
+              "path": "room_report/report.py",
+              "language": "Python",
+              "changed": true,
+              "sha256": "9f06b59b86274e64c8ab5e2bada6f0c43b849958ee72e22c7519fc190eb594ab",
+              "lineCount": 16,
+              "l3Coverage": {
+                "status": "scanned",
+                "sha256": "9f06b59b86274e64c8ab5e2bada6f0c43b849958ee72e22c7519fc190eb594ab"
+              }
+            },
+            {
+              "id": "file:room_report/validation.py",
+              "type": "file",
+              "path": "room_report/validation.py",
+              "language": "Python",
+              "changed": false,
+              "sha256": "9b4f64640e60eeda3dfda4a2161b89d7c849dc014c088c6b18ac96c0df514aeb",
+              "lineCount": 12,
+              "l3Coverage": {
+                "status": "unknown"
+              }
+            },
+            {
+              "id": "file:room_report/calendar.py",
+              "type": "file",
+              "path": "room_report/calendar.py",
+              "language": "Python",
+              "changed": false,
+              "sha256": "a65b4b0f568825692c938f17ed7f696f1c3c7c80ca5c95d53e18f0a974e7510a",
+              "lineCount": 6,
+              "l3Coverage": {
+                "status": "unknown"
+              }
+            },
+            {
+              "id": "file:room_report/capacity.py",
+              "type": "file",
+              "path": "room_report/capacity.py",
+              "language": "Python",
+              "changed": false,
+              "sha256": "a2431fc9cc39c92370f76e98f9835689f50f12919c50b2c1e1f47967132a4ea4",
+              "lineCount": 6,
+              "l3Coverage": {
+                "status": "unknown"
+              }
+            },
+            {
+              "id": "file:room_report/rooms.py",
+              "type": "file",
+              "path": "room_report/rooms.py",
+              "language": "Python",
+              "changed": false,
+              "sha256": "670bcdc432b3d8367e24edb33a60c52b25c9ebae190745a8d862ad8af6b3fa25",
+              "lineCount": 40,
+              "l3Coverage": {
+                "status": "unknown"
+              }
+            },
+            {
+              "id": "file:room_report/profiles/north_reading.py",
+              "type": "file",
+              "path": "room_report/profiles/north_reading.py",
+              "language": "Python",
+              "changed": false,
+              "sha256": "f2cf34f63dfe0fc81d7c35a2eca0af46c37426ad71b8cab689aaf58703477640",
+              "lineCount": 2,
+              "l3Coverage": {
+                "status": "unknown"
+              }
+            },
+            {
+              "id": "file:room_report/summary/by_day.py",
+              "type": "file",
+              "path": "room_report/summary/by_day.py",
+              "language": "Python",
+              "changed": false,
+              "sha256": "90a1f56840be1a457c1fc4169ae5a97b2ea82db0e49f6b301b7382589372f689",
+              "lineCount": 6,
+              "l3Coverage": {
+                "status": "unknown"
+              }
+            },
+            {
+              "id": "file:room_report/summary/by_room.py",
+              "type": "file",
+              "path": "room_report/summary/by_room.py",
+              "language": "Python",
+              "changed": true,
+              "sha256": "4f1b404893e728a0a5ca1401c1ae50d72b792ea750c6c760dea143fc13c8eaa0",
+              "lineCount": 8,
+              "l3Coverage": {
+                "status": "scanned",
+                "sha256": "4f1b404893e728a0a5ca1401c1ae50d72b792ea750c6c760dea143fc13c8eaa0"
+              }
+            },
+            {
+              "id": "file:room_report/summary/by_session.py",
+              "type": "file",
+              "path": "room_report/summary/by_session.py",
+              "language": "Python",
+              "changed": false,
+              "sha256": "4040749a2927fdec1485bd5a2f4f9f7a237007427612e6999730bbe1702f79ed",
+              "lineCount": 6,
+              "l3Coverage": {
+                "status": "unknown"
+              }
+            },
+            {
+              "id": "file:room_report/summary/grouping.py",
+              "type": "file",
+              "path": "room_report/summary/grouping.py",
+              "language": "Python",
+              "changed": false,
+              "sha256": "149c1042356f19b0e92b711944575e3c6548d840f94b40333ee421e0ba0877a9",
+              "lineCount": 9,
+              "l3Coverage": {
+                "status": "unknown"
+              }
+            },
+            {
+              "id": "file:room_report/presentation/publisher.py",
+              "type": "file",
+              "path": "room_report/presentation/publisher.py",
+              "language": "Python",
+              "changed": true,
+              "sha256": "00b57c06af2bea64a6414736b1889344894e13cf07f7e865add23623f58cb812",
+              "lineCount": 10,
+              "l3Coverage": {
+                "status": "scanned",
+                "sha256": "00b57c06af2bea64a6414736b1889344894e13cf07f7e865add23623f58cb812"
+              }
+            },
+            {
+              "id": "file:room_report/presentation/table.py",
+              "type": "file",
+              "path": "room_report/presentation/table.py",
+              "language": "Python",
+              "changed": false,
+              "sha256": "54e553855be16eb95c4b9446368edcaf3eac7a189b8a66656cfc8ec968739550",
+              "lineCount": 3,
+              "l3Coverage": {
+                "status": "unknown"
+              }
+            },
+            {
+              "id": "file:room_report/presentation/sample_digest.py",
+              "type": "file",
+              "path": "room_report/presentation/sample_digest.py",
+              "language": "Python",
+              "changed": false,
+              "sha256": "e927fb1719aaf14bb6576ccabd8ae269167ae16bec5400ff306f5ef99e2bb286",
+              "lineCount": 7,
+              "l3Coverage": {
+                "status": "unknown"
+              }
+            },
+            {
+              "id": "spec:study-room-sections",
+              "type": "specification",
+              "specificationId": "study-room-sections",
+              "source": "SPEC.md",
+              "sha256": "0a16ac6964213896298b6de3dec7f2fa2edcabef10e60cceed33bc7880507321"
+            },
+            {
+              "id": "spec:study-room-demo-id",
+              "type": "specification",
+              "specificationId": "study-room-demo-id",
+              "source": "SPEC.md",
+              "sha256": "2e923ceaa53c2c19b841aa8d70b995f2be7b970fe9b7c920440b512d8bca3dfc"
+            },
+            {
+              "id": "l3-scan",
+              "type": "l3_scan",
+              "status": "passed",
+              "complete": true,
+              "tool": {
+                "name": "guardrail-scan",
+                "engineVersion": "2.1.0",
+                "engineSha256": "079fe84dc10bbb80518565ec1f952bb84e28d6b837c849e989cdce6ac1692739",
+                "ruleCount": 26
+              }
+            }
+          ],
+          "edges": [
+            {
+              "type": "provides_context",
+              "from": "change",
+              "to": "file:room_report/example.py"
+            },
+            {
+              "type": "provides_context",
+              "from": "change",
+              "to": "file:room_report/sample_visits.py"
+            },
+            {
+              "type": "changes",
+              "from": "change",
+              "to": "file:room_report/report.py"
+            },
+            {
+              "type": "provides_context",
+              "from": "change",
+              "to": "file:room_report/validation.py"
+            },
+            {
+              "type": "provides_context",
+              "from": "change",
+              "to": "file:room_report/calendar.py"
+            },
+            {
+              "type": "provides_context",
+              "from": "change",
+              "to": "file:room_report/capacity.py"
+            },
+            {
+              "type": "provides_context",
+              "from": "change",
+              "to": "file:room_report/rooms.py"
+            },
+            {
+              "type": "provides_context",
+              "from": "change",
+              "to": "file:room_report/profiles/north_reading.py"
+            },
+            {
+              "type": "provides_context",
+              "from": "change",
+              "to": "file:room_report/summary/by_day.py"
+            },
+            {
+              "type": "changes",
+              "from": "change",
+              "to": "file:room_report/summary/by_room.py"
+            },
+            {
+              "type": "provides_context",
+              "from": "change",
+              "to": "file:room_report/summary/by_session.py"
+            },
+            {
+              "type": "provides_context",
+              "from": "change",
+              "to": "file:room_report/summary/grouping.py"
+            },
+            {
+              "type": "changes",
+              "from": "change",
+              "to": "file:room_report/presentation/publisher.py"
+            },
+            {
+              "type": "provides_context",
+              "from": "change",
+              "to": "file:room_report/presentation/table.py"
+            },
+            {
+              "type": "provides_context",
+              "from": "change",
+              "to": "file:room_report/presentation/sample_digest.py"
+            },
+            {
+              "type": "specifies",
+              "from": "spec:study-room-sections",
+              "to": "file:room_report/report.py"
+            },
+            {
+              "type": "specifies",
+              "from": "spec:study-room-sections",
+              "to": "file:room_report/validation.py"
+            },
+            {
+              "type": "specifies",
+              "from": "spec:study-room-sections",
+              "to": "file:room_report/capacity.py"
+            },
+            {
+              "type": "specifies",
+              "from": "spec:study-room-sections",
+              "to": "file:room_report/summary/by_room.py"
+            },
+            {
+              "type": "specifies",
+              "from": "spec:study-room-demo-id",
+              "to": "file:room_report/presentation/publisher.py"
+            },
+            {
+              "type": "specifies",
+              "from": "spec:study-room-demo-id",
+              "to": "file:room_report/presentation/sample_digest.py"
+            },
+            {
+              "type": "declared_dependency",
+              "from": "file:room_report/example.py",
+              "to": "file:room_report/report.py",
+              "file": "room_report/example.py",
+              "line": 1
+            },
+            {
+              "type": "declared_dependency",
+              "from": "file:room_report/example.py",
+              "to": "file:room_report/sample_visits.py",
+              "file": "room_report/example.py",
+              "line": 2
+            },
+            {
+              "type": "declared_dependency",
+              "from": "file:room_report/sample_visits.py",
+              "to": "file:room_report/rooms.py",
+              "file": "room_report/sample_visits.py",
+              "line": 1
+            },
+            {
+              "type": "declared_dependency",
+              "from": "file:room_report/report.py",
+              "to": "file:room_report/summary/by_day.py",
+              "file": "room_report/report.py",
+              "line": 1
+            },
+            {
+              "type": "declared_dependency",
+              "from": "file:room_report/report.py",
+              "to": "file:room_report/summary/by_room.py",
+              "file": "room_report/report.py",
+              "line": 2
+            },
+            {
+              "type": "declared_dependency",
+              "from": "file:room_report/report.py",
+              "to": "file:room_report/summary/by_session.py",
+              "file": "room_report/report.py",
+              "line": 3
+            },
+            {
+              "type": "declared_dependency",
+              "from": "file:room_report/report.py",
+              "to": "file:room_report/presentation/publisher.py",
+              "file": "room_report/report.py",
+              "line": 4
+            },
+            {
+              "type": "declared_dependency",
+              "from": "file:room_report/report.py",
+              "to": "file:room_report/validation.py",
+              "file": "room_report/report.py",
+              "line": 5
+            },
+            {
+              "type": "declared_dependency",
+              "from": "file:room_report/validation.py",
+              "to": "file:room_report/calendar.py",
+              "file": "room_report/validation.py",
+              "line": 1
+            },
+            {
+              "type": "declared_dependency",
+              "from": "file:room_report/validation.py",
+              "to": "file:room_report/capacity.py",
+              "file": "room_report/validation.py",
+              "line": 2
+            },
+            {
+              "type": "declared_dependency",
+              "from": "file:room_report/capacity.py",
+              "to": "file:room_report/rooms.py",
+              "file": "room_report/capacity.py",
+              "line": 1
+            },
+            {
+              "type": "declared_dependency",
+              "from": "file:room_report/rooms.py",
+              "to": "file:room_report/profiles/north_reading.py",
+              "file": "room_report/rooms.py",
+              "line": 1
+            },
+            {
+              "type": "declared_dependency",
+              "from": "file:room_report/summary/by_day.py",
+              "to": "file:room_report/summary/grouping.py",
+              "file": "room_report/summary/by_day.py",
+              "line": 1
+            },
+            {
+              "type": "declared_dependency",
+              "from": "file:room_report/summary/by_room.py",
+              "to": "file:room_report/summary/grouping.py",
+              "file": "room_report/summary/by_room.py",
+              "line": 1
+            },
+            {
+              "type": "declared_dependency",
+              "from": "file:room_report/summary/by_room.py",
+              "to": "file:room_report/rooms.py",
+              "file": "room_report/summary/by_room.py",
+              "line": 2
+            },
+            {
+              "type": "declared_dependency",
+              "from": "file:room_report/summary/by_session.py",
+              "to": "file:room_report/summary/grouping.py",
+              "file": "room_report/summary/by_session.py",
+              "line": 1
+            },
+            {
+              "type": "declared_dependency",
+              "from": "file:room_report/presentation/publisher.py",
+              "to": "file:room_report/presentation/table.py",
+              "file": "room_report/presentation/publisher.py",
+              "line": 1
+            },
+            {
+              "type": "declared_dependency",
+              "from": "file:room_report/presentation/publisher.py",
+              "to": "file:room_report/presentation/sample_digest.py",
+              "file": "room_report/presentation/publisher.py",
+              "line": 2
+            },
+            {
+              "type": "scan_of_change",
+              "from": "l3-scan",
+              "to": "change"
+            }
+          ]
+        },
+        "requests": 11
+      },
+      "equalScope": {
+        "inspectedFilesAndHashes": true,
+        "findings": true,
+        "coverageCounts": true,
+        "scanned": 3,
+        "findingCount": 0
+      }
+    },
+    {
+      "id": "exhibit-catalog",
+      "name": "地域展示作品目録",
+      "size": "large",
+      "description": "架空の地域展示の公開作品を部門ごとに整理し、標準化した作品カードと見本版の表示情報を生成する製品です。",
+      "sourceCount": 37,
+      "changedCount": 3,
+      "graphInputCount": 16,
+      "engine": "2.1.0",
+      "engineSha256": "079fe84dc10bbb80518565ec1f952bb84e28d6b837c849e989cdce6ac1692739",
+      "ci": {
+        "status": "passed",
+        "complete": true,
+        "exitCode": 0,
+        "scanned": [
+          {
+            "file": "catalog/catalog.js",
+            "language": "JavaScript",
+            "sha256": "de504633f442fd87aad6b1d94c5f95836bfd70e73a41548649b1469889c48eca"
+          },
+          {
+            "file": "catalog/collections/animation.js",
+            "language": "JavaScript",
+            "sha256": "350075b25134ca6a253fbe30a657a8c166d0be0bf17343b1552f44d48117aca8"
+          },
+          {
+            "file": "catalog/collections/ceramics.js",
+            "language": "JavaScript",
+            "sha256": "0c8431c3770b6dc2930bcff6f214b11b3751fd04b6316f33cabb87fbe0e1db6c"
+          },
+          {
+            "file": "catalog/collections/collage.js",
+            "language": "JavaScript",
+            "sha256": "424c4695c50080be4c2757068f14841d8652c980eba49090be25949997a324cd"
+          },
+          {
+            "file": "catalog/collections/design.js",
+            "language": "JavaScript",
+            "sha256": "796d2f6193de1909821f1ba792abb9ad12b275fda5cc69ad00bbf05d04b0c41d"
+          },
+          {
+            "file": "catalog/collections/drawing.js",
+            "language": "JavaScript",
+            "sha256": "f311aa8cefa70de2d882c8a3a882c336f37ebfcc9c506b1ff52ac15144a862a8"
+          },
+          {
+            "file": "catalog/collections/glass.js",
+            "language": "JavaScript",
+            "sha256": "ce4db8442dfb9d4f604dc2cf27deab300786f86860ab8ece8b8ae3e027647595"
+          },
+          {
+            "file": "catalog/collections/illustration.js",
+            "language": "JavaScript",
+            "sha256": "43d2ad85c45f99939f496f9e40bb79e8bcb6512d2f5288aabb62d502a0faa7ff"
+          },
+          {
+            "file": "catalog/collections/lettering.js",
+            "language": "JavaScript",
+            "sha256": "5ddf77b93b7cca0acaea138106a0a3a5ca2aaabbb8610dbcf86fc60ace8a962c"
+          },
+          {
+            "file": "catalog/collections/metalwork.js",
+            "language": "JavaScript",
+            "sha256": "c34392c5b09ce7127e48f9930244c2ec3e4dabf7e4ca14c23183ad5587406e51"
+          },
+          {
+            "file": "catalog/collections/models.js",
+            "language": "JavaScript",
+            "sha256": "5e2697e3a696ef5574d7a2be8320a2737b7ad8f2821e20fe6d8cf1b9760b16d0"
+          },
+          {
+            "file": "catalog/collections/mosaics.js",
+            "language": "JavaScript",
+            "sha256": "81dff4ac4896345bd235a91593dda5effbe44fd079e5a254aafa1d1962fd15bc"
+          },
+          {
+            "file": "catalog/collections/painting.js",
+            "language": "JavaScript",
+            "sha256": "0e7cf594a8daa5d648b0fad341b10f184fa5df8a58c74dd3e89ac4cc107516e2"
+          },
+          {
+            "file": "catalog/collections/paper.js",
+            "language": "JavaScript",
+            "sha256": "eca8b6d454c667d35d63dbb2c9e5de7f257c4fa6603b713c232d761f3c07bb0e"
+          },
+          {
+            "file": "catalog/collections/photography.js",
+            "language": "JavaScript",
+            "sha256": "ada1b96d7b37285072a114e21381ab3e77d672243540a7c660138f05544920b1"
+          },
+          {
+            "file": "catalog/collections/prints.js",
+            "language": "JavaScript",
+            "sha256": "2f7444287ff8fd7b676f30593c1eb1cb5400d31f101d0d6ee28f299770b0ba04"
+          },
+          {
+            "file": "catalog/collections/sculpture.js",
+            "language": "JavaScript",
+            "sha256": "25f89648bd755a81ab9ef499701dbe9989c2506645de1d6db1d72340b129e40a"
+          },
+          {
+            "file": "catalog/collections/sound.js",
+            "language": "JavaScript",
+            "sha256": "f1e956451b7a76244b49e49362d9dee39ec87d7bd91ed7e77160410998365537"
+          },
+          {
+            "file": "catalog/collections/textiles.js",
+            "language": "JavaScript",
+            "sha256": "be6f790e93e5bd55899b9f9b1f8aeaba4a2e1abfcb999c465a8d5457977b805e"
+          },
+          {
+            "file": "catalog/collections/weaving.js",
+            "language": "JavaScript",
+            "sha256": "acb14506a4d1853566aa4d68c3bd2d31e8d974825cc3d5fa01bcfb094dceacec"
+          },
+          {
+            "file": "catalog/collections/woodwork.js",
+            "language": "JavaScript",
+            "sha256": "8e27d9a9bcd375d2eb34537fd6f4beed94dd61a55f7819ed6d4dbc5b08551477"
+          },
+          {
+            "file": "catalog/collections.js",
+            "language": "JavaScript",
+            "sha256": "63cac147bc825e035beeba3d99e8103dfcbf97e215cef68e917ad85922597165"
+          },
+          {
+            "file": "catalog/exports/edition-note.js",
+            "language": "JavaScript",
+            "sha256": "1cc935578f9b6ee74253d94a8c2d530b97d45251f8a65c1a372d04be4ccfec1f"
+          },
+          {
+            "file": "catalog/exports/summary.js",
+            "language": "JavaScript",
+            "sha256": "81641d2c746db0888ce0f18f1064045912b7b44c18fccb18d6bc6aa448ee85e5"
+          },
+          {
+            "file": "catalog/index.js",
+            "language": "JavaScript",
+            "sha256": "993b2b9fb2390a2b49d4c548d8a05fb172500653efcd37b0226cd132822bdd58"
+          },
+          {
+            "file": "catalog/labels.js",
+            "language": "JavaScript",
+            "sha256": "8cd3fbee7af219920122c44df7af117de49a0e1720d90f8cb0625c1a49dbbfe4"
+          },
+          {
+            "file": "catalog/preview/edition.js",
+            "language": "JavaScript",
+            "sha256": "7c2ef1d453d73efac73a5ecaae68af57377a988abec3f35c4dd0ea5b823c0f50"
+          },
+          {
+            "file": "catalog/preview/fingerprint.js",
+            "language": "JavaScript",
+            "sha256": "aafa66a908ebefa9ba9998cf7c94de7c6420e00f15205b5c05f969a1e14fa02c"
+          },
+          {
+            "file": "catalog/preview/sample.js",
+            "language": "JavaScript",
+            "sha256": "85a283c024b5b98113e0809a623a16c92ea345f90c0c469063b580c0b942589c"
+          },
+          {
+            "file": "catalog/records/accession.js",
+            "language": "JavaScript",
+            "sha256": "49e2b062278b1b681118aa2cd09ddb6a2f2b2fcd2fad5875b6a8b5f62cecf9a7"
+          },
+          {
+            "file": "catalog/records/by-medium.js",
+            "language": "JavaScript",
+            "sha256": "9e095aca308e7d5da98689397e81b5d3c860e91c8b07f993bdc31ae7d769c3e4"
+          },
+          {
+            "file": "catalog/records/normalize.js",
+            "language": "JavaScript",
+            "sha256": "57d0abefaea11c27e441e2838bfcad54f717c98cd63ec58237adc79af0eabab5"
+          },
+          {
+            "file": "catalog/records/sort.js",
+            "language": "JavaScript",
+            "sha256": "b0e0bf721b5b2554841e29295a21ea7c824bbb0ece2562822748dbab36c2b53e"
+          },
+          {
+            "file": "catalog/records/title.js",
+            "language": "JavaScript",
+            "sha256": "726f7cc725addba6f5e1431176c9f825b1e9620ac5f190c8e014c764fb02bce5"
+          },
+          {
+            "file": "catalog/views/caption.js",
+            "language": "JavaScript",
+            "sha256": "f7122abc5cb6b2d2f4fb85a2ff9856c4877f8709cb35673c3878195173a4aa30"
+          },
+          {
+            "file": "catalog/views/card.js",
+            "language": "JavaScript",
+            "sha256": "899e4b440a98e64f9735638b6b024b0c837651e8e6242f6ca396d16c30374cb1"
+          },
+          {
+            "file": "catalog/views/medium.js",
+            "language": "JavaScript",
+            "sha256": "6c20722ac7ab2c31309ac41cf78a6cde116010d6a2bd00aa2bd082d8cbffab9a"
+          }
+        ],
+        "unscanned": [],
+        "excluded": 0,
+        "findings": [
+          {
+            "file": "catalog/preview/fingerprint.js",
+            "line": 5,
+            "ruleId": "V2-HASH",
+            "cwe": "CWE-328",
+            "severity": "medium",
+            "title": "弱いハッシュ方式"
+          }
+        ],
+        "graph": {
+          "schema": "guardrail-security-graph-1",
+          "change": {
+            "id": "exhibit-catalog-change",
+            "revision": "fa56368a0e32775bcb452a74657a60c14370f202"
+          },
+          "nodes": [
+            {
+              "id": "change",
+              "type": "change",
+              "changeId": "exhibit-catalog-change",
+              "revision": "fa56368a0e32775bcb452a74657a60c14370f202"
+            },
+            {
+              "id": "file:catalog/index.js",
+              "type": "file",
+              "path": "catalog/index.js",
+              "language": "JavaScript",
+              "changed": false,
+              "sha256": "993b2b9fb2390a2b49d4c548d8a05fb172500653efcd37b0226cd132822bdd58",
+              "lineCount": 10,
+              "l3Coverage": {
+                "status": "scanned",
+                "sha256": "993b2b9fb2390a2b49d4c548d8a05fb172500653efcd37b0226cd132822bdd58"
+              }
+            },
+            {
+              "id": "file:catalog/labels.js",
+              "type": "file",
+              "path": "catalog/labels.js",
+              "language": "JavaScript",
+              "changed": false,
+              "sha256": "8cd3fbee7af219920122c44df7af117de49a0e1720d90f8cb0625c1a49dbbfe4",
+              "lineCount": 4,
+              "l3Coverage": {
+                "status": "scanned",
+                "sha256": "8cd3fbee7af219920122c44df7af117de49a0e1720d90f8cb0625c1a49dbbfe4"
+              }
+            },
+            {
+              "id": "file:catalog/catalog.js",
+              "type": "file",
+              "path": "catalog/catalog.js",
+              "language": "JavaScript",
+              "changed": true,
+              "sha256": "de504633f442fd87aad6b1d94c5f95836bfd70e73a41548649b1469889c48eca",
+              "lineCount": 13,
+              "l3Coverage": {
+                "status": "scanned",
+                "sha256": "de504633f442fd87aad6b1d94c5f95836bfd70e73a41548649b1469889c48eca"
+              }
+            },
+            {
+              "id": "file:catalog/collections.js",
+              "type": "file",
+              "path": "catalog/collections.js",
+              "language": "JavaScript",
+              "changed": false,
+              "sha256": "63cac147bc825e035beeba3d99e8103dfcbf97e215cef68e917ad85922597165",
+              "lineCount": 25,
+              "l3Coverage": {
+                "status": "scanned",
+                "sha256": "63cac147bc825e035beeba3d99e8103dfcbf97e215cef68e917ad85922597165"
+              }
+            },
+            {
+              "id": "file:catalog/collections/weaving.js",
+              "type": "file",
+              "path": "catalog/collections/weaving.js",
+              "language": "JavaScript",
+              "changed": false,
+              "sha256": "acb14506a4d1853566aa4d68c3bd2d31e8d974825cc3d5fa01bcfb094dceacec",
+              "lineCount": 5,
+              "l3Coverage": {
+                "status": "scanned",
+                "sha256": "acb14506a4d1853566aa4d68c3bd2d31e8d974825cc3d5fa01bcfb094dceacec"
+              }
+            },
+            {
+              "id": "file:catalog/collections/ceramics.js",
+              "type": "file",
+              "path": "catalog/collections/ceramics.js",
+              "language": "JavaScript",
+              "changed": false,
+              "sha256": "0c8431c3770b6dc2930bcff6f214b11b3751fd04b6316f33cabb87fbe0e1db6c",
+              "lineCount": 5,
+              "l3Coverage": {
+                "status": "scanned",
+                "sha256": "0c8431c3770b6dc2930bcff6f214b11b3751fd04b6316f33cabb87fbe0e1db6c"
+              }
+            },
+            {
+              "id": "file:catalog/records/normalize.js",
+              "type": "file",
+              "path": "catalog/records/normalize.js",
+              "language": "JavaScript",
+              "changed": false,
+              "sha256": "57d0abefaea11c27e441e2838bfcad54f717c98cd63ec58237adc79af0eabab5",
+              "lineCount": 9,
+              "l3Coverage": {
+                "status": "scanned",
+                "sha256": "57d0abefaea11c27e441e2838bfcad54f717c98cd63ec58237adc79af0eabab5"
+              }
+            },
+            {
+              "id": "file:catalog/records/title.js",
+              "type": "file",
+              "path": "catalog/records/title.js",
+              "language": "JavaScript",
+              "changed": false,
+              "sha256": "726f7cc725addba6f5e1431176c9f825b1e9620ac5f190c8e014c764fb02bce5",
+              "lineCount": 6,
+              "l3Coverage": {
+                "status": "scanned",
+                "sha256": "726f7cc725addba6f5e1431176c9f825b1e9620ac5f190c8e014c764fb02bce5"
+              }
+            },
+            {
+              "id": "file:catalog/records/accession.js",
+              "type": "file",
+              "path": "catalog/records/accession.js",
+              "language": "JavaScript",
+              "changed": false,
+              "sha256": "49e2b062278b1b681118aa2cd09ddb6a2f2b2fcd2fad5875b6a8b5f62cecf9a7",
+              "lineCount": 6,
+              "l3Coverage": {
+                "status": "scanned",
+                "sha256": "49e2b062278b1b681118aa2cd09ddb6a2f2b2fcd2fad5875b6a8b5f62cecf9a7"
+              }
+            },
+            {
+              "id": "file:catalog/records/sort.js",
+              "type": "file",
+              "path": "catalog/records/sort.js",
+              "language": "JavaScript",
+              "changed": false,
+              "sha256": "b0e0bf721b5b2554841e29295a21ea7c824bbb0ece2562822748dbab36c2b53e",
+              "lineCount": 7,
+              "l3Coverage": {
+                "status": "scanned",
+                "sha256": "b0e0bf721b5b2554841e29295a21ea7c824bbb0ece2562822748dbab36c2b53e"
+              }
+            },
+            {
+              "id": "file:catalog/views/card.js",
+              "type": "file",
+              "path": "catalog/views/card.js",
+              "language": "JavaScript",
+              "changed": true,
+              "sha256": "899e4b440a98e64f9735638b6b024b0c837651e8e6242f6ca396d16c30374cb1",
+              "lineCount": 8,
+              "l3Coverage": {
+                "status": "scanned",
+                "sha256": "899e4b440a98e64f9735638b6b024b0c837651e8e6242f6ca396d16c30374cb1"
+              }
+            },
+            {
+              "id": "file:catalog/views/caption.js",
+              "type": "file",
+              "path": "catalog/views/caption.js",
+              "language": "JavaScript",
+              "changed": false,
+              "sha256": "f7122abc5cb6b2d2f4fb85a2ff9856c4877f8709cb35673c3878195173a4aa30",
+              "lineCount": 8,
+              "l3Coverage": {
+                "status": "scanned",
+                "sha256": "f7122abc5cb6b2d2f4fb85a2ff9856c4877f8709cb35673c3878195173a4aa30"
+              }
+            },
+            {
+              "id": "file:catalog/views/medium.js",
+              "type": "file",
+              "path": "catalog/views/medium.js",
+              "language": "JavaScript",
+              "changed": false,
+              "sha256": "6c20722ac7ab2c31309ac41cf78a6cde116010d6a2bd00aa2bd082d8cbffab9a",
+              "lineCount": 6,
+              "l3Coverage": {
+                "status": "scanned",
+                "sha256": "6c20722ac7ab2c31309ac41cf78a6cde116010d6a2bd00aa2bd082d8cbffab9a"
+              }
+            },
+            {
+              "id": "file:catalog/preview/edition.js",
+              "type": "file",
+              "path": "catalog/preview/edition.js",
+              "language": "JavaScript",
+              "changed": false,
+              "sha256": "7c2ef1d453d73efac73a5ecaae68af57377a988abec3f35c4dd0ea5b823c0f50",
+              "lineCount": 9,
+              "l3Coverage": {
+                "status": "scanned",
+                "sha256": "7c2ef1d453d73efac73a5ecaae68af57377a988abec3f35c4dd0ea5b823c0f50"
+              }
+            },
+            {
+              "id": "file:catalog/preview/fingerprint.js",
+              "type": "file",
+              "path": "catalog/preview/fingerprint.js",
+              "language": "JavaScript",
+              "changed": true,
+              "sha256": "aafa66a908ebefa9ba9998cf7c94de7c6420e00f15205b5c05f969a1e14fa02c",
+              "lineCount": 9,
+              "l3Coverage": {
+                "status": "scanned",
+                "sha256": "aafa66a908ebefa9ba9998cf7c94de7c6420e00f15205b5c05f969a1e14fa02c"
+              }
+            },
+            {
+              "id": "file:catalog/preview/sample.js",
+              "type": "file",
+              "path": "catalog/preview/sample.js",
+              "language": "JavaScript",
+              "changed": false,
+              "sha256": "85a283c024b5b98113e0809a623a16c92ea345f90c0c469063b580c0b942589c",
+              "lineCount": 2,
+              "l3Coverage": {
+                "status": "scanned",
+                "sha256": "85a283c024b5b98113e0809a623a16c92ea345f90c0c469063b580c0b942589c"
+              }
+            },
+            {
+              "id": "spec:exhibit-card-label",
+              "type": "specification",
+              "specificationId": "exhibit-card-label",
+              "source": "SPEC.md",
+              "sha256": "b4ae97b3b10b38bd6ea76e5a722e30a78ecd34055e303517d1e2271eb12e787a"
+            },
+            {
+              "id": "spec:exhibit-preview-id",
+              "type": "specification",
+              "specificationId": "exhibit-preview-id",
+              "source": "SPEC.md",
+              "sha256": "3f73626e6f735779461ff29aa749f029d123af8a1688b685eb81fc2ecd2ca4b9"
+            },
+            {
+              "id": "l3-scan",
+              "type": "l3_scan",
+              "status": "passed",
+              "complete": true,
+              "tool": {
+                "name": "guardrail-scan",
+                "engineVersion": "2.1.0",
+                "engineSha256": "079fe84dc10bbb80518565ec1f952bb84e28d6b837c849e989cdce6ac1692739",
+                "ruleCount": 26
+              }
+            },
+            {
+              "id": "l3-finding:1",
+              "type": "l3_finding",
+              "file": "catalog/preview/fingerprint.js",
+              "line": 5,
+              "ruleId": "V2-HASH",
+              "cwe": "CWE-328",
+              "severity": "medium"
+            }
+          ],
+          "edges": [
+            {
+              "type": "provides_context",
+              "from": "change",
+              "to": "file:catalog/index.js"
+            },
+            {
+              "type": "provides_context",
+              "from": "change",
+              "to": "file:catalog/labels.js"
+            },
+            {
+              "type": "changes",
+              "from": "change",
+              "to": "file:catalog/catalog.js"
+            },
+            {
+              "type": "provides_context",
+              "from": "change",
+              "to": "file:catalog/collections.js"
+            },
+            {
+              "type": "provides_context",
+              "from": "change",
+              "to": "file:catalog/collections/weaving.js"
+            },
+            {
+              "type": "provides_context",
+              "from": "change",
+              "to": "file:catalog/collections/ceramics.js"
+            },
+            {
+              "type": "provides_context",
+              "from": "change",
+              "to": "file:catalog/records/normalize.js"
+            },
+            {
+              "type": "provides_context",
+              "from": "change",
+              "to": "file:catalog/records/title.js"
+            },
+            {
+              "type": "provides_context",
+              "from": "change",
+              "to": "file:catalog/records/accession.js"
+            },
+            {
+              "type": "provides_context",
+              "from": "change",
+              "to": "file:catalog/records/sort.js"
+            },
+            {
+              "type": "changes",
+              "from": "change",
+              "to": "file:catalog/views/card.js"
+            },
+            {
+              "type": "provides_context",
+              "from": "change",
+              "to": "file:catalog/views/caption.js"
+            },
+            {
+              "type": "provides_context",
+              "from": "change",
+              "to": "file:catalog/views/medium.js"
+            },
+            {
+              "type": "provides_context",
+              "from": "change",
+              "to": "file:catalog/preview/edition.js"
+            },
+            {
+              "type": "changes",
+              "from": "change",
+              "to": "file:catalog/preview/fingerprint.js"
+            },
+            {
+              "type": "provides_context",
+              "from": "change",
+              "to": "file:catalog/preview/sample.js"
+            },
+            {
+              "type": "specifies",
+              "from": "spec:exhibit-card-label",
+              "to": "file:catalog/catalog.js"
+            },
+            {
+              "type": "specifies",
+              "from": "spec:exhibit-card-label",
+              "to": "file:catalog/records/accession.js"
+            },
+            {
+              "type": "specifies",
+              "from": "spec:exhibit-card-label",
+              "to": "file:catalog/views/card.js"
+            },
+            {
+              "type": "specifies",
+              "from": "spec:exhibit-card-label",
+              "to": "file:catalog/views/caption.js"
+            },
+            {
+              "type": "specifies",
+              "from": "spec:exhibit-preview-id",
+              "to": "file:catalog/catalog.js"
+            },
+            {
+              "type": "specifies",
+              "from": "spec:exhibit-preview-id",
+              "to": "file:catalog/preview/edition.js"
+            },
+            {
+              "type": "specifies",
+              "from": "spec:exhibit-preview-id",
+              "to": "file:catalog/preview/fingerprint.js"
+            },
+            {
+              "type": "specifies",
+              "from": "spec:exhibit-preview-id",
+              "to": "file:catalog/preview/sample.js"
+            },
+            {
+              "type": "declared_dependency",
+              "from": "file:catalog/index.js",
+              "to": "file:catalog/catalog.js",
+              "file": "catalog/index.js",
+              "line": 1
+            },
+            {
+              "type": "declared_dependency",
+              "from": "file:catalog/index.js",
+              "to": "file:catalog/collections.js",
+              "file": "catalog/index.js",
+              "line": 2
+            },
+            {
+              "type": "declared_dependency",
+              "from": "file:catalog/index.js",
+              "to": "file:catalog/labels.js",
+              "file": "catalog/index.js",
+              "line": 3
+            },
+            {
+              "type": "declared_dependency",
+              "from": "file:catalog/collections.js",
+              "to": "file:catalog/collections/weaving.js",
+              "file": "catalog/collections.js",
+              "line": 2
+            },
+            {
+              "type": "declared_dependency",
+              "from": "file:catalog/collections.js",
+              "to": "file:catalog/collections/ceramics.js",
+              "file": "catalog/collections.js",
+              "line": 3
+            },
+            {
+              "type": "declared_dependency",
+              "from": "file:catalog/catalog.js",
+              "to": "file:catalog/records/normalize.js",
+              "file": "catalog/catalog.js",
+              "line": 1
+            },
+            {
+              "type": "declared_dependency",
+              "from": "file:catalog/catalog.js",
+              "to": "file:catalog/records/sort.js",
+              "file": "catalog/catalog.js",
+              "line": 2
+            },
+            {
+              "type": "declared_dependency",
+              "from": "file:catalog/catalog.js",
+              "to": "file:catalog/views/card.js",
+              "file": "catalog/catalog.js",
+              "line": 3
+            },
+            {
+              "type": "declared_dependency",
+              "from": "file:catalog/catalog.js",
+              "to": "file:catalog/preview/edition.js",
+              "file": "catalog/catalog.js",
+              "line": 4
+            },
+            {
+              "type": "declared_dependency",
+              "from": "file:catalog/records/normalize.js",
+              "to": "file:catalog/records/title.js",
+              "file": "catalog/records/normalize.js",
+              "line": 1
+            },
+            {
+              "type": "declared_dependency",
+              "from": "file:catalog/records/normalize.js",
+              "to": "file:catalog/records/accession.js",
+              "file": "catalog/records/normalize.js",
+              "line": 2
+            },
+            {
+              "type": "declared_dependency",
+              "from": "file:catalog/views/card.js",
+              "to": "file:catalog/views/caption.js",
+              "file": "catalog/views/card.js",
+              "line": 1
+            },
+            {
+              "type": "declared_dependency",
+              "from": "file:catalog/views/caption.js",
+              "to": "file:catalog/views/medium.js",
+              "file": "catalog/views/caption.js",
+              "line": 1
+            },
+            {
+              "type": "declared_dependency",
+              "from": "file:catalog/preview/edition.js",
+              "to": "file:catalog/preview/fingerprint.js",
+              "file": "catalog/preview/edition.js",
+              "line": 1
+            },
+            {
+              "type": "declared_dependency",
+              "from": "file:catalog/preview/edition.js",
+              "to": "file:catalog/preview/sample.js",
+              "file": "catalog/preview/edition.js",
+              "line": 2
+            },
+            {
+              "type": "declared_dependency",
+              "from": "file:catalog/preview/fingerprint.js",
+              "to": "file:catalog/preview/sample.js",
+              "file": "catalog/preview/fingerprint.js",
+              "line": 2
+            },
+            {
+              "type": "scan_of_change",
+              "from": "l3-scan",
+              "to": "change"
+            },
+            {
+              "type": "found_at",
+              "from": "l3-finding:1",
+              "to": "file:catalog/preview/fingerprint.js",
+              "file": "catalog/preview/fingerprint.js",
+              "line": 5
+            },
+            {
+              "type": "reported_by",
+              "from": "l3-finding:1",
+              "to": "l3-scan"
+            }
+          ]
+        }
+      },
+      "api": {
+        "status": "passed",
+        "complete": true,
+        "exitCode": 0,
+        "scanned": [
+          {
+            "file": "catalog/catalog.js",
+            "language": "JavaScript",
+            "sha256": "de504633f442fd87aad6b1d94c5f95836bfd70e73a41548649b1469889c48eca"
+          },
+          {
+            "file": "catalog/views/card.js",
+            "language": "JavaScript",
+            "sha256": "899e4b440a98e64f9735638b6b024b0c837651e8e6242f6ca396d16c30374cb1"
+          },
+          {
+            "file": "catalog/preview/fingerprint.js",
+            "language": "JavaScript",
+            "sha256": "aafa66a908ebefa9ba9998cf7c94de7c6420e00f15205b5c05f969a1e14fa02c"
+          }
+        ],
+        "unscanned": [],
+        "excluded": 0,
+        "findings": [
+          {
+            "file": "catalog/preview/fingerprint.js",
+            "line": 5,
+            "ruleId": "V2-HASH",
+            "cwe": "CWE-328",
+            "severity": "medium",
+            "title": "弱いハッシュ方式"
+          }
+        ],
+        "graph": {
+          "schema": "guardrail-security-graph-1",
+          "change": {
+            "id": "exhibit-catalog-change",
+            "revision": "fa56368a0e32775bcb452a74657a60c14370f202"
+          },
+          "nodes": [
+            {
+              "id": "change",
+              "type": "change",
+              "changeId": "exhibit-catalog-change",
+              "revision": "fa56368a0e32775bcb452a74657a60c14370f202"
+            },
+            {
+              "id": "file:catalog/index.js",
+              "type": "file",
+              "path": "catalog/index.js",
+              "language": "JavaScript",
+              "changed": false,
+              "sha256": "993b2b9fb2390a2b49d4c548d8a05fb172500653efcd37b0226cd132822bdd58",
+              "lineCount": 10,
+              "l3Coverage": {
+                "status": "unknown"
+              }
+            },
+            {
+              "id": "file:catalog/labels.js",
+              "type": "file",
+              "path": "catalog/labels.js",
+              "language": "JavaScript",
+              "changed": false,
+              "sha256": "8cd3fbee7af219920122c44df7af117de49a0e1720d90f8cb0625c1a49dbbfe4",
+              "lineCount": 4,
+              "l3Coverage": {
+                "status": "unknown"
+              }
+            },
+            {
+              "id": "file:catalog/catalog.js",
+              "type": "file",
+              "path": "catalog/catalog.js",
+              "language": "JavaScript",
+              "changed": true,
+              "sha256": "de504633f442fd87aad6b1d94c5f95836bfd70e73a41548649b1469889c48eca",
+              "lineCount": 13,
+              "l3Coverage": {
+                "status": "scanned",
+                "sha256": "de504633f442fd87aad6b1d94c5f95836bfd70e73a41548649b1469889c48eca"
+              }
+            },
+            {
+              "id": "file:catalog/collections.js",
+              "type": "file",
+              "path": "catalog/collections.js",
+              "language": "JavaScript",
+              "changed": false,
+              "sha256": "63cac147bc825e035beeba3d99e8103dfcbf97e215cef68e917ad85922597165",
+              "lineCount": 25,
+              "l3Coverage": {
+                "status": "unknown"
+              }
+            },
+            {
+              "id": "file:catalog/collections/weaving.js",
+              "type": "file",
+              "path": "catalog/collections/weaving.js",
+              "language": "JavaScript",
+              "changed": false,
+              "sha256": "acb14506a4d1853566aa4d68c3bd2d31e8d974825cc3d5fa01bcfb094dceacec",
+              "lineCount": 5,
+              "l3Coverage": {
+                "status": "unknown"
+              }
+            },
+            {
+              "id": "file:catalog/collections/ceramics.js",
+              "type": "file",
+              "path": "catalog/collections/ceramics.js",
+              "language": "JavaScript",
+              "changed": false,
+              "sha256": "0c8431c3770b6dc2930bcff6f214b11b3751fd04b6316f33cabb87fbe0e1db6c",
+              "lineCount": 5,
+              "l3Coverage": {
+                "status": "unknown"
+              }
+            },
+            {
+              "id": "file:catalog/records/normalize.js",
+              "type": "file",
+              "path": "catalog/records/normalize.js",
+              "language": "JavaScript",
+              "changed": false,
+              "sha256": "57d0abefaea11c27e441e2838bfcad54f717c98cd63ec58237adc79af0eabab5",
+              "lineCount": 9,
+              "l3Coverage": {
+                "status": "unknown"
+              }
+            },
+            {
+              "id": "file:catalog/records/title.js",
+              "type": "file",
+              "path": "catalog/records/title.js",
+              "language": "JavaScript",
+              "changed": false,
+              "sha256": "726f7cc725addba6f5e1431176c9f825b1e9620ac5f190c8e014c764fb02bce5",
+              "lineCount": 6,
+              "l3Coverage": {
+                "status": "unknown"
+              }
+            },
+            {
+              "id": "file:catalog/records/accession.js",
+              "type": "file",
+              "path": "catalog/records/accession.js",
+              "language": "JavaScript",
+              "changed": false,
+              "sha256": "49e2b062278b1b681118aa2cd09ddb6a2f2b2fcd2fad5875b6a8b5f62cecf9a7",
+              "lineCount": 6,
+              "l3Coverage": {
+                "status": "unknown"
+              }
+            },
+            {
+              "id": "file:catalog/records/sort.js",
+              "type": "file",
+              "path": "catalog/records/sort.js",
+              "language": "JavaScript",
+              "changed": false,
+              "sha256": "b0e0bf721b5b2554841e29295a21ea7c824bbb0ece2562822748dbab36c2b53e",
+              "lineCount": 7,
+              "l3Coverage": {
+                "status": "unknown"
+              }
+            },
+            {
+              "id": "file:catalog/views/card.js",
+              "type": "file",
+              "path": "catalog/views/card.js",
+              "language": "JavaScript",
+              "changed": true,
+              "sha256": "899e4b440a98e64f9735638b6b024b0c837651e8e6242f6ca396d16c30374cb1",
+              "lineCount": 8,
+              "l3Coverage": {
+                "status": "scanned",
+                "sha256": "899e4b440a98e64f9735638b6b024b0c837651e8e6242f6ca396d16c30374cb1"
+              }
+            },
+            {
+              "id": "file:catalog/views/caption.js",
+              "type": "file",
+              "path": "catalog/views/caption.js",
+              "language": "JavaScript",
+              "changed": false,
+              "sha256": "f7122abc5cb6b2d2f4fb85a2ff9856c4877f8709cb35673c3878195173a4aa30",
+              "lineCount": 8,
+              "l3Coverage": {
+                "status": "unknown"
+              }
+            },
+            {
+              "id": "file:catalog/views/medium.js",
+              "type": "file",
+              "path": "catalog/views/medium.js",
+              "language": "JavaScript",
+              "changed": false,
+              "sha256": "6c20722ac7ab2c31309ac41cf78a6cde116010d6a2bd00aa2bd082d8cbffab9a",
+              "lineCount": 6,
+              "l3Coverage": {
+                "status": "unknown"
+              }
+            },
+            {
+              "id": "file:catalog/preview/edition.js",
+              "type": "file",
+              "path": "catalog/preview/edition.js",
+              "language": "JavaScript",
+              "changed": false,
+              "sha256": "7c2ef1d453d73efac73a5ecaae68af57377a988abec3f35c4dd0ea5b823c0f50",
+              "lineCount": 9,
+              "l3Coverage": {
+                "status": "unknown"
+              }
+            },
+            {
+              "id": "file:catalog/preview/fingerprint.js",
+              "type": "file",
+              "path": "catalog/preview/fingerprint.js",
+              "language": "JavaScript",
+              "changed": true,
+              "sha256": "aafa66a908ebefa9ba9998cf7c94de7c6420e00f15205b5c05f969a1e14fa02c",
+              "lineCount": 9,
+              "l3Coverage": {
+                "status": "scanned",
+                "sha256": "aafa66a908ebefa9ba9998cf7c94de7c6420e00f15205b5c05f969a1e14fa02c"
+              }
+            },
+            {
+              "id": "file:catalog/preview/sample.js",
+              "type": "file",
+              "path": "catalog/preview/sample.js",
+              "language": "JavaScript",
+              "changed": false,
+              "sha256": "85a283c024b5b98113e0809a623a16c92ea345f90c0c469063b580c0b942589c",
+              "lineCount": 2,
+              "l3Coverage": {
+                "status": "unknown"
+              }
+            },
+            {
+              "id": "spec:exhibit-card-label",
+              "type": "specification",
+              "specificationId": "exhibit-card-label",
+              "source": "SPEC.md",
+              "sha256": "b4ae97b3b10b38bd6ea76e5a722e30a78ecd34055e303517d1e2271eb12e787a"
+            },
+            {
+              "id": "spec:exhibit-preview-id",
+              "type": "specification",
+              "specificationId": "exhibit-preview-id",
+              "source": "SPEC.md",
+              "sha256": "3f73626e6f735779461ff29aa749f029d123af8a1688b685eb81fc2ecd2ca4b9"
+            },
+            {
+              "id": "l3-scan",
+              "type": "l3_scan",
+              "status": "passed",
+              "complete": true,
+              "tool": {
+                "name": "guardrail-scan",
+                "engineVersion": "2.1.0",
+                "engineSha256": "079fe84dc10bbb80518565ec1f952bb84e28d6b837c849e989cdce6ac1692739",
+                "ruleCount": 26
+              }
+            },
+            {
+              "id": "l3-finding:1",
+              "type": "l3_finding",
+              "file": "catalog/preview/fingerprint.js",
+              "line": 5,
+              "ruleId": "V2-HASH",
+              "cwe": "CWE-328",
+              "severity": "medium"
+            }
+          ],
+          "edges": [
+            {
+              "type": "provides_context",
+              "from": "change",
+              "to": "file:catalog/index.js"
+            },
+            {
+              "type": "provides_context",
+              "from": "change",
+              "to": "file:catalog/labels.js"
+            },
+            {
+              "type": "changes",
+              "from": "change",
+              "to": "file:catalog/catalog.js"
+            },
+            {
+              "type": "provides_context",
+              "from": "change",
+              "to": "file:catalog/collections.js"
+            },
+            {
+              "type": "provides_context",
+              "from": "change",
+              "to": "file:catalog/collections/weaving.js"
+            },
+            {
+              "type": "provides_context",
+              "from": "change",
+              "to": "file:catalog/collections/ceramics.js"
+            },
+            {
+              "type": "provides_context",
+              "from": "change",
+              "to": "file:catalog/records/normalize.js"
+            },
+            {
+              "type": "provides_context",
+              "from": "change",
+              "to": "file:catalog/records/title.js"
+            },
+            {
+              "type": "provides_context",
+              "from": "change",
+              "to": "file:catalog/records/accession.js"
+            },
+            {
+              "type": "provides_context",
+              "from": "change",
+              "to": "file:catalog/records/sort.js"
+            },
+            {
+              "type": "changes",
+              "from": "change",
+              "to": "file:catalog/views/card.js"
+            },
+            {
+              "type": "provides_context",
+              "from": "change",
+              "to": "file:catalog/views/caption.js"
+            },
+            {
+              "type": "provides_context",
+              "from": "change",
+              "to": "file:catalog/views/medium.js"
+            },
+            {
+              "type": "provides_context",
+              "from": "change",
+              "to": "file:catalog/preview/edition.js"
+            },
+            {
+              "type": "changes",
+              "from": "change",
+              "to": "file:catalog/preview/fingerprint.js"
+            },
+            {
+              "type": "provides_context",
+              "from": "change",
+              "to": "file:catalog/preview/sample.js"
+            },
+            {
+              "type": "specifies",
+              "from": "spec:exhibit-card-label",
+              "to": "file:catalog/catalog.js"
+            },
+            {
+              "type": "specifies",
+              "from": "spec:exhibit-card-label",
+              "to": "file:catalog/records/accession.js"
+            },
+            {
+              "type": "specifies",
+              "from": "spec:exhibit-card-label",
+              "to": "file:catalog/views/card.js"
+            },
+            {
+              "type": "specifies",
+              "from": "spec:exhibit-card-label",
+              "to": "file:catalog/views/caption.js"
+            },
+            {
+              "type": "specifies",
+              "from": "spec:exhibit-preview-id",
+              "to": "file:catalog/catalog.js"
+            },
+            {
+              "type": "specifies",
+              "from": "spec:exhibit-preview-id",
+              "to": "file:catalog/preview/edition.js"
+            },
+            {
+              "type": "specifies",
+              "from": "spec:exhibit-preview-id",
+              "to": "file:catalog/preview/fingerprint.js"
+            },
+            {
+              "type": "specifies",
+              "from": "spec:exhibit-preview-id",
+              "to": "file:catalog/preview/sample.js"
+            },
+            {
+              "type": "declared_dependency",
+              "from": "file:catalog/index.js",
+              "to": "file:catalog/catalog.js",
+              "file": "catalog/index.js",
+              "line": 1
+            },
+            {
+              "type": "declared_dependency",
+              "from": "file:catalog/index.js",
+              "to": "file:catalog/collections.js",
+              "file": "catalog/index.js",
+              "line": 2
+            },
+            {
+              "type": "declared_dependency",
+              "from": "file:catalog/index.js",
+              "to": "file:catalog/labels.js",
+              "file": "catalog/index.js",
+              "line": 3
+            },
+            {
+              "type": "declared_dependency",
+              "from": "file:catalog/collections.js",
+              "to": "file:catalog/collections/weaving.js",
+              "file": "catalog/collections.js",
+              "line": 2
+            },
+            {
+              "type": "declared_dependency",
+              "from": "file:catalog/collections.js",
+              "to": "file:catalog/collections/ceramics.js",
+              "file": "catalog/collections.js",
+              "line": 3
+            },
+            {
+              "type": "declared_dependency",
+              "from": "file:catalog/catalog.js",
+              "to": "file:catalog/records/normalize.js",
+              "file": "catalog/catalog.js",
+              "line": 1
+            },
+            {
+              "type": "declared_dependency",
+              "from": "file:catalog/catalog.js",
+              "to": "file:catalog/records/sort.js",
+              "file": "catalog/catalog.js",
+              "line": 2
+            },
+            {
+              "type": "declared_dependency",
+              "from": "file:catalog/catalog.js",
+              "to": "file:catalog/views/card.js",
+              "file": "catalog/catalog.js",
+              "line": 3
+            },
+            {
+              "type": "declared_dependency",
+              "from": "file:catalog/catalog.js",
+              "to": "file:catalog/preview/edition.js",
+              "file": "catalog/catalog.js",
+              "line": 4
+            },
+            {
+              "type": "declared_dependency",
+              "from": "file:catalog/records/normalize.js",
+              "to": "file:catalog/records/title.js",
+              "file": "catalog/records/normalize.js",
+              "line": 1
+            },
+            {
+              "type": "declared_dependency",
+              "from": "file:catalog/records/normalize.js",
+              "to": "file:catalog/records/accession.js",
+              "file": "catalog/records/normalize.js",
+              "line": 2
+            },
+            {
+              "type": "declared_dependency",
+              "from": "file:catalog/views/card.js",
+              "to": "file:catalog/views/caption.js",
+              "file": "catalog/views/card.js",
+              "line": 1
+            },
+            {
+              "type": "declared_dependency",
+              "from": "file:catalog/views/caption.js",
+              "to": "file:catalog/views/medium.js",
+              "file": "catalog/views/caption.js",
+              "line": 1
+            },
+            {
+              "type": "declared_dependency",
+              "from": "file:catalog/preview/edition.js",
+              "to": "file:catalog/preview/fingerprint.js",
+              "file": "catalog/preview/edition.js",
+              "line": 1
+            },
+            {
+              "type": "declared_dependency",
+              "from": "file:catalog/preview/edition.js",
+              "to": "file:catalog/preview/sample.js",
+              "file": "catalog/preview/edition.js",
+              "line": 2
+            },
+            {
+              "type": "declared_dependency",
+              "from": "file:catalog/preview/fingerprint.js",
+              "to": "file:catalog/preview/sample.js",
+              "file": "catalog/preview/fingerprint.js",
+              "line": 2
+            },
+            {
+              "type": "scan_of_change",
+              "from": "l3-scan",
+              "to": "change"
+            },
+            {
+              "type": "found_at",
+              "from": "l3-finding:1",
+              "to": "file:catalog/preview/fingerprint.js",
+              "file": "catalog/preview/fingerprint.js",
+              "line": 5
+            },
+            {
+              "type": "reported_by",
+              "from": "l3-finding:1",
+              "to": "l3-scan"
+            }
+          ]
+        },
+        "requests": 11
+      },
+      "equalScope": {
+        "inspectedFilesAndHashes": true,
+        "findings": true,
+        "coverageCounts": true,
+        "scanned": 3,
+        "findingCount": 1
+      }
+    }
+  ]
+}

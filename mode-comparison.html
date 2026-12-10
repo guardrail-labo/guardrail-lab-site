@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="架空の6プロダクトで、PR/CI組み込み型とGitHub API外部読み取り型のL3検査範囲、指摘、Security Graphを比較した技術レポート。">
+  <meta name="description" content="架空のソフト6件で、変更を取り込む前の自動検査と、GitHubから変更を取得して行う検査の範囲と結果を比べました。">
   <title>PR型とAPI型の検査比較｜Guardrail Lab</title>
   <link rel="stylesheet" href="./assets/style.css">
   <link rel="stylesheet" href="./assets/mode-comparison.css">
@@ -26,25 +26,26 @@
         <div class="shell">
           <p class="comparison-kicker">Guardrail Lab 技術レポート <span aria-hidden="true">·</span> <time datetime="2026-12-09">2026年12月9日</time></p>
           <h1 id="comparison-title">PR型とAPI型の検査比較</h1>
-          <p class="paper-deck">架空の6プロダクトで、指摘の出方とSecurity Graphを比較</p>
-          <p class="paper-meta">架空のソフト6件で、変更が提出されたときの自動検査を想定して全体を調べる方法（PR/CI型）と、GitHubの応答を模擬して変更ファイルを取得し調べる方法（API型）を試しました。どちらも同じ静的検査（L3）を使っています。</p>
+          <p class="paper-deck">架空のソフト6件で、検査する範囲と指摘を比べました。</p>
+          <p class="paper-meta">変更を取り込む前の自動検査（PR/CI型）と、外部からGitHubの変更一覧を受け取る検査（API型）を比べました。実験ではGitHubの応答を模擬し、どちらにも同じ静的検査（L3）を使いました。</p>
         </div>
       </header>
 
       <div class="shell comparison-content">
         <nav class="comparison-nav" aria-label="ページ内目次">
           <a href="#results">比較結果</a>
-          <a href="#graphs">Security Graph</a>
+          <a href="#graphs">変更と指摘の図</a>
           <a href="#method">実験条件</a>
-          <a href="#why-l4">今回のL4の扱い</a>
+          <a href="#why-l4">AIレビューの扱い</a>
         </nav>
 
         <section class="comparison-section" id="results" aria-labelledby="results-title">
           <h2 id="results-title">比較結果</h2>
-          <p><strong>同じ変更ファイルだけを検査すると、6件中6件で所見が一致しました。</strong>検査済みファイルとハッシュ、未検査・対象外の件数も一致しました。</p><p>リポジトリ全体を検査するPR/CI型は101ファイルで所見7件、変更ファイルを検査するAPI型は12ファイルで所見3件でした。差分の4件は、変更していないファイルで出た所見でした。</p>
+          <p><strong>同じ変更ファイルを調べると、6件すべてで指摘が一致しました。</strong>調べたファイルとその内容、未検査・対象外の件数も一致しました。</p>
+          <p>PR/CI型で全体を調べると101ファイルで指摘7件、API型で変更したファイルを調べると12ファイルで指摘3件でした。差の4件は、変更していないファイルにありました。</p>
           <div class="table-wrap comparison-table">
             <table>
-              <caption>6プロダクトのL3検査結果</caption>
+              <caption>架空のソフト6件の検査結果</caption>
               <thead>
                 <tr><th scope="col">架空プロダクト</th><th scope="col">全ソース／PRの変更</th><th scope="col">PR/CI型<br>全体</th><th scope="col">API型<br>変更ファイル</th></tr>
               </thead>
@@ -58,13 +59,13 @@
               </tbody>
             </table>
           </div>
-          <p class="table-note">今回の所見はすべて、架空のコードに含まれる弱いハッシュ処理への指摘（CWE-328）です。変更ファイル数には、未対応の拡張子のファイルも含みます。PR/CI型の終了コードは6件とも0でした。</p>
+          <p class="table-note">指摘（表の「所見」）はすべて、コード内で使われた弱いハッシュ方式（CWE-328）についてでした。表の変更数には対応外の形式も含めています。不合格の条件は重大度「高」で、PR/CI型は6件とも終了コード0でした。</p>
         </section>
 
         <section class="comparison-section" id="graphs" aria-labelledby="graphs-title">
-          <h2 id="graphs-title">Security Graphで根拠をたどる</h2>
-          <p>各PRから、変更したファイルと関連するファイルをたどれます。ファイルごとに、ひも付いた仕様、別ファイルへの参照、L3の所見を表示します。両方式に同じファイルと関係を渡し、検査記録の違いを図に反映しました。</p>
-          <p class="table-note">「検査記録なし」は、そのファイルがグラフには含まれ、該当方式のL3レポートには記録されていない状態です。たとえば手芸材料の在庫表では、変更ファイルの所見は両方式に出て、関連ファイルの所見は全体を検査したPR/CI型に出ました。仕様と依存関係は実験用に入力した情報です。</p>
+          <h2 id="graphs-title">図で変更と指摘をたどる</h2>
+          <p>変更したファイル、関係するファイルや仕様、検査の指摘を結んだ図（Security Graph）です。事例を開くと、二つの方法でどこまで調べたかを確認できます。</p>
+          <p class="table-note">「検査記録なし」は、図に載っていても、その方法の検査結果には記録がないという意味です。仕様とファイル間の関係は、実験用に事前に用意しました。</p>
           <details class="comparison-case" id="case-reading-log">
             <summary>週間読書ログ<span class="graph-size">小・2ソース</span></summary>
             <div class="comparison-case-body"><p>読書記録を曜日で絞り込み、時間と冊数を集計する。</p><p>変更ファイルだけを渡す対照では、両方式の所見は0件で一致しました。</p>
@@ -232,19 +233,16 @@
         <section class="comparison-section" id="method" aria-labelledby="method-title">
           <h2 id="method-title">実験の条件と範囲</h2>
           <dl class="comparison-methods">
-            <div><dt>小・中・大の規模</dt><dd>対応言語のソースファイル数で区分しました。小は2〜5、中は10〜16、大は32〜48ファイルの架空プロダクトです。</dd></div>
-            <div><dt>PR/CI型</dt><dd>CIテンプレートが呼ぶ共通CLIを、ローカルでPRのhead全体に対して実行しました。終了判定にはテンプレートの初期値である重大度「高」を使いました。</dd></div>
-            <div><dt>API外部読み取り型</dt><dd>製品のGitHub APIアダプターに、同じheadを表す模擬HTTP応答を渡しました。実装を通して、PRの変更一覧、コミット、ファイルのハッシュを照合し、取得した変更ソースを検査しました。</dd></div>
-            <div><dt>同条件での照合</dt><dd>共通CLIにも同じ変更ファイルだけを渡しました。検査済みファイルとハッシュ、所見のファイル・行・ルール・CWE・重大度、未検査・非対応の件数を照合しました。</dd></div>
+            <div><dt>規模</dt><dd>検査できるソースファイル数で、小は2〜5、中は10〜16、大は32〜48に分けました。</dd></div>
+            <div><dt>調べ方</dt><dd>PR/CI型は手元で検査コマンドを実行しました。API型はGitHubの応答を模擬しました。両方式に同じ変更ファイルを渡す比較では、ファイルの内容を示すハッシュと指摘を照合しました。</dd></div>
           </dl>
-          <p>この実験で測ったのは、合成データを使ったL3とSecurity Graphの動作です。実サービス上でのCI稼働やAPI接続、検出率・誤検知率の推定、L4のレビュー性能の測定は別の検証になります。グラフに表示する所見は、入力として指定したファイルの範囲に限られます。</p>
+          <p>今回確認したのは、架空のデータでの静的検査と図の動作です。実際のCIサービスやGitHub APIでの動作、検出率、誤検知率は別の検証対象です。</p>
           <p class="table-note">検査器の版 2.1.0。エンジンのSHA-256 <code>079fe84dc10bbb80518565ec1f952bb84e28d6b837c849e989cdce6ac1692739</code>。</p>
           <p class="report-link"><a href="./assets/guardrail-mode-comparison.json" download>比較結果とグラフのJSONをダウンロード</a></p>
         </section>
         <section class="comparison-section" id="why-l4" aria-labelledby="why-l4-title">
           <h2 id="why-l4-title">今回の比較にL4を含めなかった理由</h2>
-          <p>まず確かめたかったのは、同じファイルを渡せば、取得方法が違っても機械検査（L3）の結果がそろうかどうかです。両方式の標準の実行はL3までです。今回のSecurity Graphは、あらかじめ用意したファイルの関係と仕様に、実際のL3の指摘を結び付けて作りました。</p>
-          <p>L4のAIレビューは別のコマンドとして試作しています。2026年12月7日には公開テスト200件を1ファイルずつClaudeに渡し、1回測定しました。今回の6件でL4を比べるには、モデルや渡すファイル・仕様などの条件をそろえ、AIが加えた指摘とその根拠を別途採点する必要があります。 <a href="./report.html#l4-measurement">L4の単体測定</a></p>
+          <p>ファイルの集め方と検査範囲の違いを確かめるため、両方式に共通するL3だけを使いました。AIに渡す情報の違いは、<a href="./report.html#l4-followup">技術レポート6.5節の追加実験</a>で調べています。</p>
         </section>
       </div>
     </article>
@@ -252,7 +250,10 @@
   <footer class="site-footer">
     <div class="shell footer-row">
       <a class="brand" href="./index.html" aria-label="Guardrail Lab トップ"><span class="brand-mark" aria-hidden="true"></span>Guardrail<span class="brand-lab">Lab</span></a>
-      <nav aria-label="関連ページ"><a href="./report.html">L3・L4の技術レポート</a></nav>
+      <nav aria-label="関連ページ">
+        <a href="./report.html">技術レポート</a>
+        <a href="./versions/">公開版の履歴</a>
+      </nav>
     </div>
     <div class="shell"><p class="license-note">本文と比較結果は <a href="https://creativecommons.org/licenses/by/4.0/deed.ja" rel="license">CC BY 4.0</a> で利用できます。© 2026 Guardrail Lab</p></div>
   </footer>

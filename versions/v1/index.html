@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Guardrail Labは、AI駆動開発のガードレールを研究するオープンな取り組みです。5層の設計、静的検査とAIレビューの評価、実プロジェクトでの利用事例を紹介します。">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="AI駆動開発のガードレール｜Guardrail Lab">
+  <meta property="og:description" content="AI駆動開発の安全性を研究するオープンな取り組みです。5層の設計、静的検査とAIレビューの評価、実プロジェクトでの利用事例を紹介します。">
+  <meta property="og:url" content="https://guardrail-labo.github.io/guardrail-lab-site/">
+  <meta name="theme-color" content="#ecf8f5">
+  <title>AI駆動開発のガードレール｜Guardrail Lab</title>
+  <link rel="stylesheet" href="./assets/style.css">
+  <link rel="alternate" type="text/markdown" href="./implementation-guide.md" title="AI向け導入ガイド">
+</head>
+<body>
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <header class="site-header">
+    <div class="shell header-row">
+      <a class="brand" href="./index.html" aria-label="Guardrail Lab トップ"><span class="brand-mark" aria-hidden="true"></span>Guardrail<span class="brand-lab">Lab</span></a>
+      <nav class="primary-nav" aria-label="メインナビゲーション">
+        <a href="#layers">5層の構成</a>
+        <a href="#research">評価と事例</a>
+        <a href="#foundation">検査の実装</a>
+        <a href="#try">導入ガイド</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="shell hero-content">
+        <h1 id="hero-title">AI駆動開発のガードレール</h1>
+        <p class="hero-description">Guardrail Labは、AIを使ったソフトウェア開発の安全性を高める方法を調べるオープンな研究プロジェクトです。ガードレールの設計や、検査ツールを試作して分かったことを公開しています。</p>
+        <p class="hero-link hero-resources">
+          <a href="./overview.html">やさしい解説を読む <span aria-hidden="true">→</span></a>
+          <a href="./report.html">技術レポート</a>
+        </p>
+      </div>
+    </section>
+
+    <section class="section section-why" id="why" aria-labelledby="why-title">
+      <div class="shell">
+        <div class="section-heading split">
+          <h2 id="why-title">取り組みの背景</h2>
+          <p>AIが作った変更には、仕様から外れた処理が含まれることがあります。作業中にAIがアクセスできるファイルや実行できるコマンドも確認が必要です。Guardrail Labでは、作業前の方針と権限の設定から、変更後の検査と承認までを一つの流れとして考えています。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-layers" id="layers" aria-labelledby="layers-title">
+      <div class="shell">
+        <div class="section-heading split">
+          <h2 id="layers-title">ガードレールの5層</h2>
+          <p>開発方針と実行時の権限を定め、静的検査とAIレビューの所見を人の承認に生かす構成です。</p>
+        </div>
+        <ol class="layer-list">
+          <li class="layer-item">
+            <span class="layer-id">L1</span>
+            <div class="layer-copy"><h3>開発方針</h3><p>AIに守ってほしいルールと作業の完了条件を <code>AGENTS.md</code> や <code>CLAUDE.md</code> などに記述する方法を検討しています。</p></div>
+          </li>
+          <li class="layer-item">
+            <span class="layer-id">L2</span>
+            <div class="layer-copy"><h3>実行制御</h3><p>AIが扱えるファイル、コマンド、ネットワークの範囲を、権限設定やサンドボックスで制御する方法を検討しています。</p></div>
+          </li>
+          <li class="layer-item">
+            <span class="layer-id">L3</span>
+            <div class="layer-copy"><h3>静的検査</h3><p>共通CLIでソースコードを実行せずに調べます。指摘、検査できた範囲、未検査の理由をレポートに記録します。</p></div>
+          </li>
+          <li class="layer-item">
+            <span class="layer-id">L4</span>
+            <div class="layer-copy"><h3>AIレビュー</h3><p>変更したコードと仕様をAIが読み、担当者が確認すべき点を理由とともに示す仕組みを作っています。まずはコードを1ファイルずつ読ませて、何を指摘できるか測りました。Guardrail Labの自動検査にAIレビューを加える作業はこれからです。 <a href="./report.html#l4-measurement">公開テストでの結果</a></p></div>
+          </li>
+          <li class="layer-item">
+            <span class="layer-id">L5</span>
+            <div class="layer-copy"><h3>人の承認</h3><p>コードの変更は、人が承認してから取り込む（マージする）方針です。担当者は指摘と検査できなかった範囲を確認し、例外を認める場合も判断の理由を残します。</p></div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section section-research" id="research" aria-labelledby="research-title">
+      <div class="shell">
+        <div class="section-heading split" id="status">
+          <h2 id="research-title">評価と利用事例</h2>
+          <p>公開ベンチマークで検査結果を測り、公開アドバイザリを追って検査を更新できる設計を検討しています。</p>
+        </div>
+        <article class="research-feature" aria-labelledby="mode-study-title">
+          <div>
+            <h3 id="mode-study-title">全体を調べる場合と、変更したファイルだけを調べる場合</h3>
+            <p>調べるファイルの範囲で結果がどう変わるか、6つの架空のアプリで試しました。PR/CI型は、変更が提出されたときの自動検査を想定して全体を調べました。API型は、GitHubの応答を実験用に再現し、外部ツールで変更したファイルだけを取得して調べました。</p>
+            <p>どちらも同じL3の検査器を使いました。調べるファイルを同じ変更分にそろえると、6つすべてで指摘は一致しました。全体を調べて増えた指摘4件は、今回変更していないファイルで見つかりました。</p>
+            <p><a href="./mode-comparison.html">検査した範囲と指摘箇所を図で見る <span aria-hidden="true">→</span></a></p>
+          </div>
+          <dl>
+            <div><dt>PR/CI型・全体を調べた場合</dt><dd>101ファイルで指摘7件</dd></div>
+            <div><dt>API型・変更だけを調べた場合</dt><dd>12ファイルで指摘3件</dd></div>
+          </dl>
+        </article>
+        <dl class="metric-grid" id="evaluation" aria-label="静的検査器 v2.1の公開確認セットの結果">
+          <div class="metric"><dt>検出率</dt><dd><strong>96.18%</strong><span>陽性550件中529件を検出</span></dd></div>
+          <div class="metric"><dt>誤検知率</dt><dd><strong>9.67%</strong><span>陰性631件中61件を誤検知</span></dd></div>
+          <div class="metric"><dt>公開確認セット</dt><dd><strong>1,181<span class="metric-unit">件</span></strong><span>静的検査の評価に使用</span></dd></div>
+        </dl>
+        <p class="evaluation-note">上の数値はL3の静的検査器 v2.1を公開ベンチマークで測定した結果です。自社コードでの性能は別途検証が必要です。<a href="./report.html#results">L3の評価を読む</a></p>
+        <div class="research-grid">
+          <article>
+            <h3>AIでコードを1ファイルずつ調べた結果</h3>
+            <p>正解が分かっている公開テスト200件で、AIに1ファイルずつコードを読ませました。静的検査（L3）が見つけられなかった3件を、AIはすべて指摘しました。</p>
+            <p>同じ問題集で試したのは1回です。公開問題なので、AIが学習時に見ていた可能性があります。1件は回答が途中で切れ、採点できませんでした。普段の開発でどこまで役に立つかは、別のコードで確かめる必要があります。 <a href="./report.html#l4-measurement">試した条件と結果</a></p>
+            <p><strong>追加実験：関連ファイルまで読ませると、指摘できる問題が増えました。</strong>新しく作った架空の変更48件で試しました。変更したファイルだけを渡すと、対象の弱点を指摘できたのは72回中27回でした。そのコードが呼び出す関連ファイルも一緒に渡すと、72回中70回に増えました。72回は、各条件で問題がある版をレビューした回数です。</p>
+            <p>公開テスト1,181件は、コメントを消したり名前を変えたりした3種類の文面でレビューしました。弱点がある550件のうち、元の文面では549件、変更した2種類の文面では547件と549件を指摘しました。コードの構造は同じなので、AIが学習時に見たコードを覚えていた可能性は残ります。</p>
+            <p>追加実験はClaude Codeのサブエージェントで行いました。API経由で行った上の200件とは別の測定です。 <a href="./report.html#l4-followup">追加実験の条件と結果</a></p>
+          </article>
+          <article>
+            <h3>実際の開発での自動検査とAIレビュー</h3>
+            <p>別の開発プロジェクトで、2026年12月7日時点の変更の取り込み申請（PR）全70件を調べました。</p>
+            <p><strong>L3の自動検査</strong>では、導入後にCIが動いた65件のうち3件が一度以上不合格になりました。ダミーの認証情報を検出した検証用PR、品質診断の失敗、検査環境の準備の失敗が各1件です。</p>
+            <p><strong>L4のAIレビュー</strong>では、同じ版のコードでL3の合格とAIレビューの結果を確認できた56件のうち、6件に修正が必要という判定を出しました。</p>
+            <p>実装に関わる5件について、指摘されたコードとその後の変更を照合しました。2件はセキュリティやプライバシー上の問題で、3件は動作や関連する変更の整合性に関する指摘でした。当時のL3に、これらの論点を直接確かめる検査項目は見つかりませんでした。 <a href="./report.html#l4-case">確認方法と集計の詳細</a></p>
+          </article>
+          <div><h3>公開アドバイザリの収集</h3><p>25の情報源を台帳に登録しています。初回のデータベースには、新たに取得した16,243件と過去に取得した3,804件の計20,047件を収めました。同じ脆弱性を参照する記録も含まれます。</p></div>
+          <div><h3>検査とレビューの更新</h3><p>情報収集からDB整備、ケース選定、レビュー、採点までを8つの役割に分け、L3の検査とL4のレビューの改善に使う構想です。継続運用は設計段階です。</p></div>
+        </div>
+        <p class="report-link"><a href="./report.html">技術レポート <span aria-hidden="true">→</span></a></p>
+      </div>
+    </section>
+
+    <section class="section section-foundation" id="foundation" aria-labelledby="foundation-title">
+      <div class="shell">
+        <div class="section-heading split" id="ci">
+          <h2 id="foundation-title">検査の実装</h2>
+          <p>コードを調べる共通コマンドと、公開されたセキュリティ情報を記録するデータベースを整備しています。</p>
+        </div>
+        <div class="foundation-grid">
+          <article class="foundation-card">
+            <h3>共通の検査CLI</h3>
+            <p><code>guardrail-scan</code> は、評価に使った静的検査器 v2.1 をディレクトリに対して実行するコマンドです。指摘、検査できたファイル、検査できなかったファイルと理由、終了判定を1つのレポートに出します。現段階の研究対象と追加候補は<a href="./report.html#languages">研究レポート</a>にまとめています。</p>
+          </article>
+          <article class="foundation-card">
+            <h3>GitHubで変更を自動検査</h3>
+            <p>別の開発プロジェクトでは、変更が提出されるとGitHub ActionsでL3が動きました。Guardrail Labの共通コマンドを使う設定例は、ローカル環境でコマンドを試した段階です。GitLab CI/CDとAWS CodeBuildでの稼働は未確認です。 <a href="./report.html#implementation">試した構成の詳細</a></p>
+          </article>
+          <article class="foundation-card">
+            <h3>公開アドバイザリDB</h3>
+            <p>公開ソースの原票と取得履歴を整理し、GitHub ActionsでSQLiteの初回スナップショットを生成しました。取り込んだ情報の出典と件数は研究レポートに記載しています。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-onboarding" id="try" aria-labelledby="try-title">
+      <div class="shell">
+        <div class="section-heading split">
+          <h2 id="try-title">導入ガイド</h2>
+          <p>ガイドをAIに読み込ませ、使っている言語やCI、チームの承認ルールを伝えると、最初の1リポジトリ向けにL1〜L5の設定案を作るための参考になります。ガイドにはAIへの依頼文の例も掲載しています。</p>
+        </div>
+        <p class="guide-link"><a href="./implementation-guide.md" download>導入ガイドをダウンロード（Markdown）</a></p>
+        <aside class="onboarding-notice" aria-labelledby="onboarding-notice-title">
+          <h3 id="onboarding-notice-title">利用上の注意</h3>
+          <p>Guardrail Labは研究段階の試作です。検査できる言語とルールは限られており、未対応の言語や検査できない範囲があります。新しい脆弱性情報の定期収集から、対応する検査ルールの追加・配布までを自動で行う仕組みは、まだ稼働していません。</p>
+          <p><strong>導入したことや、検査で指摘が出なかったことは、安全性の保証ではありません。</strong> 既存の検査と人によるレビューを併用し、未検査の範囲を確認したうえで、マージや本番利用を判断してください。</p>
+        </aside>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-row">
+      <a class="brand" href="#top" aria-label="Guardrail Lab ページの先頭へ"><span class="brand-mark" aria-hidden="true"></span>Guardrail<span class="brand-lab">Lab</span></a>
+      <nav aria-label="関連資料">
+        <a href="./overview.html">やさしい解説</a>
+        <a href="./report.html">技術レポート</a>
+        <a href="./implementation-guide.md" download>導入ガイド</a>
+        <a href="https://github.com/guardrail-labo/guardrail-lab-site">サイトのソース（GitHub） <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+    <div class="shell"><p class="license-note">本文と導入ガイドは <a href="https://creativecommons.org/licenses/by/4.0/deed.ja" rel="license">CC BY 4.0</a> で利用できます。© 2026 Guardrail Lab</p></div>
+  </footer>
+</body>
+</html>
