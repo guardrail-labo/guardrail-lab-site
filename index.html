@@ -15,7 +15,7 @@
 <body>
   <a class="skip-link" href="#main">本文へ移動</a>
   <header class="site-header"><div class="shell header-row"><a class="brand" href="./index.html" aria-label="Guardrail Labo トップ"><span class="brand-mark" aria-hidden="true"></span>Guardrail <span class="brand-lab">Labo</span></a>
-    <nav class="header-nav" aria-label="サイト内ナビゲーション"><a href="index.html" aria-current="page">プロジェクト概要</a><a href="report.html">技術レポート</a><a href="overview.html">やさしい解説</a></nav>
+    <nav class="header-nav" aria-label="サイト内ナビゲーション"><a href="index.html" aria-current="page">プロジェクト概要</a><a href="findings.html">研究成果</a><a href="report.html">技術レポート</a><a href="overview.html">やさしい解説</a></nav>
   </div></header>
   <main id="main">
     <section class="hero" id="top">
@@ -38,14 +38,48 @@
       </div>
     </section>
 
-    <section class="section" id="research"><div class="shell">
-      <div class="section-heading" id="status"><h2 id="research-title">検証を重ねて分かったこと</h2></div>
-      <div class="evidence-list">
-        <article id="evaluation"><h3 id="evaluation-title">公開テストと実際の欠陥で、何を確かめたか</h3><div><p>公開テストでは、静的検査が弱点のある550件中529件を検出し、弱点のない631件中61件を誤って指摘しました。別の実験では、過去に修正された欠陥147件をAIがレビューしました。公表された欠陥を指摘できたのは、変更ファイルだけで49件、関連ファイルも加えて51件でした。</p><a href="./report.html#l4-realworld">対象を変えて測った結果</a></div></article>
-        <article><h3 id="context-selection-title">AIは何を読み、何を読めなかったか</h3><div><p>関連ファイルを人が選ぶと指摘が増えた実験がある一方、自動で選ぶと肝心の呼び出し先を外すことがありました。同じ入力でも、読み直すと先ほどの指摘が消える例があります。</p><a href="./report.html#context-repeat">同じコードを2回読ませた追試</a></div></article>
-        <article><h3 id="case-title">現場で数えたのは、修正を求めた変更の数</h3><div><p>ある開発プロジェクトで、同じ版のコードについて静的検査の合格とAIの判断がそろった56件を調べました。AIが修正を求めた変更は6件。セキュリティに関する指摘のほか、動作の不整合も含みます。</p><a href="./report.html#l4-case">開発記録から確かめたこと</a></div></article>
+    <section class="section" id="research" aria-labelledby="research-title">
+      <div class="shell">
+        <div class="section-heading findings-heading" id="status">
+          <h2 id="research-title">検証を重ねて分かったこと</h2>
+          <a href="./findings.html">研究成果一覧を見る →</a>
+        </div>
+        <div class="evidence-list">
+          <article>
+            <h3 id="context-selection-title">AIに関連ファイルも渡すと、<wbr>見逃しは減る？</h3>
+            <div>
+              <p><strong>最初の検証</strong>自作の24課題を各3回試しました。AIが問題を指摘できたのは、変更ファイルだけで72回中27回。人が選んだ関連ファイルも渡すと72回中70回でした。</p>
+              <p><strong>今の見解</strong>実際の修正事例では、ファイルを足して初めて気づいた問題も、逆に見逃した問題もありました。同じ資料を読み直すだけでも判断が変わることがあります。</p>
+              <a href="./findings.html#related-files">実在するコードでの検証と追試を読む →</a>
+            </div>
+          </article>
+          <article id="evaluation">
+            <h3 id="evaluation-title">静的検査を併用すると、<wbr>何が変わる？</h3>
+            <div>
+              <p><strong>最初の検証</strong>公開テストでは、独自の検査器が弱点のある550件中529件を検出し、対象の弱点がない631件中61件を誤って指摘しました。</p>
+              <p><strong>今の見解</strong>別の自作課題で検査器を二つ併用すると、拾える問題が増えました。誤った指摘も増えたので、人が確認する手間まで含めて考える必要があります。</p>
+              <a href="./findings.html#static-checks">二つの検査器を同じ課題で比べた結果 →</a>
+            </div>
+          </article>
+          <article>
+            <h3 id="case-title">静的検査を通った変更に、<wbr>AIは何を指摘した？</h3>
+            <div>
+              <p><strong>最初の調査</strong>あるプロジェクトで、同じ版のコードについて静的検査の合格とAIの判断がそろった変更を調べました。AIが修正を求めたのは56件中6件でした。</p>
+              <p><strong>その後の確認</strong>実装に関わる5件を調べると、2件は情報の保護、3件は動作や変更同士の食い違いに関する指摘でした。</p>
+              <a href="./findings.html#project-reviews">開発記録から分かったことを読む →</a>
+            </div>
+          </article>
+          <article>
+            <h3>複数のAIが同じ答えを出せば、<wbr>信頼できる？</h3>
+            <div>
+              <p><strong>最初の検証</strong>二択の模擬課題で、先に答えたAIの結論を見せると、後のAIがそろって同じ間違いをした条件がありました。</p>
+              <p><strong>今の見解</strong>意見が一致したときは、それぞれが独立に考えたのかも確かめる必要があります。</p>
+              <a href="./findings.html#independent-reviews">先に出た意見の影響を読む →</a>
+            </div>
+          </article>
+        </div>
       </div>
-    </div></section>
+    </section>
 
     <section class="section" id="foundation"><div class="shell editorial-split" id="ci">
       <div class="section-heading"><h2 id="foundation-title">いま動いている仕組み</h2></div>

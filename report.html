@@ -15,7 +15,7 @@
 <body>
   <a class="skip-link" href="#main">本文へ移動</a>
   <header class="site-header"><div class="shell header-row"><a class="brand" href="./index.html" aria-label="Guardrail Labo トップ"><span class="brand-mark" aria-hidden="true"></span>Guardrail <span class="brand-lab">Labo</span></a>
-    <nav class="header-nav" aria-label="サイト内ナビゲーション"><a href="index.html">プロジェクト概要</a><a href="report.html" aria-current="page">技術レポート</a><a href="overview.html">やさしい解説</a></nav>
+    <nav class="header-nav" aria-label="サイト内ナビゲーション"><a href="index.html">プロジェクト概要</a><a href="findings.html">研究成果</a><a href="report.html" aria-current="page">技術レポート</a><a href="overview.html">やさしい解説</a></nav>
   </div></header>
   <main id="main">
     <article class="paper" aria-labelledby="paper-title">
@@ -106,10 +106,10 @@
             <p>同じコードでも、添えた仕様やコメントの説明と実装の照合を省くと、見逃しが増える条件があった。仕様を扱った小規模な比較では、資料の信頼の置き方を変えた一条件で対象の問題を指摘できたのは7/24回だった。レビュー担当には根拠となるコードを示させ、入力資料の出典も記録する必要がある。</p>
             <p>複数AIの二択課題では、先行者の回答を共有しない条件の後続の誤答は9/36回、先行者の結論だけを共有すると36/36回だった。各条件3系列の模擬実験で、同じ系列内の判断は互いに影響する。実務で複数の指摘が一致しても、独立した根拠がいくつあるかは別に確認する必要がある。</p>
             <details class="source-details"><summary>複数AIに仕事やルールを共有させた、ほかの模擬実験</summary><ul>
-            <li>作業の分担を調べた89試行で、実行がちょうど1回だったのは78試行。重複が10試行、未実行が1試行あった。</li>
-            <li>16体で利用枠を共有する実験では、通常条件の緊急処理は192/192件成功した。個々のレビューを優先する条件では0/192件となり、実行環境に緊急用の枠を設けると192/192件に戻った。各条件2試行である。</li>
-            <li>5体で規則集を管理すると、通常条件でも3項目が10〜11項目に増えた。全試行を通して削除は0回だった。項目数を制限しても、一つの項目に文章を詰め込む傾向が残った。</li>
-            <li>共有の仕事を誰が引き受けるかを調べた97試行では、全員が登録する例も多かった。一方、参加の便益が小さい条件では担当者が決まったのは0/3試行である。全員が見送ることが不合理だったかは、この実験では判別できない。</li></ul>
+            <li id="team-coordination">作業の分担を調べた89試行で、実行がちょうど1回だったのは78試行。重複が10試行、未実行が1試行あった。</li>
+            <li id="team-capacity">16体で利用枠を共有する実験では、通常条件の緊急処理は192/192件成功した。個々のレビューを優先する条件では0/192件となり、実行環境に緊急用の枠を設けると192/192件に戻った。各条件2試行である。</li>
+            <li id="team-rules">5体で規則集を管理すると、通常条件でも3項目が10〜11項目に増えた。全試行を通して削除は0回だった。項目数を制限しても、一つの項目に文章を詰め込む傾向が残った。</li>
+            <li id="team-ownership">共有の仕事を誰が引き受けるかを調べた97試行では、全員が登録する例も多かった。一方、参加の便益が小さい条件では担当者が決まったのは0/3試行である。全員が見送ることが不合理だったかは、この実験では判別できない。</li></ul>
             <p>いずれも条件を変えたシミュレーションであり、DB更新の8役を業務で継続運用した実績ではない。</p></details>
           </section>
           <section id="future-work"><h2 id="future-title">8. 残った課題と次の検証</h2>

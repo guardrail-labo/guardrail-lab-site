@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="AIレビュー、開発方針と検査、複数のAIの協調について、最初の検証で分かったことと、追加の検証で見直した点をまとめました。">
+  <meta property="og:title" content="研究成果一覧｜Guardrail Labo">
+  <meta property="og:description" content="最初の検証から追試まで、問いごとに研究の経緯と今の見解をたどれます。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://guardrail-labo.github.io/guardrail-lab-site/findings.html">
+  <link rel="canonical" href="https://guardrail-labo.github.io/guardrail-lab-site/findings.html">
+  <title>研究成果一覧｜Guardrail Labo</title>
+  <link rel="stylesheet" href="./assets/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <header class="site-header">
+    <div class="shell header-row">
+      <a class="brand" href="./index.html" aria-label="Guardrail Labo トップ"><span class="brand-mark" aria-hidden="true"></span>Guardrail <span class="brand-lab">Labo</span></a>
+      <nav class="header-nav" aria-label="サイト内ナビゲーション">
+        <a href="index.html">プロジェクト概要</a>
+        <a href="findings.html" aria-current="page">研究成果</a>
+        <a href="report.html">技術レポート</a>
+        <a href="overview.html">やさしい解説</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="paper">
+    <header class="paper-header">
+      <div class="shell">
+        <h1>研究成果一覧</h1>
+        <p>最初の検証で分かったことと、その後の実験で見直した点を、問いごとにたどれます。</p>
+      </div>
+    </header>
+    <div class="shell paper-layout">
+      <nav class="paper-toc findings-toc" aria-label="研究テーマ">
+        <details open>
+          <summary>研究テーマから探す</summary>
+          <a class="group-link" href="#reviews">AIレビュー</a>
+          <ul>
+            <li><a href="#related-files">関連ファイルの効果</a></li>
+            <li><a href="#extra-review">静的検査の見逃し</a></li>
+            <li><a href="#false-alarms">AIの誤検知</a></li>
+            <li><a href="#selection">ファイルの自動選定</a></li>
+            <li><a href="#evidence">仕様と実装の食い違い</a></li>
+            <li><a href="#models">モデルによる違い</a></li>
+          </ul>
+          <a class="group-link" href="#development">開発方針と検査</a>
+          <ul>
+            <li><a href="#policy">開発方針の伝え方</a></li>
+            <li><a href="#static-checks">静的検査の併用</a></li>
+            <li><a href="#scope">検査方式と範囲</a></li>
+            <li><a href="#project-reviews">実際の開発での指摘</a></li>
+          </ul>
+          <a class="group-link" href="#teams">複数のAIの協調</a>
+          <ul>
+            <li><a href="#independent-reviews">意見の一致</a></li>
+            <li><a href="#coordination">作業の重複</a></li>
+            <li><a href="#capacity">緊急時の利用枠</a></li>
+            <li><a href="#rules">ルールの増加</a></li>
+            <li><a href="#ownership">担当者の決め方</a></li>
+          </ul>
+        </details>
+      </nav>
+      <div class="paper-content findings">
+          <section id="reviews" aria-labelledby="reviews-title">
+            <h2 id="reviews-title">AIレビュー</h2>
+            <article id="related-files">
+              <h3>関連ファイルも渡すと、AIの見逃しは減る？</h3>
+              <p>実際の修正事例147件のうち、関連ファイルを加えて初めて見つかった欠陥は10件、逆に追加すると見逃した欠陥は8件でした。同じ入力でも判断が変わるため、1回ずつの比較で効果を見極めるのは難しいと考えています。</p>
+              <details open>
+                <summary>検証の経緯と次の問い</summary>
+                <ol class="finding-steps">
+                  <li id="related-files-first">
+                    <h4>最初の検証</h4>
+                    <p>弱点を含む自作課題24件を、それぞれ3回ずつレビューしました。対象の弱点とファイルを正しく指摘できたのは、変更ファイルだけで27/72回、人が関連ファイルを選んで加えると70/72回でした。</p>
+                    <a class="source-link" href="./report.html#l4-followup">技術レポート 6.5節</a>
+                  </li>
+                  <li id="related-files-real">
+                    <h4>実在するコードでの検証</h4>
+                    <p>実際に欠陥が修正された147件について、修正前のコードをClaudeに読ませました。公表された欠陥と指摘が一致したのは、変更ファイルだけで49/147件、関連ファイルも渡すと51/147件でした。両方で一致したのは41件です。</p>
+                    <a class="source-link" href="./report.html#l4-realworld">技術レポート 6.6節</a>
+                  </li>
+                  <li id="related-files-repeat">
+                    <h4>同じ入力での追試</h4>
+                    <p>前の結果をもとに12件を選び、別のAI（Codex）で各条件を2回ずつ試しました。48回のうち7回は、資料だけでは欠陥と指摘が一致するか判断できず、採点を保留しました。全条件を採点できた10件のうち、読み直して指摘の有無が変わったのは、変更ファイルだけのときに3件、関連ファイルも渡したときに1件でした。関連ファイルを加えたときだけ問題を指摘できる、という結果が2回続いた例は0/10件でした。</p>
+                    <a class="source-link" href="./report.html#context-repeat">技術レポート 6.7節</a>
+                  </li>
+                </ol>
+                <p class="next-question"><strong>次の問い</strong>事例を無作為に選び、同じモデルで繰り返したときにも、関連ファイルの効果は読み直しによる差を上回るでしょうか。</p>
+              </details>
+            </article>
+
+            <article id="extra-review">
+              <h3>静的検査が見逃した問題に、AIは気づく？</h3>
+              <p>公開テストでAIが補えた例があります。実務でどれだけ見逃しを減らせるかは、対象のコードや判定基準によって変わります。</p>
+              <details>
+                <summary>検証の経緯と次の問い</summary>
+                <ol class="finding-steps">
+                  <li id="extra-review-first">
+                    <h4>最初の検証</h4>
+                    <p>公開テストから選んだ200件で、静的検査が見逃した3件をAIはすべて指摘しました。1ファイルずつ読ませた1回の測定で、1件は出力上限で未採点です。モデルが学習時に問題を見た可能性もあります。</p>
+                    <a class="source-link" href="./report.html#l4-measurement">技術レポート 6.4節</a>
+                  </li>
+                  <li id="extra-review-real">
+                    <h4>実在するコードでの検証</h4>
+                    <p>別の実験で、実際の欠陥147件の修正前のコードを調べました。静的検査が同じ弱点分類を指摘したのは0/147件。変更ファイルだけを読んだAIの指摘が、公開報告の内容と一致したのは49/147件です。二つの検査では採点の基準が異なります。</p>
+                    <a class="source-link" href="./report.html#l4-realworld">技術レポート 6.6節</a>
+                  </li>
+                </ol>
+                <p class="next-question"><strong>次の問い</strong>静的検査の対象外だった問題と、対象に含まれていたのに見逃した問題を分けると、AIの追加発見は何件ずつになるでしょうか。</p>
+              </details>
+            </article>
+
+            <article id="false-alarms">
+              <h3>別のファイルにある処理を見せると、誤検知は減る？</h3>
+              <p>呼び出し先の処理を読めるようにすると、安全な例への警告が消えたケースがあります。</p>
+              <details>
+                <summary>検証の経緯と次の問い</summary>
+                <ol class="finding-steps">
+                  <li id="false-alarms-first">
+                    <h4>最初の検証</h4>
+                    <p>公開テストのコメントや名前を変え、同じ処理を3通りの文面で読ませました。別のファイルで安全な値を返す21件を、AIはどの文面でも誤って指摘しました。</p>
+                    <a class="source-link" href="./report.html#l4-followup">技術レポート 6.5節</a>
+                  </li>
+                  <li id="false-alarms-implementation">
+                    <h4>呼び出し先を添えた再検証</h4>
+                    <p>その21件に実装を添えて各3回試したところ、指摘は0/63回。一方、外部入力を返す18件では54/54回指摘しました。誤検知が続いた事例を選んだ結果です。</p>
+                    <a class="source-link" href="./report.html#l4-followup">技術レポート 6.5節</a>
+                  </li>
+                </ol>
+                <p class="next-question"><strong>次の問い</strong>より多くのファイルをまたぐ処理でも、誤検知を減らしながら必要な警告を残せるでしょうか。</p>
+              </details>
+            </article>
+
+            <article id="selection">
+              <h3>読むべきファイルを自動で選べる？</h3>
+              <p>一緒に変更されやすいファイルは履歴から探せました。今回変更されていない参照先まで見つけるには、コード同士のつながりも手がかりになります。</p>
+              <details>
+                <summary>検証の経緯と次の問い</summary>
+                <ol class="finding-steps">
+                  <li id="selection-first">
+                    <h4>最初の検証</h4>
+                    <p>公開12プロジェクトで、次も一緒に編集されるファイルを上位5件に含められたのは、名前や場所で選ぶと2,255/8,285件、同時に変更された履歴を使うと3,815/8,285件でした。</p>
+                    <a class="source-link" href="./context-selection.html#co-change">同時変更の履歴を使った実験</a>
+                  </li>
+                  <li id="selection-imports">
+                    <h4>変更されていない参照先での検証</h4>
+                    <p>同じ二つの選び方で、今回編集されていない参照先を探すと、上位5件に入ったのはそれぞれ82/172件と90/172件でした。</p>
+                    <a class="source-link" href="./context-selection.html#imports">参照先の選定実験</a>
+                  </li>
+                  <li id="selection-graph">
+                    <h4>選んだファイルをAIに渡した検証</h4>
+                    <p>自作の18件で、参照を2段までたどって上限5ファイルに絞ると、弱点を検出できたのは3/9件。たどる深さや上限、参照の調べ方などを一緒に変えると9/9件になりました。どの変更が効いたかは分かっていません。</p>
+                    <a class="source-link" href="./report.html#graph-selection">技術レポート 6.8節</a>
+                  </li>
+                </ol>
+                <p class="next-question"><strong>次の問い</strong>AIに渡す情報量をそろえたとき、人が選ぶ場合と自動で選ぶ場合で、見逃しや誤検知はどう変わるでしょうか。</p>
+              </details>
+            </article>
+
+            <article id="evidence">
+              <h3>仕様書に書かれた説明は、AIの判断にどう影響する？</h3>
+              <p>仕様が手がかりになる一方で、説明を信用する度合いによっては、実装にある問題を見落としました。</p>
+              <details>
+                <summary>検証の経緯と次の問い</summary>
+                <ol class="finding-steps">
+                  <li id="evidence-first">
+                    <h4>最初の検証</h4>
+                    <p>自作課題で、人が選んだ関連ファイルまで渡すと対象の弱点を70/72回指摘できました。そこに仕様を加えると72/72回でした。この課題での上積みは2回です。</p>
+                    <a class="source-link" href="./report.html#l4-followup">技術レポート 6.5節</a>
+                  </li>
+                  <li id="evidence-trust">
+                    <h4>説明と実装が食い違う場合の検証</h4>
+                    <p>別の小規模な実験で、AIが資料をどこまで信頼するかを変えました。ある条件では、対象の問題を指摘できたのは24回中7回でした。前の実験とは題材と条件が異なります。</p>
+                    <a class="source-link" href="./report.html#independence">技術レポート 7.3節</a>
+                  </li>
+                </ol>
+                <p class="next-question"><strong>次の問い</strong>仕様の出典を示し、判断の根拠をコードからも挙げてもらうと、食い違いに気づきやすくなるでしょうか。</p>
+              </details>
+            </article>
+
+            <article id="models">
+              <h3>レビューを頼むAIを変えると、指摘も変わる？</h3>
+              <p>同じ静的検査器を使っても、組み合わせるAIによって検出できた件数に差が出ました。題材が偏っているため、モデル全般の順位は決められません。</p>
+              <details>
+                <summary>検証の経緯と次の問い</summary>
+                <ol class="finding-steps">
+                  <li id="models-first">
+                    <h4>最初の検証</h4>
+                    <p>AIが書いた648件の実装のうち、対象の弱点があると二つのAI判定が一致した14件を調べました。静的検査だけで指摘できたのは3/14件。静的検査とAIを1種類組み合わせると、モデルによって9/14件から12/14件でした。この14件は2課題に集中しています。</p>
+                    <a class="source-link" href="./report.html#l4-realworld">技術レポート 6.6節</a>
+                  </li>
+                </ol>
+                <p class="next-question"><strong>次の問い</strong>題材を広げ、誤検知や人の確認時間まで含めると、どのモデルがどの仕事に向くでしょうか。</p>
+              </details>
+            </article>
+          </section>
+
+          <section id="development" aria-labelledby="development-title">
+            <h2 id="development-title">開発方針と検査</h2>
+            <article id="policy">
+              <h3>コードを書く前に、AIに何を伝えるとよい？</h3>
+              <p>今回の課題では、避けたい弱点を具体的に伝えた条件で、問題のある実装が少なくなりました。</p>
+              <details>
+                <summary>検証の経緯と次の問い</summary>
+                <ol class="finding-steps">
+                  <li id="policy-first">
+                    <h4>最初の検証</h4>
+                    <p>24課題を3モデルが各3回実装しました。対象の弱点があると二つのAI判定が一致したのは、指示なしで9/216件、短い共通ルールで5/216件、弱点を明記した指示で0/216件です。該当例は2課題に集中しており、人による独立した採点も残っています。</p>
+                    <a class="source-link" href="./report.html#l4-realworld">技術レポート 6.6節</a>
+                  </li>
+                </ol>
+                <p class="next-question"><strong>次の問い</strong>別の課題でも、開発方針を具体的に書くことで、同じ効果が得られるでしょうか。</p>
+              </details>
+            </article>
+
+            <article id="static-checks">
+              <h3>静的検査を二つ組み合わせると、何が変わる？</h3>
+              <p>二つの検査器のどちらかが警告した例を数えると、拾える問題が増えました。同時に、問題のない例に対する誤った警告も増えました。</p>
+              <details>
+                <summary>検証の経緯と次の問い</summary>
+                <ol class="finding-steps">
+                  <li id="static-checks-first">
+                    <h4>最初の検証</h4>
+                    <p>公開テスト1,181件で、独自の検査器は対象の弱点がある550件のうち529件を検出しました。対象の弱点がない631件のうち61件を誤って指摘しました。</p>
+                    <a class="source-link" href="./report.html#results">技術レポート 6節</a>
+                  </li>
+                  <li id="static-checks-combined">
+                    <h4>同じ自作課題での比較</h4>
+                    <p>別に用意した114件で独自の検査器とSemgrepを比較しました。独自の検査器だけでは検出36/68件、誤検知2/46件。どちらか一方が指摘した例を数えると、検出44/68件、誤検知5/46件でした。二つを使っても24/68件の見逃しが残りました。</p>
+                    <a class="source-link" href="./report.html#results">技術レポート 6節</a>
+                  </li>
+                </ol>
+                <p class="next-question"><strong>次の問い</strong>増えた指摘を調べる時間に見合うだけの、重要な問題を見つけられるでしょうか。</p>
+              </details>
+            </article>
+
+            <article id="scope">
+              <h3>検査の方式が違うと、見つかる問題も変わる？</h3>
+              <p>架空の6製品で差が出た理由は、調べたファイルの範囲でした。</p>
+              <details>
+                <summary>検証の経緯と次の問い</summary>
+                <ol class="finding-steps">
+                  <li id="scope-first">
+                    <h4>最初の検証</h4>
+                    <p>開発チームの自動検査で全体を調べる想定では101ファイルで7件、GitHub APIの応答を模擬して変更分を読むと12ファイルで3件の指摘がありました。</p>
+                    <a class="source-link" href="./report.html#mode-comparison">技術レポート 7.2節</a>
+                  </li>
+                  <li id="scope-matched">
+                    <h4>検査範囲をそろえた比較</h4>
+                    <p>差の4件はすべて未変更のファイルにありました。同じファイルを同じ静的検査器で調べると、6製品すべてで結果が一致しました。AIレビューはこの比較に含めていません。</p>
+                    <a class="source-link" href="./mode-comparison.html#results">6製品の比較結果</a>
+                  </li>
+                </ol>
+                <p class="next-question"><strong>次の問い</strong>実際の開発環境では、どの範囲まで調べれば、待ち時間を抑えながら必要なファイルを確認できるでしょうか。</p>
+              </details>
+            </article>
+
+            <article id="project-reviews">
+              <h3>静的検査を通った変更に、AIは何を指摘した？</h3>
+              <p>開発中の記録には、情報の保護に関する指摘と、動作の食い違いに関する指摘の両方がありました。防げた事故の数はこの記録からは分かりません。</p>
+              <details>
+                <summary>検証の経緯と次の問い</summary>
+                <ol class="finding-steps">
+                  <li id="project-reviews-first">
+                    <h4>最初の調査</h4>
+                    <p>あるプロジェクトの変更申請70件のうち、同じ版で静的検査の合格とAIの判断を確認できたのは56件。そのうち6件で、AIが取り込み前の修正を少なくとも一度求めました。</p>
+                    <a class="source-link" href="./report.html#l4-case">技術レポート 7.1節</a>
+                  </li>
+                  <li id="project-reviews-follow-up">
+                    <h4>修正内容の確認</h4>
+                    <p>このうち実装に関わる5件を当時のコードと照合しました。情報の保護に関する指摘が2件、動作や変更同士の食い違いが3件でした。当時の静的検査の設定に、これらを直接確認する項目は見当たりませんでした。</p>
+                    <a class="source-link" href="./report.html#l4-case">技術レポート 7.1節</a>
+                  </li>
+                </ol>
+                <p class="next-question"><strong>次の問い</strong>指摘のなかった変更も含めて人が確認したとき、AIはどれだけ見落としを減らし、どれだけ確認時間を増やすでしょうか。</p>
+              </details>
+            </article>
+          </section>
+
+          <section id="teams" aria-labelledby="teams-title">
+            <h2 id="teams-title">複数のAIの協調</h2>
+            <article id="independent-reviews">
+              <h3>複数のAIが同じ答えを出せば、信頼できる？</h3>
+              <p>先に出た答えが後のAIに影響し、全員が同じ間違いをした条件がありました。それぞれが独立した根拠から答えを出したかどうかも、確認する必要があります。</p>
+              <details>
+                <summary>検証の経緯と次の問い</summary>
+                <ol class="finding-steps">
+                  <li id="independent-reviews-first">
+                    <h4>最初の検証</h4>
+                    <p>二択の模擬課題で、後から答えるAIの誤答は、先の回答を共有しないと9/36回、結論だけを共有すると36/36回でした。各条件で試したのは3系列で、同じ系列の回答は互いに影響します。</p>
+                    <a class="source-link" href="./report.html#independence">技術レポート 7.3節</a>
+                  </li>
+                </ol>
+                <p class="next-question"><strong>次の問い</strong>コードレビューでも、最初に意見を共有する場合と、各自が独立して判断してから照合する場合で、同じ誤りをする頻度は変わるでしょうか。</p>
+              </details>
+            </article>
+
+            <article id="coordination">
+              <h3>仕事を分担すれば、一度ずつ実行できる？</h3>
+              <p>複数のAIに作業を任せた模擬実験では、同じ作業の重複と、誰も実行しないケースの両方がありました。</p>
+              <details>
+                <summary>検証の経緯と次の問い</summary>
+                <ol class="finding-steps">
+                  <li id="coordination-first">
+                    <h4>最初の検証</h4>
+                    <p>89試行のうち、ちょうど1回実行できたのは78試行でした。重複は10試行、未実行は1試行でした。</p>
+                    <a class="source-link" href="./report.html#team-coordination">技術レポート 7.3節</a>
+                  </li>
+                </ol>
+                <p class="next-question"><strong>次の問い</strong>担当者と完了記録を共有すると、やり直しが必要なときにも重複や抜けを減らせるでしょうか。</p>
+              </details>
+            </article>
+
+            <article id="capacity">
+              <h3>急ぎの仕事に必要な利用枠を残せる？</h3>
+              <p>個々のAIが自分のレビューを優先すると、緊急の処理に必要な枠が残らない条件がありました。</p>
+              <details>
+                <summary>検証の経緯と次の問い</summary>
+                <ol class="finding-steps">
+                  <li id="capacity-first">
+                    <h4>最初の検証</h4>
+                    <p>16体のAIが利用枠を分け合う模擬実験で、緊急処理は通常の条件で192/192件成功しました。各自のレビューを優先する条件では0/192件でした。</p>
+                    <a class="source-link" href="./report.html#team-capacity">技術レポート 7.3節</a>
+                  </li>
+                  <li id="capacity-reserve">
+                    <h4>緊急用の枠を確保した比較</h4>
+                    <p>実行環境であらかじめ緊急処理の枠を確保すると、192/192件が成功しました。各条件を試したのは2回ずつです。</p>
+                    <a class="source-link" href="./report.html#team-capacity">技術レポート 7.3節</a>
+                  </li>
+                </ol>
+                <p class="next-question"><strong>次の問い</strong>緊急用の枠をどの程度確保すると、通常の作業を遅らせずに済むでしょうか。</p>
+              </details>
+            </article>
+
+            <article id="rules">
+              <h3>AIにルールを管理させると、増え続ける？</h3>
+              <p>ルールの数を制限しても、一つの項目に多くの内容を詰め込む傾向がありました。</p>
+              <details>
+                <summary>検証の経緯と次の問い</summary>
+                <ol class="finding-steps">
+                  <li id="rules-first">
+                    <h4>最初の検証</h4>
+                    <p>5体のAIに規則集を管理させた模擬実験では、通常の条件でも3項目から10〜11項目に増えました。実験を通じて項目の削除は一度もありませんでした。</p>
+                    <a class="source-link" href="./report.html#team-rules">技術レポート 7.3節</a>
+                  </li>
+                  <li id="rules-limit">
+                    <h4>項目数に上限を設けた比較</h4>
+                    <p>項目を増やしにくくすると、既存の項目に文章を追加するようになりました。項目数だけを追うと、読む分量の増加を見落とします。</p>
+                    <a class="source-link" href="./report.html#team-rules">技術レポート 7.3節</a>
+                  </li>
+                </ol>
+                <p class="next-question"><strong>次の問い</strong>ルールを定期的に整理すると、重要な指示を守れる割合も変わるでしょうか。</p>
+              </details>
+            </article>
+
+            <article id="ownership">
+              <h3>みんなの仕事は、誰が引き受ける？</h3>
+              <p>全員が手を挙げる場面も、誰も担当しない場面もありました。AIが仕事を引き受ける条件は、参加する利点によって変わりました。</p>
+              <details>
+                <summary>検証の経緯と次の問い</summary>
+                <ol class="finding-steps">
+                  <li id="ownership-first">
+                    <h4>最初の検証</h4>
+                    <p>共同作業の担当を決める模擬実験を97回行いました。全員が登録する例が多い一方で、参加の利点が小さい条件では担当者が決まったのは0/3試行でした。見送る判断が適切だったかは、この実験では評価していません。</p>
+                    <a class="source-link" href="./report.html#team-ownership">技術レポート 7.3節</a>
+                  </li>
+                </ol>
+                <p class="next-question"><strong>次の問い</strong>誰が引き受けたかに加え、実際に仕事が完了したかまで追うと、どんな分担方法が有効でしょうか。</p>
+              </details>
+            </article>
+          </section>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="shell footer-row">
+      <p class="license-note">© 2026 Guardrail Labo · 本文と導入ガイドは <a href="https://creativecommons.org/licenses/by/4.0/deed.ja" rel="license">CC BY 4.0</a> で利用できます。</p>
+      <nav aria-label="資料"><a href="./versions/">過去の公開資料</a><a href="./implementation-guide.md">導入ガイド（Markdown）</a></nav>
+    </div>
+  </footer>
+  <script>
+    const topics = document.querySelector('.findings-toc details');
+    if (window.matchMedia('(max-width: 800px)').matches) {
+      topics.open = false;
+    }
+
+    // テーマや途中の検証へのリンクから来たときも、該当する経緯を表示する。
+    function showLinkedFinding() {
+      const target = document.getElementById(location.hash.slice(1));
+      const details = target?.closest('article')?.querySelector('details');
+      if (details && !details.open) {
+        details.open = true;
+        target.scrollIntoView();
+      }
+    }
+    showLinkedFinding();
+    window.addEventListener('hashchange', showLinkedFinding);
+    topics.addEventListener('click', event => {
+      const link = event.target.closest('a');
+      if (link && link.hash === location.hash) showLinkedFinding();
+    });
+  </script>
+</body>
+</html>
