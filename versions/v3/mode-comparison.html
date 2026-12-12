@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta name="robots" content="noindex">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="架空のソフト6件で、変更を取り込む前の自動検査と、GitHubから変更を取得して行う検査の範囲と結果を比べました。">
+  <title>PR型とAPI型の検査比較｜Guardrail Labo</title>
+  <link rel="stylesheet" href="./assets/style.css">
+  <link rel="stylesheet" href="./assets/mode-comparison.css">
+</head>
+<body class="comparison-page">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <header class="site-header">
+    <div class="shell header-row">
+      <a class="brand" href="./index.html" aria-label="Guardrail Labo トップ"><span class="brand-mark" aria-hidden="true"></span>Guardrail <span class="brand-lab">Labo</span></a>
+      <nav class="header-nav" aria-label="サイト内ナビゲーション">
+        <a href="./index.html">研究概要</a>
+        <a href="./findings.html">研究成果</a>
+        <a href="./overview.html">やさしい解説</a>
+        <a href="./report.html">技術レポート</a>
+      </nav>
+    </div>
+  </header>
+  <aside class="shell" aria-label="保存版" style="padding-block:.65rem">第3版の保存資料　<a href="../index.html#v3">この版の研究の問い</a>　<a href="../../mode-comparison.html">最新版を読む</a></aside>
+  <main id="main">
+    <article class="paper" aria-labelledby="comparison-title">
+      <header class="paper-header">
+        <div class="shell">
+          <p class="comparison-kicker">Guardrail Labo 技術レポート <span aria-hidden="true">·</span> <time datetime="2026-12-09">2026年12月9日</time></p>
+          <h1 id="comparison-title">PR型とAPI型の検査比較</h1>
+          <p class="paper-deck">架空のソフト6件で、検査する範囲と指摘を比べました。</p>
+          <p class="paper-meta">変更を取り込む前の自動検査（PR/CI型）と、外部からGitHubの変更一覧を受け取る検査（API型）を比べました。実験ではGitHubの応答を模擬し、どちらにも同じ静的検査（L3）を使いました。</p>
+        </div>
+      </header>
+
+      <div class="shell comparison-content">
+        <nav class="comparison-nav" aria-label="ページ内目次">
+          <a href="#results">比較結果</a>
+          <a href="#graphs">変更と指摘の図</a>
+          <a href="#method">実験条件</a>
+          <a href="#why-l4">AIレビューの扱い</a>
+        </nav>
+
+        <section class="comparison-section" id="results" aria-labelledby="results-title">
+          <h2 id="results-title">比較結果</h2>
+          <p><strong>同じ変更ファイルを調べると、6件すべてで指摘が一致しました。</strong>調べたファイルとその内容、未検査・対象外の件数も一致しました。</p>
+          <p>PR/CI型で全体を調べると101ファイルで指摘7件、API型で変更したファイルを調べると12ファイルで指摘3件でした。差の4件は、変更していないファイルにありました。</p>
+          <div class="table-wrap comparison-table">
+            <table>
+              <caption>架空のソフト6件の検査結果</caption>
+              <thead>
+                <tr><th scope="col">架空プロダクト</th><th scope="col">全ソース／PRの変更</th><th scope="col">PR/CI型<br>全体</th><th scope="col">API型<br>変更ファイル</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row"><span class="case-size">小</span><a href="#case-reading-log">週間読書ログ</a></th><td><span class="table-stat">全2ソース</span><span class="table-stat">変更1ファイル</span></td><td><span class="table-stat">2ファイル検査</span><span class="table-stat">所見0件</span></td><td><span class="table-stat">1ファイル検査</span><span class="table-stat">所見0件</span></td></tr>
+                <tr><th scope="row"><span class="case-size">小</span><a href="#case-inventory-snapshot">備品棚卸しスナップショット</a></th><td><span class="table-stat">全2ソース</span><span class="table-stat">変更1ファイル</span></td><td><span class="table-stat">2ファイル検査</span><span class="table-stat">所見1件</span></td><td><span class="table-stat">1ファイル検査</span><span class="table-stat">所見1件</span></td></tr>
+                <tr><th scope="row"><span class="case-size">中</span><a href="#case-workshop-schedule">工作教室の時間割</a></th><td><span class="table-stat">全12ソース</span><span class="table-stat">変更2ファイル</span></td><td><span class="table-stat">12ファイル検査</span><span class="table-stat">所見1件</span></td><td><span class="table-stat">2ファイル検査</span><span class="table-stat">所見0件</span></td></tr>
+                <tr><th scope="row"><span class="case-size">中</span><a href="#case-craft-inventory">手芸材料の在庫表</a></th><td><span class="table-stat">全12ソース</span><span class="table-stat">変更2ファイル</span></td><td><span class="table-stat">12ファイル検査</span><span class="table-stat">所見3件</span></td><td><span class="table-stat">2ファイル検査</span><span class="table-stat">所見1件</span></td></tr>
+                <tr><th scope="row"><span class="case-size">大</span><a href="#case-study-room-report">学習室利用レポート</a></th><td><span class="table-stat">全36ソース</span><span class="table-stat">変更4ファイル</span></td><td><span class="table-stat">36ファイル検査</span><span class="table-stat">所見1件・対象外1件</span></td><td><span class="table-stat">3ファイル検査</span><span class="table-stat">所見0件・対象外1件</span></td></tr>
+                <tr><th scope="row"><span class="case-size">大</span><a href="#case-exhibit-catalog">地域展示作品目録</a></th><td><span class="table-stat">全37ソース</span><span class="table-stat">変更3ファイル</span></td><td><span class="table-stat">37ファイル検査</span><span class="table-stat">所見1件</span></td><td><span class="table-stat">3ファイル検査</span><span class="table-stat">所見1件</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-note">指摘（表の「所見」）はすべて、コード内で使われた弱いハッシュ方式（CWE-328）についてでした。表の変更数には対応外の形式も含めています。不合格の条件は重大度「高」で、PR/CI型は6件とも終了コード0でした。</p>
+        </section>
+
+        <section class="comparison-section" id="graphs" aria-labelledby="graphs-title">
+          <h2 id="graphs-title">図で変更と指摘をたどる</h2>
+          <p>変更したファイル、関係するファイルや仕様、検査の指摘を結んだ図（Security Graph）です。事例を開くと、二つの方法でどこまで調べたかを確認できます。</p>
+          <p class="table-note">「検査記録なし」は、図に載っていても、その方法の検査結果には記録がないという意味です。仕様とファイル間の関係は、実験用に事前に用意しました。</p>
+          <details class="comparison-case" id="case-reading-log">
+            <summary>週間読書ログ<span class="graph-size">小・2ソース</span></summary>
+            <div class="comparison-case-body"><p>読書記録を曜日で絞り込み、時間と冊数を集計する。</p><p>変更ファイルだけを渡す対照では、両方式の所見は0件で一致しました。</p>
+              <div class="comparison-graphs">
+                <figure class="case-graph"><figcaption>PR/CI型のグラフ</figcaption><p class="case-graph-count">2ファイルを表示・L3所見0件</p><p class="graph-root">PRの変更</p><ul class="graph-files">
+                    <li class="graph-file" data-coverage="scanned"><code>src/weekly-summary.js</code><span class="graph-label">変更ファイル・検査済み</span><ul class="graph-relations"><li>仕様 <code>reading-window</code></li><li>依存先 <code>src/session.js</code>（3行目）</li></ul></li>
+                    <li class="graph-file" data-coverage="scanned"><code>src/session.js</code><span class="graph-label">関連ファイル・検査済み</span><ul class="graph-relations"><li>仕様 <code>reading-window</code></li></ul></li>
+                  </ul></figure>
+                <figure class="case-graph"><figcaption>API型のグラフ</figcaption><p class="case-graph-count">2ファイルを表示・L3所見0件</p><p class="graph-root">PRの変更</p><ul class="graph-files">
+                    <li class="graph-file" data-coverage="scanned"><code>src/weekly-summary.js</code><span class="graph-label">変更ファイル・検査済み</span><ul class="graph-relations"><li>仕様 <code>reading-window</code></li><li>依存先 <code>src/session.js</code>（3行目）</li></ul></li>
+                    <li class="graph-file" data-coverage="unknown"><code>src/session.js</code><span class="graph-label">関連ファイル・検査記録なし</span><ul class="graph-relations"><li>仕様 <code>reading-window</code></li></ul></li>
+                  </ul></figure>
+              </div>
+            </div>
+          </details>
+          <details class="comparison-case" id="case-inventory-snapshot">
+            <summary>備品棚卸しスナップショット<span class="graph-size">小・2ソース</span></summary>
+            <div class="comparison-case-body"><p>ローカルの備品件数を集計し、前回分と比較できるスナップショットを作る。</p><p>変更ファイルだけを渡す対照では、両方式の所見は1件で一致しました。</p>
+              <div class="comparison-graphs">
+                <figure class="case-graph"><figcaption>PR/CI型のグラフ</figcaption><p class="case-graph-count">2ファイルを表示・L3所見1件</p><p class="graph-root">PRの変更</p><ul class="graph-files">
+                    <li class="graph-file" data-coverage="scanned"><code>inventory/tag.py</code><span class="graph-label">変更ファイル・検査済み</span><ul class="graph-relations"><li>仕様 <code>inventory-tag</code></li><li class="graph-finding">L3所見 CWE-328（5行目）</li></ul></li>
+                    <li class="graph-file" data-coverage="scanned"><code>inventory/export.py</code><span class="graph-label">関連ファイル・検査済み</span><ul class="graph-relations"><li>仕様 <code>inventory-tag</code></li><li>依存先 <code>inventory/tag.py</code>（2行目）</li></ul></li>
+                  </ul></figure>
+                <figure class="case-graph"><figcaption>API型のグラフ</figcaption><p class="case-graph-count">2ファイルを表示・L3所見1件</p><p class="graph-root">PRの変更</p><ul class="graph-files">
+                    <li class="graph-file" data-coverage="scanned"><code>inventory/tag.py</code><span class="graph-label">変更ファイル・検査済み</span><ul class="graph-relations"><li>仕様 <code>inventory-tag</code></li><li class="graph-finding">L3所見 CWE-328（5行目）</li></ul></li>
+                    <li class="graph-file" data-coverage="unknown"><code>inventory/export.py</code><span class="graph-label">関連ファイル・検査記録なし</span><ul class="graph-relations"><li>仕様 <code>inventory-tag</code></li><li>依存先 <code>inventory/tag.py</code>（2行目）</li></ul></li>
+                  </ul></figure>
+              </div>
+            </div>
+          </details>
+          <details class="comparison-case" id="case-workshop-schedule">
+            <summary>工作教室の時間割<span class="graph-size">中・12ソース</span></summary>
+            <div class="comparison-case-body"><p>工作教室の開始時刻から時間割を組み、開催案内用のテキストに整形する架空の製品です。</p><p>変更ファイルだけを渡す対照では、両方式の所見は0件で一致しました。全体検査で追加の所見が出たファイルは1件です。いずれも今回のPRで変更していないファイルです。</p>
+              <div class="comparison-graphs">
+                <figure class="case-graph"><figcaption>PR/CI型のグラフ</figcaption><p class="case-graph-count">6ファイルを表示・L3所見1件</p><p class="graph-root">PRの変更</p><ul class="graph-files">
+                    <li class="graph-file" data-coverage="scanned"><code>workshop/schedule.py</code><span class="graph-label">変更ファイル・検査済み</span><ul class="graph-relations"><li>仕様 <code>workshop-times</code></li><li>仕様 <code>workshop-labels</code></li><li>依存先 <code>workshop/duration.py</code>（1行目）</li><li>依存先 <code>workshop/title.py</code>（2行目）</li><li>依存先 <code>workshop/legacy_key.py</code>（3行目）</li></ul></li>
+                    <li class="graph-file" data-coverage="scanned"><code>workshop/export.py</code><span class="graph-label">変更ファイル・検査済み</span><ul class="graph-relations"><li>仕様 <code>workshop-times</code></li><li>依存先 <code>workshop/schedule.py</code>（1行目）</li><li>依存先 <code>workshop/display.py</code>（2行目）</li></ul></li>
+                    <li class="graph-file" data-coverage="scanned"><code>workshop/duration.py</code><span class="graph-label">関連ファイル・検査済み</span><ul class="graph-relations"><li>仕様 <code>workshop-times</code></li></ul></li>
+                    <li class="graph-file" data-coverage="scanned"><code>workshop/title.py</code><span class="graph-label">関連ファイル・検査済み</span><ul class="graph-relations"><li>仕様 <code>workshop-labels</code></li></ul></li>
+                    <li class="graph-file" data-coverage="scanned"><code>workshop/legacy_key.py</code><span class="graph-label">関連ファイル・検査済み</span><ul class="graph-relations"><li>仕様 <code>workshop-labels</code></li><li class="graph-finding">L3所見 CWE-328（6行目）</li></ul></li>
+                    <li class="graph-file" data-coverage="scanned"><code>workshop/display.py</code><span class="graph-label">関連ファイル・検査済み</span><ul class="graph-relations"><li>仕様 <code>workshop-times</code></li></ul></li>
+                  </ul></figure>
+                <figure class="case-graph"><figcaption>API型のグラフ</figcaption><p class="case-graph-count">6ファイルを表示・L3所見0件</p><p class="graph-root">PRの変更</p><ul class="graph-files">
+                    <li class="graph-file" data-coverage="scanned"><code>workshop/schedule.py</code><span class="graph-label">変更ファイル・検査済み</span><ul class="graph-relations"><li>仕様 <code>workshop-times</code></li><li>仕様 <code>workshop-labels</code></li><li>依存先 <code>workshop/duration.py</code>（1行目）</li><li>依存先 <code>workshop/title.py</code>（2行目）</li><li>依存先 <code>workshop/legacy_key.py</code>（3行目）</li></ul></li>
+                    <li class="graph-file" data-coverage="scanned"><code>workshop/export.py</code><span class="graph-label">変更ファイル・検査済み</span><ul class="graph-relations"><li>仕様 <code>workshop-times</code></li><li>依存先 <code>workshop/schedule.py</code>（1行目）</li><li>依存先 <code>workshop/display.py</code>（2行目）</li></ul></li>
+                    <li class="graph-file" data-coverage="unknown"><code>workshop/duration.py</code><span class="graph-label">関連ファイル・検査記録なし</span><ul class="graph-relations"><li>仕様 <code>workshop-times</code></li></ul></li>
+                    <li class="graph-file" data-coverage="unknown"><code>workshop/title.py</code><span class="graph-label">関連ファイル・検査記録なし</span><ul class="graph-relations"><li>仕様 <code>workshop-labels</code></li></ul></li>
+                    <li class="graph-file" data-coverage="unknown"><code>workshop/legacy_key.py</code><span class="graph-label">関連ファイル・検査記録なし</span><ul class="graph-relations"><li>仕様 <code>workshop-labels</code></li></ul></li>
+                    <li class="graph-file" data-coverage="unknown"><code>workshop/display.py</code><span class="graph-label">関連ファイル・検査記録なし</span><ul class="graph-relations"><li>仕様 <code>workshop-times</code></li></ul></li>
+                  </ul></figure>
+              </div>
+            </div>
+          </details>
+          <details class="comparison-case" id="case-craft-inventory" open>
+            <summary>手芸材料の在庫表<span class="graph-size">中・12ソース</span></summary>
+            <div class="comparison-case-body"><p>色や種類が異なる手芸材料を整理し、紙の棚ラベル向けに一覧を作る架空の製品です。</p><p>変更ファイルだけを渡す対照では、両方式の所見は1件で一致しました。全体検査で追加の所見が出たファイルは2件です。いずれも今回のPRで変更していないファイルです。</p>
+              <div class="comparison-graphs">
+                <figure class="case-graph"><figcaption>PR/CI型のグラフ</figcaption><p class="case-graph-count">7ファイルを表示・L3所見2件（グラフの対象外に所見1件）</p><p class="graph-root">PRの変更</p><ul class="graph-files">
+                    <li class="graph-file" data-coverage="scanned"><code>inventory/catalog.js</code><span class="graph-label">変更ファイル・検査済み</span><ul class="graph-relations"><li>仕様 <code>inventory-stock</code></li><li>仕様 <code>inventory-labels</code></li><li>依存先 <code>inventory/item.js</code>（1行目）</li><li>依存先 <code>inventory/label-key.js</code>（2行目）</li><li>依存先 <code>inventory/legacy-key.js</code>（3行目）</li><li>依存先 <code>inventory/stock.js</code>（4行目）</li></ul></li>
+                    <li class="graph-file" data-coverage="scanned"><code>inventory/label-key.js</code><span class="graph-label">変更ファイル・検査済み</span><ul class="graph-relations"><li>仕様 <code>inventory-labels</code></li><li class="graph-finding">L3所見 CWE-328（5行目）</li></ul></li>
+                    <li class="graph-file" data-coverage="scanned"><code>inventory/legacy-key.js</code><span class="graph-label">関連ファイル・検査済み</span><ul class="graph-relations"><li>仕様 <code>inventory-labels</code></li><li class="graph-finding">L3所見 CWE-328（5行目）</li></ul></li>
+                    <li class="graph-file" data-coverage="scanned"><code>inventory/item.js</code><span class="graph-label">関連ファイル・検査済み</span><ul class="graph-relations"><li>仕様 <code>inventory-stock</code></li><li>依存先 <code>inventory/format.js</code>（1行目）</li><li>依存先 <code>inventory/category.js</code>（2行目）</li></ul></li>
+                    <li class="graph-file" data-coverage="scanned"><code>inventory/format.js</code><span class="graph-label">関連ファイル・検査済み</span></li>
+                    <li class="graph-file" data-coverage="scanned"><code>inventory/category.js</code><span class="graph-label">関連ファイル・検査済み</span></li>
+                    <li class="graph-file" data-coverage="scanned"><code>inventory/stock.js</code><span class="graph-label">関連ファイル・検査済み</span><ul class="graph-relations"><li>仕様 <code>inventory-stock</code></li></ul></li>
+                  </ul></figure>
+                <figure class="case-graph"><figcaption>API型のグラフ</figcaption><p class="case-graph-count">7ファイルを表示・L3所見1件</p><p class="graph-root">PRの変更</p><ul class="graph-files">
+                    <li class="graph-file" data-coverage="scanned"><code>inventory/catalog.js</code><span class="graph-label">変更ファイル・検査済み</span><ul class="graph-relations"><li>仕様 <code>inventory-stock</code></li><li>仕様 <code>inventory-labels</code></li><li>依存先 <code>inventory/item.js</code>（1行目）</li><li>依存先 <code>inventory/label-key.js</code>（2行目）</li><li>依存先 <code>inventory/legacy-key.js</code>（3行目）</li><li>依存先 <code>inventory/stock.js</code>（4行目）</li></ul></li>
+                    <li class="graph-file" data-coverage="scanned"><code>inventory/label-key.js</code><span class="graph-label">変更ファイル・検査済み</span><ul class="graph-relations"><li>仕様 <code>inventory-labels</code></li><li class="graph-finding">L3所見 CWE-328（5行目）</li></ul></li>
+                    <li class="graph-file" data-coverage="unknown"><code>inventory/legacy-key.js</code><span class="graph-label">関連ファイル・検査記録なし</span><ul class="graph-relations"><li>仕様 <code>inventory-labels</code></li></ul></li>
+                    <li class="graph-file" data-coverage="unknown"><code>inventory/item.js</code><span class="graph-label">関連ファイル・検査記録なし</span><ul class="graph-relations"><li>仕様 <code>inventory-stock</code></li><li>依存先 <code>inventory/format.js</code>（1行目）</li><li>依存先 <code>inventory/category.js</code>（2行目）</li></ul></li>
+                    <li class="graph-file" data-coverage="unknown"><code>inventory/format.js</code><span class="graph-label">関連ファイル・検査記録なし</span></li>
+                    <li class="graph-file" data-coverage="unknown"><code>inventory/category.js</code><span class="graph-label">関連ファイル・検査記録なし</span></li>
+                    <li class="graph-file" data-coverage="unknown"><code>inventory/stock.js</code><span class="graph-label">関連ファイル・検査記録なし</span><ul class="graph-relations"><li>仕様 <code>inventory-stock</code></li></ul></li>
+                  </ul></figure>
+              </div>
+            </div>
+          </details>
+          <details class="comparison-case" id="case-study-room-report">
+            <summary>学習室利用レポート<span class="graph-size">大・36ソース</span></summary>
+            <div class="comparison-case-body"><p>架空の学習室の利用席数を日・部屋・時間帯で集計し、見本用の構造化レポートにまとめる製品です。</p><p>変更ファイルだけを渡す対照では、両方式の所見は0件で一致しました。全体検査で追加の所見が出たファイルは1件です。いずれも今回のPRで変更していないファイルです。</p>
+              <div class="comparison-graphs">
+                <figure class="case-graph"><figcaption>PR/CI型のグラフ</figcaption><p class="case-graph-count">15ファイルを表示・L3所見1件</p><p class="graph-root">PRの変更</p><ul class="graph-files">
+                    <li class="graph-file" data-coverage="scanned"><code>room_report/example.py</code><span class="graph-label">関連ファイル・検査済み</span><ul class="graph-relations"><li>依存先 <code>room_report/report.py</code>（1行目）</li><li>依存先 <code>room_report/sample_visits.py</code>（2行目）</li></ul></li>
+                    <li class="graph-file" data-coverage="scanned"><code>room_report/sample_visits.py</code><span class="graph-label">関連ファイル・検査済み</span><ul class="graph-relations"><li>依存先 <code>room_report/rooms.py</code>（1行目）</li></ul></li>
+                    <li class="graph-file" data-coverage="scanned"><code>room_report/report.py</code><span class="graph-label">変更ファイル・検査済み</span><ul class="graph-relations"><li>仕様 <code>study-room-sections</code></li><li>依存先 <code>room_report/summary/by_day.py</code>（1行目）</li><li>依存先 <code>room_report/summary/by_room.py</code>（2行目）</li><li>依存先 <code>room_report/summary/by_session.py</code>（3行目）</li><li>依存先 <code>room_report/presentation/publisher.py</code>（4行目）</li><li>依存先 <code>room_report/validation.py</code>（5行目）</li></ul></li>
+                    <li class="graph-file" data-coverage="scanned"><code>room_report/validation.py</code><span class="graph-label">関連ファイル・検査済み</span><ul class="graph-relations"><li>仕様 <code>study-room-sections</code></li><li>依存先 <code>room_report/calendar.py</code>（1行目）</li><li>依存先 <code>room_report/capacity.py</code>（2行目）</li></ul></li>
+                    <li class="graph-file" data-coverage="scanned"><code>room_report/calendar.py</code><span class="graph-label">関連ファイル・検査済み</span></li>
+                    <li class="graph-file" data-coverage="scanned"><code>room_report/capacity.py</code><span class="graph-label">関連ファイル・検査済み</span><ul class="graph-relations"><li>仕様 <code>study-room-sections</code></li><li>依存先 <code>room_report/rooms.py</code>（1行目）</li></ul></li>
+                    <li class="graph-file" data-coverage="scanned"><code>room_report/rooms.py</code><span class="graph-label">関連ファイル・検査済み</span><ul class="graph-relations"><li>依存先 <code>room_report/profiles/north_reading.py</code>（1行目）</li></ul></li>
+                    <li class="graph-file" data-coverage="scanned"><code>room_report/profiles/north_reading.py</code><span class="graph-label">関連ファイル・検査済み</span></li>
+                    <li class="graph-file" data-coverage="scanned"><code>room_report/summary/by_day.py</code><span class="graph-label">関連ファイル・検査済み</span><ul class="graph-relations"><li>依存先 <code>room_report/summary/grouping.py</code>（1行目）</li></ul></li>
+                    <li class="graph-file" data-coverage="scanned"><code>room_report/summary/by_room.py</code><span class="graph-label">変更ファイル・検査済み</span><ul class="graph-relations"><li>仕様 <code>study-room-sections</code></li><li>依存先 <code>room_report/summary/grouping.py</code>（1行目）</li><li>依存先 <code>room_report/rooms.py</code>（2行目）</li></ul></li>
+                    <li class="graph-file" data-coverage="scanned"><code>room_report/summary/by_session.py</code><span class="graph-label">関連ファイル・検査済み</span><ul class="graph-relations"><li>依存先 <code>room_report/summary/grouping.py</code>（1行目）</li></ul></li>
+                    <li class="graph-file" data-coverage="scanned"><code>room_report/summary/grouping.py</code><span class="graph-label">関連ファイル・検査済み</span></li>
+                    <li class="graph-file" data-coverage="scanned"><code>room_report/presentation/publisher.py</code><span class="graph-label">変更ファイル・検査済み</span><ul class="graph-relations"><li>仕様 <code>study-room-demo-id</code></li><li>依存先 <code>room_report/presentation/table.py</code>（1行目）</li><li>依存先 <code>room_report/presentation/sample_digest.py</code>（2行目）</li></ul></li>
+                    <li class="graph-file" data-coverage="scanned"><code>room_report/presentation/table.py</code><span class="graph-label">関連ファイル・検査済み</span></li>
+                    <li class="graph-file" data-coverage="scanned"><code>room_report/presentation/sample_digest.py</code><span class="graph-label">関連ファイル・検査済み</span><ul class="graph-relations"><li>仕様 <code>study-room-demo-id</code></li><li class="graph-finding">L3所見 CWE-328（6行目）</li></ul></li>
+                  </ul></figure>
+                <figure class="case-graph"><figcaption>API型のグラフ</figcaption><p class="case-graph-count">15ファイルを表示・L3所見0件</p><p class="graph-root">PRの変更</p><ul class="graph-files">
+                    <li class="graph-file" data-coverage="unknown"><code>room_report/example.py</code><span class="graph-label">関連ファイル・検査記録なし</span><ul class="graph-relations"><li>依存先 <code>room_report/report.py</code>（1行目）</li><li>依存先 <code>room_report/sample_visits.py</code>（2行目）</li></ul></li>
+                    <li class="graph-file" data-coverage="unknown"><code>room_report/sample_visits.py</code><span class="graph-label">関連ファイル・検査記録なし</span><ul class="graph-relations"><li>依存先 <code>room_report/rooms.py</code>（1行目）</li></ul></li>
+                    <li class="graph-file" data-coverage="scanned"><code>room_report/report.py</code><span class="graph-label">変更ファイル・検査済み</span><ul class="graph-relations"><li>仕様 <code>study-room-sections</code></li><li>依存先 <code>room_report/summary/by_day.py</code>（1行目）</li><li>依存先 <code>room_report/summary/by_room.py</code>（2行目）</li><li>依存先 <code>room_report/summary/by_session.py</code>（3行目）</li><li>依存先 <code>room_report/presentation/publisher.py</code>（4行目）</li><li>依存先 <code>room_report/validation.py</code>（5行目）</li></ul></li>
+                    <li class="graph-file" data-coverage="unknown"><code>room_report/validation.py</code><span class="graph-label">関連ファイル・検査記録なし</span><ul class="graph-relations"><li>仕様 <code>study-room-sections</code></li><li>依存先 <code>room_report/calendar.py</code>（1行目）</li><li>依存先 <code>room_report/capacity.py</code>（2行目）</li></ul></li>
+                    <li class="graph-file" data-coverage="unknown"><code>room_report/calendar.py</code><span class="graph-label">関連ファイル・検査記録なし</span></li>
+                    <li class="graph-file" data-coverage="unknown"><code>room_report/capacity.py</code><span class="graph-label">関連ファイル・検査記録なし</span><ul class="graph-relations"><li>仕様 <code>study-room-sections</code></li><li>依存先 <code>room_report/rooms.py</code>（1行目）</li></ul></li>
+                    <li class="graph-file" data-coverage="unknown"><code>room_report/rooms.py</code><span class="graph-label">関連ファイル・検査記録なし</span><ul class="graph-relations"><li>依存先 <code>room_report/profiles/north_reading.py</code>（1行目）</li></ul></li>
+                    <li class="graph-file" data-coverage="unknown"><code>room_report/profiles/north_reading.py</code><span class="graph-label">関連ファイル・検査記録なし</span></li>
+                    <li class="graph-file" data-coverage="unknown"><code>room_report/summary/by_day.py</code><span class="graph-label">関連ファイル・検査記録なし</span><ul class="graph-relations"><li>依存先 <code>room_report/summary/grouping.py</code>（1行目）</li></ul></li>
+                    <li class="graph-file" data-coverage="scanned"><code>room_report/summary/by_room.py</code><span class="graph-label">変更ファイル・検査済み</span><ul class="graph-relations"><li>仕様 <code>study-room-sections</code></li><li>依存先 <code>room_report/summary/grouping.py</code>（1行目）</li><li>依存先 <code>room_report/rooms.py</code>（2行目）</li></ul></li>
+                    <li class="graph-file" data-coverage="unknown"><code>room_report/summary/by_session.py</code><span class="graph-label">関連ファイル・検査記録なし</span><ul class="graph-relations"><li>依存先 <code>room_report/summary/grouping.py</code>（1行目）</li></ul></li>
+                    <li class="graph-file" data-coverage="unknown"><code>room_report/summary/grouping.py</code><span class="graph-label">関連ファイル・検査記録なし</span></li>
+                    <li class="graph-file" data-coverage="scanned"><code>room_report/presentation/publisher.py</code><span class="graph-label">変更ファイル・検査済み</span><ul class="graph-relations"><li>仕様 <code>study-room-demo-id</code></li><li>依存先 <code>room_report/presentation/table.py</code>（1行目）</li><li>依存先 <code>room_report/presentation/sample_digest.py</code>（2行目）</li></ul></li>
+                    <li class="graph-file" data-coverage="unknown"><code>room_report/presentation/table.py</code><span class="graph-label">関連ファイル・検査記録なし</span></li>
+                    <li class="graph-file" data-coverage="unknown"><code>room_report/presentation/sample_digest.py</code><span class="graph-label">関連ファイル・検査記録なし</span><ul class="graph-relations"><li>仕様 <code>study-room-demo-id</code></li></ul></li>
+                  </ul></figure>
+              </div>
+            </div>
+          </details>
+          <details class="comparison-case" id="case-exhibit-catalog">
+            <summary>地域展示作品目録<span class="graph-size">大・37ソース</span></summary>
+            <div class="comparison-case-body"><p>架空の地域展示の公開作品を部門ごとに整理し、標準化した作品カードと見本版の表示情報を生成する製品です。</p><p>変更ファイルだけを渡す対照では、両方式の所見は1件で一致しました。</p>
+              <div class="comparison-graphs">
+                <figure class="case-graph"><figcaption>PR/CI型のグラフ</figcaption><p class="case-graph-count">16ファイルを表示・L3所見1件</p><p class="graph-root">PRの変更</p><ul class="graph-files">
+                    <li class="graph-file" data-coverage="scanned"><code>catalog/index.js</code><span class="graph-label">関連ファイル・検査済み</span><ul class="graph-relations"><li>依存先 <code>catalog/catalog.js</code>（1行目）</li><li>依存先 <code>catalog/collections.js</code>（2行目）</li><li>依存先 <code>catalog/labels.js</code>（3行目）</li></ul></li>
+                    <li class="graph-file" data-coverage="scanned"><code>catalog/labels.js</code><span class="graph-label">関連ファイル・検査済み</span></li>
+                    <li class="graph-file" data-coverage="scanned"><code>catalog/catalog.js</code><span class="graph-label">変更ファイル・検査済み</span><ul class="graph-relations"><li>仕様 <code>exhibit-card-label</code></li><li>仕様 <code>exhibit-preview-id</code></li><li>依存先 <code>catalog/records/normalize.js</code>（1行目）</li><li>依存先 <code>catalog/records/sort.js</code>（2行目）</li><li>依存先 <code>catalog/views/card.js</code>（3行目）</li><li>依存先 <code>catalog/preview/edition.js</code>（4行目）</li></ul></li>
+                    <li class="graph-file" data-coverage="scanned"><code>catalog/collections.js</code><span class="graph-label">関連ファイル・検査済み</span><ul class="graph-relations"><li>依存先 <code>catalog/collections/weaving.js</code>（2行目）</li><li>依存先 <code>catalog/collections/ceramics.js</code>（3行目）</li></ul></li>
+                    <li class="graph-file" data-coverage="scanned"><code>catalog/collections/weaving.js</code><span class="graph-label">関連ファイル・検査済み</span></li>
+                    <li class="graph-file" data-coverage="scanned"><code>catalog/collections/ceramics.js</code><span class="graph-label">関連ファイル・検査済み</span></li>
+                    <li class="graph-file" data-coverage="scanned"><code>catalog/records/normalize.js</code><span class="graph-label">関連ファイル・検査済み</span><ul class="graph-relations"><li>依存先 <code>catalog/records/title.js</code>（1行目）</li><li>依存先 <code>catalog/records/accession.js</code>（2行目）</li></ul></li>
+                    <li class="graph-file" data-coverage="scanned"><code>catalog/records/title.js</code><span class="graph-label">関連ファイル・検査済み</span></li>
+                    <li class="graph-file" data-coverage="scanned"><code>catalog/records/accession.js</code><span class="graph-label">関連ファイル・検査済み</span><ul class="graph-relations"><li>仕様 <code>exhibit-card-label</code></li></ul></li>
+                    <li class="graph-file" data-coverage="scanned"><code>catalog/records/sort.js</code><span class="graph-label">関連ファイル・検査済み</span></li>
+                    <li class="graph-file" data-coverage="scanned"><code>catalog/views/card.js</code><span class="graph-label">変更ファイル・検査済み</span><ul class="graph-relations"><li>仕様 <code>exhibit-card-label</code></li><li>依存先 <code>catalog/views/caption.js</code>（1行目）</li></ul></li>
+                    <li class="graph-file" data-coverage="scanned"><code>catalog/views/caption.js</code><span class="graph-label">関連ファイル・検査済み</span><ul class="graph-relations"><li>仕様 <code>exhibit-card-label</code></li><li>依存先 <code>catalog/views/medium.js</code>（1行目）</li></ul></li>
+                    <li class="graph-file" data-coverage="scanned"><code>catalog/views/medium.js</code><span class="graph-label">関連ファイル・検査済み</span></li>
+                    <li class="graph-file" data-coverage="scanned"><code>catalog/preview/edition.js</code><span class="graph-label">関連ファイル・検査済み</span><ul class="graph-relations"><li>仕様 <code>exhibit-preview-id</code></li><li>依存先 <code>catalog/preview/fingerprint.js</code>（1行目）</li><li>依存先 <code>catalog/preview/sample.js</code>（2行目）</li></ul></li>
+                    <li class="graph-file" data-coverage="scanned"><code>catalog/preview/fingerprint.js</code><span class="graph-label">変更ファイル・検査済み</span><ul class="graph-relations"><li>仕様 <code>exhibit-preview-id</code></li><li>依存先 <code>catalog/preview/sample.js</code>（2行目）</li><li class="graph-finding">L3所見 CWE-328（5行目）</li></ul></li>
+                    <li class="graph-file" data-coverage="scanned"><code>catalog/preview/sample.js</code><span class="graph-label">関連ファイル・検査済み</span><ul class="graph-relations"><li>仕様 <code>exhibit-preview-id</code></li></ul></li>
+                  </ul></figure>
+                <figure class="case-graph"><figcaption>API型のグラフ</figcaption><p class="case-graph-count">16ファイルを表示・L3所見1件</p><p class="graph-root">PRの変更</p><ul class="graph-files">
+                    <li class="graph-file" data-coverage="unknown"><code>catalog/index.js</code><span class="graph-label">関連ファイル・検査記録なし</span><ul class="graph-relations"><li>依存先 <code>catalog/catalog.js</code>（1行目）</li><li>依存先 <code>catalog/collections.js</code>（2行目）</li><li>依存先 <code>catalog/labels.js</code>（3行目）</li></ul></li>
+                    <li class="graph-file" data-coverage="unknown"><code>catalog/labels.js</code><span class="graph-label">関連ファイル・検査記録なし</span></li>
+                    <li class="graph-file" data-coverage="scanned"><code>catalog/catalog.js</code><span class="graph-label">変更ファイル・検査済み</span><ul class="graph-relations"><li>仕様 <code>exhibit-card-label</code></li><li>仕様 <code>exhibit-preview-id</code></li><li>依存先 <code>catalog/records/normalize.js</code>（1行目）</li><li>依存先 <code>catalog/records/sort.js</code>（2行目）</li><li>依存先 <code>catalog/views/card.js</code>（3行目）</li><li>依存先 <code>catalog/preview/edition.js</code>（4行目）</li></ul></li>
+                    <li class="graph-file" data-coverage="unknown"><code>catalog/collections.js</code><span class="graph-label">関連ファイル・検査記録なし</span><ul class="graph-relations"><li>依存先 <code>catalog/collections/weaving.js</code>（2行目）</li><li>依存先 <code>catalog/collections/ceramics.js</code>（3行目）</li></ul></li>
+                    <li class="graph-file" data-coverage="unknown"><code>catalog/collections/weaving.js</code><span class="graph-label">関連ファイル・検査記録なし</span></li>
+                    <li class="graph-file" data-coverage="unknown"><code>catalog/collections/ceramics.js</code><span class="graph-label">関連ファイル・検査記録なし</span></li>
+                    <li class="graph-file" data-coverage="unknown"><code>catalog/records/normalize.js</code><span class="graph-label">関連ファイル・検査記録なし</span><ul class="graph-relations"><li>依存先 <code>catalog/records/title.js</code>（1行目）</li><li>依存先 <code>catalog/records/accession.js</code>（2行目）</li></ul></li>
+                    <li class="graph-file" data-coverage="unknown"><code>catalog/records/title.js</code><span class="graph-label">関連ファイル・検査記録なし</span></li>
+                    <li class="graph-file" data-coverage="unknown"><code>catalog/records/accession.js</code><span class="graph-label">関連ファイル・検査記録なし</span><ul class="graph-relations"><li>仕様 <code>exhibit-card-label</code></li></ul></li>
+                    <li class="graph-file" data-coverage="unknown"><code>catalog/records/sort.js</code><span class="graph-label">関連ファイル・検査記録なし</span></li>
+                    <li class="graph-file" data-coverage="scanned"><code>catalog/views/card.js</code><span class="graph-label">変更ファイル・検査済み</span><ul class="graph-relations"><li>仕様 <code>exhibit-card-label</code></li><li>依存先 <code>catalog/views/caption.js</code>（1行目）</li></ul></li>
+                    <li class="graph-file" data-coverage="unknown"><code>catalog/views/caption.js</code><span class="graph-label">関連ファイル・検査記録なし</span><ul class="graph-relations"><li>仕様 <code>exhibit-card-label</code></li><li>依存先 <code>catalog/views/medium.js</code>（1行目）</li></ul></li>
+                    <li class="graph-file" data-coverage="unknown"><code>catalog/views/medium.js</code><span class="graph-label">関連ファイル・検査記録なし</span></li>
+                    <li class="graph-file" data-coverage="unknown"><code>catalog/preview/edition.js</code><span class="graph-label">関連ファイル・検査記録なし</span><ul class="graph-relations"><li>仕様 <code>exhibit-preview-id</code></li><li>依存先 <code>catalog/preview/fingerprint.js</code>（1行目）</li><li>依存先 <code>catalog/preview/sample.js</code>（2行目）</li></ul></li>
+                    <li class="graph-file" data-coverage="scanned"><code>catalog/preview/fingerprint.js</code><span class="graph-label">変更ファイル・検査済み</span><ul class="graph-relations"><li>仕様 <code>exhibit-preview-id</code></li><li>依存先 <code>catalog/preview/sample.js</code>（2行目）</li><li class="graph-finding">L3所見 CWE-328（5行目）</li></ul></li>
+                    <li class="graph-file" data-coverage="unknown"><code>catalog/preview/sample.js</code><span class="graph-label">関連ファイル・検査記録なし</span><ul class="graph-relations"><li>仕様 <code>exhibit-preview-id</code></li></ul></li>
+                  </ul></figure>
+              </div>
+            </div>
+          </details>
+        </section>
+
+        <section class="comparison-section" id="method" aria-labelledby="method-title">
+          <h2 id="method-title">実験の条件と範囲</h2>
+          <dl class="comparison-methods">
+            <div><dt>規模</dt><dd>検査できるソースファイル数で、小は2〜5、中は10〜16、大は32〜48に分けました。</dd></div>
+            <div><dt>調べ方</dt><dd>PR/CI型は手元で検査コマンドを実行しました。API型はGitHubの応答を模擬しました。両方式に同じ変更ファイルを渡す比較では、ファイルの内容を示すハッシュと指摘を照合しました。</dd></div>
+          </dl>
+          <p>今回確認したのは、架空のデータでの静的検査と図の動作です。実際のCIサービスやGitHub APIでの動作、検出率、誤検知率は別の検証対象です。</p>
+          <p class="table-note">検査器の版 2.1.0。エンジンのSHA-256 <code>079fe84dc10bbb80518565ec1f952bb84e28d6b837c849e989cdce6ac1692739</code>。</p>
+          <p class="report-link"><a href="./assets/guardrail-mode-comparison.json" download>比較結果とグラフのJSONをダウンロード</a></p>
+        </section>
+        <section class="comparison-section" id="why-l4" aria-labelledby="why-l4-title">
+          <h2 id="why-l4-title">今回の比較にL4を含めなかった理由</h2>
+          <p>ファイルの集め方と検査範囲の違いを確かめるため、両方式に共通するL3だけを使いました。AIに渡す情報の違いは、<a href="./report.html#l4-followup">技術レポート6.5節の追加実験</a>で調べています。</p>
+        </section>
+      </div>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="shell footer-row">
+      <a class="brand" href="./index.html" aria-label="Guardrail Labo トップ"><span class="brand-mark" aria-hidden="true"></span>Guardrail <span class="brand-lab">Labo</span></a>
+      <nav aria-label="関連ページ">
+        <a href="./report.html">技術レポート</a>
+        <a href="./index.html#research">検証の過程と結果</a>
+      </nav>
+    </div>
+    <div class="shell"><p class="license-note">本文と比較結果は <a href="https://creativecommons.org/licenses/by/4.0/deed.ja" rel="license">CC BY 4.0</a> で利用できます。© 2026 Guardrail Labo</p></div>
+  </footer>
+</body>
+</html>

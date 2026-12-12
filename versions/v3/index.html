@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta name="robots" content="noindex">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="AIが書いたコードを、どう確かめてから取り込むか。開発方針から人の承認までの5層と、公開テストや開発現場での検証を紹介します。">
+  <meta property="og:title" content="AI駆動開発のガードレール｜Guardrail Labo">
+  <meta property="og:description" content="AIが書いたコードを、どう確かめてから取り込むか。開発方針から人の承認までの5層と、公開テストや開発現場での検証を紹介します。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://guardrail-labo.github.io/guardrail-lab-site/">
+  <link rel="canonical" href="https://guardrail-labo.github.io/guardrail-lab-site/">
+  <title>AI駆動開発のガードレール｜Guardrail Labo</title>
+  <link rel="stylesheet" href="./assets/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <header class="site-header"><div class="shell header-row"><a class="brand" href="./index.html" aria-label="Guardrail Labo トップ"><span class="brand-mark" aria-hidden="true"></span>Guardrail <span class="brand-lab">Labo</span></a>
+    <nav class="header-nav" aria-label="サイト内ナビゲーション"><a href="index.html" aria-current="page">プロジェクト概要</a><a href="findings.html">研究成果</a><a href="report.html">技術レポート</a><a href="overview.html">やさしい解説</a></nav>
+  </div></header>
+  <aside class="shell" aria-label="保存版" style="padding-block:.65rem">第3版の保存資料　<a href="../index.html#v3">この版の研究の問い</a>　<a href="../../index.html">最新版を読む</a></aside>
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="shell project-opening">
+        <div id="why">
+          <h1 id="hero-title">AIが書いたコードを、<br>どう確かめるか。</h1>
+          <p class="hero-description" id="why-title">Guardrail Laboは、AIを使った開発で、どこまで機械に任せ、何を人が確かめるかを研究しています。検査の仕組みと実験結果を公開し、見逃しや誤検知も記録します。</p>
+          <div class="reader-links"><a href="./overview.html">開発を任せる方へ <span>やさしい解説 →</span></a><a href="./report.html">仕組みと数字を知りたい方へ <span>技術レポート →</span></a></div>
+        </div>
+        <section class="layer-figure" id="layers" aria-labelledby="layers-title">
+          <h2 id="layers-title">開発を支える5つの層</h2>
+          <ol class="layer-list">
+            <li class="layer-item"><span class="layer-id">L1</span><div class="layer-copy"><h3>開発方針</h3><p>AIに任せる作業と完了の条件を決める。</p></div></li>
+            <li class="layer-item"><span class="layer-id">L2</span><div class="layer-copy"><h3>実行制御</h3><p>ファイルやコマンドの権限を制限する。</p></div></li>
+            <li class="layer-item"><span class="layer-id">L3</span><div class="layer-copy"><h3>静的検査</h3><p>コードを実行せず、既知の問題を探す。</p></div></li>
+            <li class="layer-item"><span class="layer-id">L4</span><div class="layer-copy"><h3>AIレビュー</h3><p>変更内容を読み、気になる点と根拠を示す。</p></div></li>
+            <li class="layer-item"><span class="layer-id">L5</span><div class="layer-copy"><h3>人の承認</h3><p>指摘と未検査の範囲を確認して取り込みを決める。</p></div></li>
+          </ol>
+        </section>
+      </div>
+    </section>
+
+    <section class="section" id="research" aria-labelledby="research-title">
+      <div class="shell">
+        <div class="section-heading findings-heading" id="status">
+          <h2 id="research-title">検証を重ねて分かったこと</h2>
+          <a href="./findings.html">研究成果一覧を見る →</a>
+        </div>
+        <div class="evidence-list">
+          <article>
+            <h3 id="context-selection-title">AIに関連ファイルも渡すと、<wbr>見逃しは減る？</h3>
+            <div>
+              <p><strong>最初の検証</strong>自作の24課題を各3回試しました。AIが問題を指摘できたのは、変更ファイルだけで72回中27回。人が選んだ関連ファイルも渡すと72回中70回でした。</p>
+              <p><strong>今の見解</strong>実際の修正事例では、ファイルを足して初めて気づいた問題も、逆に見逃した問題もありました。同じ資料を読み直すだけでも判断が変わることがあります。</p>
+              <a href="./findings.html#related-files">実在するコードでの検証と追試を読む →</a>
+            </div>
+          </article>
+          <article id="evaluation">
+            <h3 id="evaluation-title">静的検査を併用すると、<wbr>何が変わる？</h3>
+            <div>
+              <p><strong>最初の検証</strong>公開テストでは、独自の検査器が弱点のある550件中529件を検出し、対象の弱点がない631件中61件を誤って指摘しました。</p>
+              <p><strong>今の見解</strong>別の自作課題で検査器を二つ併用すると、拾える問題が増えました。誤った指摘も増えたので、人が確認する手間まで含めて考える必要があります。</p>
+              <a href="./findings.html#static-checks">二つの検査器を同じ課題で比べた結果 →</a>
+            </div>
+          </article>
+          <article>
+            <h3 id="case-title">静的検査を通った変更に、<wbr>AIは何を指摘した？</h3>
+            <div>
+              <p><strong>最初の調査</strong>あるプロジェクトで、同じ版のコードについて静的検査の合格とAIの判断がそろった変更を調べました。AIが修正を求めたのは56件中6件でした。</p>
+              <p><strong>その後の確認</strong>実装に関わる5件を調べると、2件は情報の保護、3件は動作や変更同士の食い違いに関する指摘でした。</p>
+              <a href="./findings.html#project-reviews">開発記録から分かったことを読む →</a>
+            </div>
+          </article>
+          <article>
+            <h3>複数のAIが同じ答えを出せば、<wbr>信頼できる？</h3>
+            <div>
+              <p><strong>最初の検証</strong>二択の模擬課題で、先に答えたAIの結論を見せると、後のAIがそろって同じ間違いをした条件がありました。</p>
+              <p><strong>今の見解</strong>意見が一致したときは、それぞれが独立に考えたのかも確かめる必要があります。</p>
+              <a href="./findings.html#independent-reviews">先に出た意見の影響を読む →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="foundation"><div class="shell editorial-split" id="ci">
+      <div class="section-heading"><h2 id="foundation-title">いま動いている仕組み</h2></div>
+      <div class="prose"><p>静的検査には、開発チームの自動検査に組み込む方式と、GitHubから変更を読み取る方式があります。AIレビューは単独で検証しており、共通の自動検査に接続する作業が残っています。<a href="./mode-comparison.html">2つの方式の比較</a></p>
+      <p>脆弱性の公開情報を毎週確認し、訂正や撤回もデータベースに反映します。12月12日の初回更新では25の情報源すべてを確認しました。新しい報告を検査ルールに反映するときには、見逃しと誤検知を改めて測る必要があります。<a href="./report.html#method">収集元と更新の仕組み</a></p></div>
+    </div></section>
+
+    <section class="section" id="try"><div class="shell editorial-split">
+      <div class="section-heading"><h2 id="try-title">自分のチームで試すには</h2></div>
+      <div class="prose"><p>導入ガイドをAIに渡し、使っている言語と、人の承認が必要な作業を伝えると、開発ルールや検査設定の案を作れます。</p>
+      <p>検査できる言語や弱点の種類には限りがあります。設定案はチームで見直し、既存の検査と併用しながら、何を調べられたかを確認してください。</p><a href="./implementation-guide.md" download>導入ガイドをダウンロード（Markdown）</a></div>
+    </div></section>
+  </main>
+  <footer class="site-footer"><div class="shell footer-row">
+    <p class="license-note">© 2026 Guardrail Labo · 本文と導入ガイドは <a href="https://creativecommons.org/licenses/by/4.0/deed.ja" rel="license">CC BY 4.0</a> で利用できます。</p>
+    <nav aria-label="資料"><a href="../">過去の公開資料</a><a href="./implementation-guide.md">導入ガイド（Markdown）</a></nav>
+  </div></footer>
+</body>
+</html>

@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta name="robots" content="noindex">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="AIレビューの前に、どの関連ファイルを選ぶか。12の公開プロジェクトで変更履歴とパスを比べ、変更されなかった参照先の選び方とSecurity Graphの連続動作を調べました。">
+  <meta name="theme-color" content="#ecf8f5">
+  <title>AIレビューに、どのファイルを追加で読ませるか｜Guardrail Labo</title>
+  <link rel="stylesheet" href="./assets/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <header class="site-header">
+    <div class="shell header-row">
+      <a class="brand" href="./index.html" aria-label="Guardrail Labo トップ"><span class="brand-mark" aria-hidden="true"></span>Guardrail <span class="brand-lab">Labo</span></a>
+      <nav class="header-nav" aria-label="サイト内ナビゲーション">
+        <a href="./index.html">研究概要</a>
+        <a href="./findings.html">研究成果</a>
+        <a href="./overview.html">やさしい解説</a>
+        <a href="./report.html">技術レポート</a>
+      </nav>
+    </div>
+  </header>
+  <aside class="shell" aria-label="保存版" style="padding-block:.65rem">第3版の保存資料　<a href="../index.html#v3">この版の研究の問い</a>　<a href="../../context-selection.html">最新版を読む</a></aside>
+  <main id="main">
+    <article class="paper" aria-labelledby="study-title">
+      <header class="shell paper-header">
+        <h1 id="study-title">AIレビューに、どのファイルを追加で読ませるか</h1>
+        <p class="paper-deck">公開プロジェクトの変更履歴を使った候補選びと、Security Graphの連続動作の検証</p>
+        <p class="paper-meta">Guardrail Labo 追加実験 <span aria-hidden="true">·</span> <time datetime="2026-12-10">2026年12月10日</time></p>
+      </header>
+
+      <div class="shell paper-layout">
+        <nav class="paper-toc" aria-label="追加実験の目次">
+          <p>目次</p>
+          <ul>
+            <li><a href="#summary">分かったこと</a></li>
+            <li><a href="#method">調べ方</a></li>
+            <li><a href="#co-change">一緒に変更されたファイル</a></li>
+            <li><a href="#imports">変更されていない参照先</a></li>
+            <li><a href="#checks">選び方を変えた追加検証</a></li>
+            <li><a href="#endurance">3時間の連続試験</a></li>
+            <li><a href="#next">限界と次に確かめること</a></li>
+          </ul>
+        </nav>
+
+        <div class="paper-content">
+          <section class="paper-abstract" id="summary" aria-labelledby="summary-title">
+            <h2 id="summary-title">分かったこと</h2>
+            <p>同じ変更で編集されたファイルを後から当てる試験では、以前も一緒に変わったファイルを優先すると、名前や場所だけで選んだときより多く拾えました。一方、変更されていない参照先を調べると、両者の差は小さくなりました。実際のレビューでは、コードから読める直接の参照を確かめたうえで、履歴を補助として使う設計を検討します。</p>
+          </section>
+
+          <section id="method" aria-labelledby="method-title">
+            <h2 id="method-title">過去の変更を、当時の情報で一つずつ調べる</h2>
+            <p>先行実験では、架空の変更48件のうち対象の弱点がある24件を、条件ごとに3回ずつレビューしました。対象の弱点を指摘したのは、変更ファイルだけで27/72回、関連ファイルを人が添えると70/72回でした。今回は、その前段階にある「追加で渡すファイルをどう選ぶか」を調べました。 <a href="./report.html#l4-followup">先行実験の結果と条件</a></p>
+            <p>2026年11月30日末（UTC）までの履歴を、JavaとPythonの公開プロジェクトから各6件、計12件取得しました。対象はDjango、Flask、pytest、Sphinx、Requests、pip、JUnit、Gson、jsoup、Apache Commons Lang、Apache Commons IO、Checkstyleです。既定ブランチの第1親をたどり、各プロジェクト最大3,000件、計33,424コミットを取得しました。マージの変更は第1親との差分を数えています。</p>
+            <p>最初の約4分の1は履歴をためるために使いました。残りから、対象言語のファイルを2〜20件追加・変更し、起点にできる既知ファイルがある8,285コミットを選びました。各コミットで起点を1ファイルだけ見せ、残りを伏せます。候補の順位を決めてから正解を照合し、そのコミットを次回の履歴に加えました。ここでの「1件」はコミット1件です。</p>
+          </section>
+
+          <section id="co-change" aria-labelledby="co-change-title">
+            <h2 id="co-change-title">一緒に変更されたファイルは、履歴から拾いやすかった</h2>
+            <p>四つの方法に同じ候補を渡し、上位5ファイルを比べました。変更頻度と同時変更の回数は直前256コミットで数えました。「同時変更の履歴」は起点と一緒に変わった回数を優先し、同数ならパス・名前で順位を付けます。「組み合わせ」はファイルの場所、名前、同時変更の回数をそれぞれ同じ重みで使います。</p>
+            <div class="table-wrap">
+              <table>
+                <caption>上位5候補で拾えた変更とファイル</caption>
+                <thead><tr><th scope="col">選び方</th><th scope="col">1ファイル以上拾えた変更</th><th scope="col">拾えた対象ファイルの延べ数</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">直近の変更頻度</th><td>2,258/8,285（27.25%）</td><td>2,907/26,243（11.08%）</td></tr>
+                  <tr><th scope="row">パス・名前</th><td>2,255/8,285（27.22%）</td><td>3,677/26,243（14.01%）</td></tr>
+                  <tr><th scope="row">同時変更の履歴</th><td>3,815/8,285（46.05%）</td><td>5,758/26,243（21.94%）</td></tr>
+                  <tr><th scope="row">組み合わせ</th><td>2,696/8,285（32.54%）</td><td>4,046/26,243（15.42%）</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>履歴とパス・名前の差は18.83ポイントでした。12プロジェクト内で時期が近い変更をまとめて再抽出した95%区間は17.50〜20.21ポイントです。別のディレクトリにも対象があった7,488変更では、そこから1ファイル以上拾えたのは、パス・名前で424件、履歴で2,452件でした。</p>
+            <figure style="margin-block: 1rem">
+              <a href="./assets/context-selection-related-files.png">
+                <img src="./assets/context-selection-related-files.png" width="1710" height="870" alt="候補を増やすと各方式の命中率が上がる。上位5候補では、同時変更の履歴は12プロジェクトすべてでパス・名前を上回った。" loading="lazy" style="display: block; max-width: 100%; height: auto">
+              </a>
+              <figcaption class="table-note">候補数別の比較と、上位5候補のプロジェクト別の結果。図を開くと拡大できます。</figcaption>
+            </figure>
+            <p>履歴方式でも4,470変更では上位5候補が一つも当たらず、対象ファイル延べ26,243件のうち4,693件は候補一覧に入っていませんでした。取得した履歴に現れなかったファイルが候補から外れるためです。履歴方式の結果も、Requestsでは274/352件（77.84%）、Checkstyleでは290/1,291件（22.46%）と幅がありました。</p>
+          </section>
+
+          <section id="imports" aria-labelledby="imports-title">
+            <h2 id="imports-title">変更されていない参照先では、履歴と名前の差は小さかった</h2>
+            <p>実際のレビューでは、変更されたファイルは先に分かります。そこで公開Pythonプロジェクト6件から32コミットずつ抽出し、変更されていないプロジェクト内の参照先に対象を絞りました。コードの <code>import</code> 文をファイルに対応付けて採点先を定め、候補の順位は引き続きパス・名前、履歴などで付けました。</p>
+            <p>192件のうち6件は構文を解析できず、14件は条件に合う参照先がありませんでした。残る172件について、上位5候補を比べました。</p>
+            <div class="table-wrap">
+              <table>
+                <caption>変更されていない参照先の選定結果</caption>
+                <thead><tr><th scope="col">選び方</th><th scope="col">1ファイル以上拾えた変更</th><th scope="col">各変更で拾えた参照先の割合の平均</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">直近の変更頻度</th><td>82/172</td><td>11.45%</td></tr>
+                  <tr><th scope="row">パス・名前</th><td>82/172</td><td>13.58%</td></tr>
+                  <tr><th scope="row">同時変更の履歴</th><td>90/172</td><td>13.61%</td></tr>
+                  <tr><th scope="row">組み合わせ</th><td>87/172</td><td>15.08%</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>履歴方式は少なくとも一つ拾えた変更が8件多く、参照先を拾えた割合の平均はパス・名前とほぼ同じでした。参照先はコードの構文から求めた候補です。実行時に読み込まれるファイルや外部パッケージ、参照先からさらに呼ばれるファイルは測定範囲外です。</p>
+          </section>
+
+          <section id="checks" aria-labelledby="checks-title">
+            <h2 id="checks-title">選び方を変えた追加検証</h2>
+            <ul>
+              <li><strong>履歴の長さと起点。</strong>既知の変更ファイルをすべて起点にした追試では、上位5候補に入った対象ファイルは、同時変更を使わない条件で24,662/169,633、直前1,024コミットを使う条件で35,425/169,633でした。プロジェクトによる例外があり、直前256件の条件では8,287変更のうち3,468件で、起点の選び方によって拾えた割合が変わりました。</li>
+              <li><strong>同時変更の組み合わせ。</strong>570変更の追試では、実際の履歴で対象ファイル1,793件中427件（23.81%）を上位5候補に含めました。過去の各変更に含まれる組み合わせを入れ替え、変更規模とファイルの活動頻度を保った対照の平均は14.83%でした。ディレクトリの構成も保った対照の平均は19.59%でした。</li>
+              <li><strong>実装ファイルとテスト。</strong>一緒に変更されたテストを実装から探す追試では、19,415組中、パス・名前で6,429組、履歴で7,072組、組み合わせで7,253組を上位5候補に含めました。実装とテストの名前がそろっている2,589組に限ると、パス・名前が2,467組、履歴が2,214組でした。</li>
+            </ul>
+            <p>追加検証は起点の取り方や採点の単位が異なります。コミット単位の主実験と分けて集計しました。</p>
+          </section>
+
+          <section id="endurance" aria-labelledby="endurance-title">
+            <h2 id="endurance-title">選んだファイルを結び付ける処理を3時間試した</h2>
+            <p>Security Graphは、変更、関連ファイル、仕様、静的検査の結果を結び付けて記録します。共有クラウドの1プロセスで、2・8・16・32ファイルの合成入力を順に作り、3時間連続で処理しました。グラフの関係と検査記録を、入力から別に算出した期待値と照合しています。 <a href="./mode-comparison.html#graphs">Security Graphの表示例</a></p>
+            <div class="table-wrap">
+              <table>
+                <caption>3時間の連続動作で確認したこと</caption>
+                <tbody>
+                  <tr><th scope="row">正常入力の照合</th><td>37,588,906件</td></tr>
+                  <tr><th scope="row">条件を満たさない入力を想定どおりに拒否</th><td>375,889件</td></tr>
+                  <tr><th scope="row">同じ入力を再構築し、出力を照合</th><td>146,260回</td></tr>
+                  <tr><th scope="row">期待値との不一致</th><td>0件</td></tr>
+                  <tr><th scope="row">正常入力での構築時間</th><td>平均0.130ミリ秒。95パーセンタイルの区間上限は0.5ミリ秒</td></tr>
+                  <tr><th scope="row">常駐メモリの観測最大</th><td>271.6 MiB</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>入力の生成と照合を含む毎秒の処理件数は、最初の30分の3,591.9件から最後の30分の3,225.6件に下がりました。毎分末の常駐メモリの中央値は259.9 MiBから270.9 MiBに増えました。今回の一度の測定では、変化の原因を構築処理、入力生成、共有環境に切り分けられません。</p>
+            <p>別の試験では、512入力それぞれに範囲外の情報を4通り付け足し、2,048比較で出力の差は見つかりませんでした。連続試験は合成データの構築と照合です。AIモデルへの問い合わせやネットワークを含むレビュー全体の性能は測っていません。</p>
+          </section>
+
+          <section id="next" aria-labelledby="next-title">
+            <h2 id="next-title">限界と次に確かめること</h2>
+            <p>同じコミットで編集されたことで、レビューに必要なファイルかどうかは決まりません。変更されていない静的な参照先も、すべてが判断に役立つとは限りません。結果は今回の公開プロジェクト、対象言語、取得できた履歴に対するものです。候補の命中率から、AIが脆弱性を検出する割合は分かりません。</p>
+            <p>次は、変更の差分からコード上の直接の参照を調べ、履歴から追加した候補とは分けて、選んだ理由をファイルごとに記録する設計を試します。担当者に必要な関連ファイルを先に記録してもらい、同じ変更・モデル・情報量で「差分だけ」「自動で候補を追加」「人が関連ファイルを追加」を比べます。役立った指摘、余分な指摘、確認時間、渡したコード量で判断します。</p>
+          </section>
+        </div>
+      </div>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="shell footer-row">
+      <a class="brand" href="./index.html" aria-label="Guardrail Labo トップ"><span class="brand-mark" aria-hidden="true"></span>Guardrail <span class="brand-lab">Labo</span></a>
+      <nav aria-label="関連ページ">
+        <a href="./report.html">技術レポート</a>
+        <a href="./mode-comparison.html">検査方式の比較</a>
+        <a href="../">版の履歴</a>
+      </nav>
+    </div>
+    <div class="shell"><p class="license-note">本文と図は <a href="https://creativecommons.org/licenses/by/4.0/deed.ja" rel="license">CC BY 4.0</a> で利用できます。© 2026 Guardrail Labo</p></div>
+  </footer>
+</body>
+</html>
