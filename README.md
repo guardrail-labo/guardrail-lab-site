@@ -1,6 +1,6 @@
-# Guardrail Lab
+# Guardrail labo
 
-AIが書いたコードを、どう確かめてから取り込むか。Guardrail Labは、開発チームがAIにどこまで任せ、何を人が確かめるかを研究しています。実験の手順と結果を公開しています。
+AIが書いたコードを、どう確かめてから取り込むか。Guardrail laboは、開発チームがAIにどこまで任せ、何を人が確かめるかを研究しています。実験の手順と結果を公開しています。
 
 [公開サイト](https://guardrail-labo.github.io/guardrail-lab-site/) · [やさしい解説](https://guardrail-labo.github.io/guardrail-lab-site/overview.html) · [技術レポート](https://guardrail-labo.github.io/guardrail-lab-site/report.html) · [導入ガイド（Markdown）](https://guardrail-labo.github.io/guardrail-lab-site/implementation-guide.md)
 
@@ -26,6 +26,6 @@ AIが書いたコードを、どう確かめてから取り込むか。Guardrail
 
 ## ライセンス
 
-サイトの文章、導入ガイド、HTMLとCSSは [CC BY 4.0](LICENSE) で利用できます。出典として「Guardrail Lab」を示してください。
+サイトの文章、導入ガイド、HTMLとCSSは [CC BY 4.0](LICENSE) で利用できます。出典として「Guardrail labo」を示してください。
 
 レポートで参照する第三者の資料、データセット、名称や商標には、それぞれの提供元の条件が適用されます。
