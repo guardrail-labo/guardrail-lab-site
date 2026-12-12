@@ -38,6 +38,11 @@ code { font: .9em ui-monospace, monospace; overflow-wrap: anywhere; }
 .primary-nav a, .header-nav a, .header-link, .site-footer nav a { color: var(--ink); font-size: .86rem; font-weight: 600; text-decoration: none; }
 .primary-nav a:hover, .header-nav a:hover, .header-link:hover, .site-footer nav a:hover { color: var(--accent-dark); text-decoration: underline; }
 .header-link { border: 1px solid var(--line); padding: .4rem .7rem; border-radius: .25rem; white-space: nowrap; }
+.header-nav a.profile-btn { display: inline-flex; align-items: center; gap: .45rem; border: 1px solid var(--line); padding: .35rem .8rem; border-radius: 999px; background: var(--paper); }
+.header-nav a.profile-btn:hover { border-color: var(--accent); color: var(--accent-dark); text-decoration: none; }
+.li-badge { display: inline-flex; align-items: center; justify-content: center; width: 1.05rem; height: 1.05rem; border-radius: .25rem; background: #0a66c2; color: #fff; font-size: .62rem; font-weight: 800; line-height: 1; }
+.footer-media { flex-basis: 100%; }
+.site-footer .footer-media a { font-weight: 600; }
 
 .hero { background: var(--canvas); border-bottom: 1px solid var(--line); }
 .hero-content { padding-block: clamp(2.8rem, 6vw, 5rem); }
