@@ -154,7 +154,7 @@ caption { caption-side: top; color: var(--ink); font-weight: 700; padding-bottom
   tr { break-inside: avoid; }
 }
 
-/* Three reading paths share a masthead and keep their own reading rhythm. */
+/* Shared navigation and page layouts. */
 .header-nav a[aria-current="page"] {
   color: var(--accent-dark);
   text-decoration: underline;
@@ -182,9 +182,13 @@ caption { caption-side: top; color: var(--ink); font-weight: 700; padding-bottom
 .reader-links span { display: block; color: var(--accent-dark); font-weight: 700; font-size: 1.02rem; text-decoration: underline; }
 .evidence-list article, .editorial-split { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 1rem 4rem; }
 .evidence-list article { padding-block: 1.5rem; border-top: 1px solid var(--line); }
-.evidence-list h3 { font-size: clamp(1.12rem, 1.8vw, 1.4rem); }
+.evidence-list h3 {
+  font-size: clamp(1.12rem, 1.8vw, 1.4rem);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
 .evidence-list p, .prose { max-width: 43em; }
-.evidence-list a, .prose > a { display: inline-block; margin-top: .55rem; }
+.prose > a { display: inline-block; margin-top: .55rem; }
 .editorial-split .section-heading { margin-bottom: 0; }
 .prose p + p { margin-top: .9rem; }
 .story-width { max-width: 44rem; }
@@ -200,4 +204,79 @@ caption { caption-side: top; color: var(--ink); font-weight: 700; padding-bottom
   .project-opening { grid-template-columns: 1fr; }
   .evidence-list article, .editorial-split { grid-template-columns: 1fr; gap: .65rem; }
   .paper-toc li { break-inside: avoid; }
+}
+
+.findings-heading {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: .75rem 1.5rem;
+}
+.findings-heading a { font-weight: 700; }
+.evidence-list p + p { margin-top: .55rem; }
+.evidence-list strong, .next-question strong { margin-right: .7em; color: var(--accent-dark); }
+.evidence-list a { display: inline-block; margin-top: .75rem; font-size: .92rem; font-weight: 600; }
+.findings-toc .group-link { display: block; margin-top: .85rem; color: var(--ink); font-weight: 700; }
+.findings-toc ul { margin-block: .3rem 1.25rem; }
+.findings-toc ul:last-child { margin-bottom: 0; }
+.findings h2 { color: var(--accent-dark); }
+.findings article { padding-block: 1.45rem; border-top: 1px solid var(--line); scroll-margin-top: .5rem; }
+.findings article:last-child { padding-bottom: 0; }
+.findings h3 { margin-block: 0 .55rem; font-size: clamp(1.15rem, 2vw, 1.4rem); }
+.findings details { margin-top: .6rem; }
+.findings summary, .findings-toc summary {
+  cursor: pointer;
+  width: fit-content;
+  padding-block: .3rem;
+  color: var(--accent-dark);
+  font-weight: 600;
+  font-size: .93rem;
+}
+.findings summary:hover, .findings-toc summary:hover { text-decoration: underline; text-underline-offset: .2em; }
+.findings summary:focus-visible, .findings-toc summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.findings .finding-steps { margin: .85rem 0 1rem .35rem; padding: 0; list-style: none; }
+.finding-steps li { position: relative; padding-left: 1.5rem; }
+.finding-steps li:not(:last-child) { padding-bottom: 1.25rem; }
+.finding-steps li:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: .85rem;
+  height: 100%;
+  border-left: 1px solid var(--line);
+}
+.finding-steps li::after {
+  content: "";
+  position: absolute;
+  width: .62rem;
+  height: .62rem;
+  top: .6rem;
+  left: -.27rem;
+  background: var(--paper);
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+}
+.finding-steps li:last-child::after { background: var(--accent); }
+.findings .finding-steps li + li { margin-top: 0; }
+.finding-steps h4 { margin: 0 0 .15rem; }
+.finding-steps p { color: var(--muted); }
+.finding-steps .source-link { font-size: .85rem; }
+.finding-steps li:target h4 { color: var(--accent-dark); text-decoration: underline; text-underline-offset: .2em; }
+.next-question { padding: .85rem 1rem; background: var(--wash); }
+@media (max-width: 800px) {
+  .findings-toc ul { columns: 2; column-gap: .8rem; }
+  .findings-toc a { display: inline-block; padding-block: .15rem; }
+}
+@media (max-width: 740px) {
+  .header-row { flex-wrap: wrap; gap: .6rem; }
+  .header-row > .header-nav { width: 100%; gap: .45rem 1rem; }
+}
+@media (min-width: 380px) and (max-width: 460px) {
+  .header-row > .header-nav { justify-content: space-between; gap: .4rem; }
+  .header-nav a { font-size: .8rem; }
+}
+@media (max-width: 379px) {
+  .header-row > .header-nav { display: grid; grid-template-columns: auto 1fr; column-gap: 1.5rem; }
+  .header-nav a { width: fit-content; }
 }
