@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta name="robots" content="noindex">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="5層の設計、静的検査とAIレビューの評価方法・結果・限界を報告します。実在の欠陥での再レビュー、週次の知識更新、次の検証課題を収録。">
+  <meta property="og:title" content="AI駆動開発の多層ガードレール｜Guardrail Labo">
+  <meta property="og:description" content="5層の設計、静的検査とAIレビューの評価方法・結果・限界を報告します。実在の欠陥での再レビュー、週次の知識更新、次の検証課題を収録。">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://guardrail-labo.github.io/guardrail-lab-site/report.html">
+  <link rel="canonical" href="https://guardrail-labo.github.io/guardrail-lab-site/report.html">
+  <title>AI駆動開発の多層ガードレール｜Guardrail Labo</title>
+  <link rel="stylesheet" href="./assets/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <header class="site-header"><div class="shell header-row"><a class="brand" href="./index.html" aria-label="Guardrail Labo トップ"><span class="brand-mark" aria-hidden="true"></span>Guardrail <span class="brand-lab">Labo</span></a>
+    <nav class="header-nav" aria-label="サイト内ナビゲーション"><a href="index.html">プロジェクト概要</a><a href="findings.html">研究成果</a><a href="report.html" aria-current="page">技術レポート</a><a href="overview.html">やさしい解説</a></nav>
+  </div></header>
+  <aside class="shell" aria-label="保存版" style="padding-block:.65rem">第3版の保存資料　<a href="../index.html#v3">この版の研究の問い</a>　<a href="../../report.html">最新版を読む</a></aside>
+  <main id="main">
+    <article class="paper" aria-labelledby="paper-title">
+      <header class="paper-header"><div class="shell">
+        <p class="paper-series">技術レポート</p>
+        <h1 id="paper-title">AI駆動開発の多層ガードレール</h1>
+        <p class="paper-deck">静的検査とAIレビューは、どの条件で見逃すか</p>
+        <p class="paper-meta">Guardrail Labo　改訂 <time datetime="2026-12-12">2026年12月12日</time></p>
+      </div></header>
+      <div class="shell paper-layout"><nav class="paper-toc" aria-label="レポートの目次"><strong>目次</strong><ul><li><a href="#abstract">抄録</a></li><li><a href="#introduction">1　研究の問い</a></li><li><a href="#related-work">2　関連研究</a></li><li><a href="#architecture">3　5層の設計</a></li><li><a href="#method">4　知識の更新</a></li><li><a href="#implementation">5　実装範囲</a></li><li><a href="#results">6　実験と結果</a></li><li><a href="#l4-followup">6.5　入力の影響</a></li><li><a href="#l4-realworld">6.6　実在のコード</a></li><li><a href="#context-repeat">6.7　再現性</a></li><li><a href="#graph-selection">6.8　ファイル選定</a></li><li><a href="#limitations">7　考察と運用事例</a></li><li><a href="#future-work">8　今後の課題</a></li><li><a href="#references">参考文献・記録</a></li></ul></nav>
+        <div class="paper-content report-body">
+          <section class="paper-abstract" id="abstract"><h2 id="abstract-title">抄録</h2>
+            <p>AIが作った変更を承認する前に、規則による検査とAIによる再レビューは何を確かめられるか。公開テスト、自作課題、実在の修正履歴、開発チームの運用記録を用いて調べた。静的検査は公開テストの陽性550件中529件を検出した。一方、実在のPythonの欠陥147件では、関連ファイルを加えてもAIの指摘が公表された欠陥と一致したのは51件だった。読み直しで判定が変わる例もあり、承認者には、指摘の根拠と調べた範囲を併せて示す必要がある。</p>
+          </section>
+          <section id="introduction"><h2 id="introduction-title">1. 研究の問い</h2>
+            <p>静的検査は同じルールを繰り返し適用できるが、別ファイルの処理や業務上の意図を読み取れない場合がある。AIレビューにその情報を渡せば見逃しを補えるか。正常な実装への余分な指摘は増えないか。この二つを対にして検証した。</p>
+            <p id="validation-process"><strong id="validation-process-title">検証の順序。</strong>まず正解のある問題で検査器を測り、次にAIに渡す材料だけを変えた。そこから、実在する欠陥でも結果が再現するか、同じ材料でも答えが揺れるかを調べた。正解が定まらない現場の記録では「修正を求めた変更」を数えた。</p>
+          </section>
+          <section id="related-work"><h2 id="related-title">2. 関連研究と位置づけ</h2>
+            <p>NISTのSSDFは開発工程に安全な開発慣行を組み込む枠組みを示す。OWASP Benchmarkは、特定の弱点の有無を明示して検査器の性能を測る問題集である。本研究では前者を工程設計の参照先、後者を測定の出発点とし、実際のリポジトリでも同じ結論になるかを別に検証した。<a href="#references">参考文献</a></p>
+          </section>
+          <section id="architecture"><h2 id="architecture-title">3. 5層の設計</h2>
+<div class="table-wrap"><table class="architecture-table"><caption>表1　開発前の方針から変更の承認まで</caption><thead><tr><th scope="col">層</th><th scope="col">役割</th><th scope="col">主な手段</th></tr></thead><tbody>
+              <tr><th scope="row">L1</th><td>開発方針を決める</td><td>AGENTS.mdやCLAUDE.mdに、作業範囲と完了条件を書く。</td></tr>
+              <tr><th scope="row">L2</th><td>許可した操作に制限する</td><td>権限設定、サンドボックス、実行前のチェックを使う。</td></tr>
+              <tr><th scope="row">L3</th><td>既知の弱点を機械的に調べる</td><td>共通CLIで静的検査を行い、対象ファイルと所見を記録する。</td></tr>
+              <tr><th scope="row">L4</th><td>変更内容を別の観点から読む</td><td>AIが仕様や関連コードを手がかりに、指摘の箇所と理由を示す。</td></tr>
+              <tr><th scope="row">L5</th><td>人が承認する</td><td>担当者が指摘と未検査の範囲を確認し、マージや例外の理由を残す。</td></tr>
+</tbody></table></div>
+            <p id="l4">L4に渡す情報は実験ごとに明記する。仕様・差分・L3の所見・参照を許可した知識をまとめて使うのが設計上の目標である。6.4節の単体測定でAIに渡したのは、言語と1ファイル分のコードだけである。</p>
+          </section>
+          <section id="method"><h2 id="method-title">4. 公開情報をどう更新するか</h2>
+            <p>脆弱性の報告をパッケージ名、識別子、出典とともに保存する。12月7日のDBは8情報源・20,047原票であった。12月12日に週次更新を開始し、初回は25/25情報源を確認した。更新後は54,630原票。追加34,321件には以前公表された報告を含み、訂正は42件、撤回・拒否は246件であった。同じ欠陥が複数機関から報告されれば、出典ごとに数える。</p>
+            <h3 id="sources"><span id="sources-title">25の情報源と取得範囲</span></h3>
+            <ul><li><strong>報告を取り込む9件。</strong> CISA KEV、Go Vulnerability Database、PyPA Advisory Database、RustSecは公開版を取得する。CVE Program、GitHub Advisory Database、OSS-Fuzz、NIST NVDは12月7日以降の変更を追い、それ以前に収録した分も保持する。OSVからはJavaで使われるMavenの報告を取り込む。</li>
+            <li><strong>知識・評価資料の版を追う16件。</strong> MITRE CWE、OWASP Cheat Sheet Series、GitHub CodeQL、OWASP Benchmark（Java、Python）、Vul4J、PrimeVul、NIST SARD／Juliet、SecurityEval、CVEfixes、SAP Project KB、Big-Vul、PySecDB、CyberSecEval、OWASP Juice Shop、OWASP WebGoat。評価問題の正解はレビュー用の知識から分離する。</li></ul>
+            <p>毎週月曜04:17（日本時間）に確認し、取得に失敗した情報源では前回のデータと最終成功日時を保持する。撤回・拒否と配布停止を区別し、有効な報告の一覧から除く。初回の成功は確認済みで、長期間の更新遅延や失敗率は今後の観測対象である。</p>
+            <p id="roles"><strong id="roles-title">DBから検査ルールまで。</strong> 情報収集、DB整備、テスト設計、弱点のある例とない例の整備、検証、レビュー、採点の8役を想定する。報告の更新は自動化した。ルールの改訂・比較評価・承認・配布をこの8役で継続運用する段階には達していない。</p>
+          </section>
+          <section id="implementation"><h2 id="implementation-title">5. 実装範囲</h2>
+            <p>L3の共通コマンド <code>guardrail-scan</code> は所見と未検査理由を出力する。GitHub Actions、GitLab CI/CD、AWS CodeBuild向けの設定例は、ローカルでコマンドや環境変数を確認した。3サービスでの共通テンプレートの動作確認は残っている。DBの週次更新は、これとは別のGitHub Actionsで稼働している。</p>
+            <p>外部からGitHub APIで変更ファイルを読む試作も同じL3を使う。L4は単体で測定した接続アダプターと、変更・仕様・ファイル・所見の関係を記録するSecurity Graphを試作した。共通CLI・CIへのL4の組み込みは未実施である。</p>
+          </section>
+          <section id="results"><h2 id="results-title">6. 実験と結果</h2>
+            <h3>6.1–6.3　静的検査の基準と他ツールとの比較</h3>
+            <p>Java・Pythonの公開問題3,970件を、構造の似たコードをひとまとまりとして改善用2,789件と確認用1,181件に分け、L3 v2.1を固定して採点した。対象の弱点分類（CWE）を指摘したときに検出と数えた。</p>
+            <p>確認用では検出率96.18%（529/550）、誤検知率9.67%（61/631）であった。見逃し21件のうち13件は弱いハッシュ、7件は弱い暗号、1件はパスの扱いに関するものだった。</p>
+<div class="table-wrap"><table><caption>表2　自作114件で同じ弱点分類を指摘した件数</caption><thead><tr><th scope="col">検査器・設定</th><th scope="col">陽性68件で検出</th><th scope="col">陰性46件で誤検知</th></tr></thead><tbody>
+              <tr><th scope="row">L3 v2.1</th><td>36/68</td><td>2/46</td></tr>
+              <tr><th scope="row">Semgrep 1.189.0（p/default）</th><td>29/68</td><td>4/46</td></tr>
+              <tr><th scope="row">いずれかが指摘</th><td>44/68</td><td>5/46</td></tr>
+</tbody></table></div>
+            <p>自作課題には入力の出どころが別ファイルにある例を含めた。両ツールを併用しても24/68件を見逃し、単独より誤検知が増えた。この比較は同じ114件でのもので、公開問題1,181件で両ツールの優劣を測ったものではない。</p>
+            <h3 id="l4-measurement">6.4　AIによる単体レビュー</h3>
+            <p>12月7日、確認用1,181件から言語・弱点分類・正解の比率に沿って200件を抽出した。Claude Opus 5.5に言語と1ファイルのコードだけを渡し、CIの外で1回測定した。正解、PR差分、仕様、L3の所見は渡していない。</p>
+<div class="table-wrap"><table><caption>表3　同じ200件を使った単体測定</caption><thead><tr><th scope="col">対象</th><th scope="col">検出率</th><th scope="col">誤検知率</th><th scope="col">未採点</th></tr></thead><tbody>
+              <tr><th scope="row">L3</th><td>96.77%（90/93）</td><td>7.48%（8/107）</td><td>0件</td></tr>
+              <tr><th scope="row">L4</th><td>100%（92/92）</td><td>1.87%（2/107）</td><td>1件</td></tr>
+              <tr><th scope="row">L3またはL4が指摘</th><td>100%（93/93）</td><td>7.48%（8/107）</td><td>0件</td></tr>
+</tbody></table></div>
+            <p>L3が見逃した3件をL4はすべて指摘した。L4単独の陽性の分母が92件なのは、1件が出力上限に達して採点できなかったためである。公開問題をモデルが学習時に見た可能性があり、200件・1回の結果から、再実行時のばらつきや別種のコードでの性能は判断できない。</p>
+            <h3 id="l4-followup">6.5　名前を変えた場合と、関連ファイルを加えた場合</h3>
+            <p>12月9〜10日には、確認用1,181件を元の文面、コメントや名前を置き換えた文面、さらに変数名を置き換えた文面でClaude Codeに読ませた。計3,543レビューで、未完了は0件。L4の検出は順に549/550、547/550、549/550、誤検知は23/631、30/631、25/631だった。処理の構造は共通なので、モデルがコードを記憶していた可能性は残る。</p>
+            <p>いずれかの文面で誤検知した35件と、見逃した3件の計38件を再レビューした。安全な値を返す別ファイルの実装が見えず、3文面とも誤検知した21件はこの35件に含まれる。その実装を添えて各3回読むと指摘は0/63回だった。対照として、同じ呼び出し先が外部入力を返す18件では54/54回指摘した。</p>
+            <p>別の自作課題では、弱点のある版24件と対になる修正版24件を作り、5条件で各3回、計720レビューを行った。弱点の種類と対象ファイルの両方が一致したのは、陽性側で変更ファイルのみ27/72回、人が選んだ関連ファイルを加えると70/72回、仕様も加えると72/72回であった。後からL3の所見やグラフを渡しても72/72回で、それらの追加効果は切り分けられなかった。題材に共通する構造は8種類である。<a href="../2026-12-11/report.html#l4-followup">各条件の結果表と再レビューの選定条件</a></p>
+            <h3 id="l4-realworld">6.6　実在の欠陥と、AIが生成したコード</h3>
+            <p><strong>実在の修正履歴。</strong> 2026年9月以降に公表されたPythonパッケージの報告から、小規模な修正に絞って78リポジトリ・147件を選んだ。変更ファイルのみ、または関連ファイルを加えた条件で、修正前後を各1回レビューした（588回）。AIの採点者が所見と公開報告・修正内容を照合した。公表日は把握できるが、コードや欠陥が学習時に未知だったかは確認できない。</p>
+            <p>修正前に公表済みの欠陥と一致したのは変更のみ49/147件、関連あり51/147件。両方で一致41件、関連ありだけ10件、変更のみだけ8件、両方で一致せず88件である。修正後にも各条件で1/147件の一致判定が残った。L3が修正前に対象と同じ弱点分類を指摘したのは0/147件だった。ファイルを選び直せば一律に改善するとはいえない。</p>
+            <p><strong>AIによる実装。</strong> 24課題を3モデルが、3種類の開発方針（L1）の下で各3回実装した。課題の基準で弱点ありと2つのAI判定が一致したのは、指示なし9/216件、短い共通ルール5/216件、弱点を明示した詳細ルール0/216件だった。該当14件は2課題に集中した。L3が指摘したのは3/14件。L3と3種類のL4の指摘をすべて合わせると13/14件だが、L3と1モデルの組み合わせでは9/14〜12/14件である。別の課題への効果や、人による独立採点は今後の検証を要する。</p>
+            <h3 id="context-repeat">6.7　同じ入力でも指摘は再現するか</h3>
+            <p>12月12日、前節のうち関連ファイルのある131件を、前回の2条件で欠陥を指摘できたかによって4群に分け、各3件を選んだ。12件×2条件×2回の48レビューを独立に実行した。今回はCodexでレビューした。採点では入力条件を伏せ、レビューを担当しなかった2つのAIが所見と公表済みの欠陥の原因を照合した。両者の判定が割れた6/48回は、第三の採点者が独立に評価した。前回はClaudeを使用しており、結果は今回の48回の中で比較する。</p>
+<div class="table-wrap"><table><caption>表4　同じ入力での再現性（全4回を採点できた10件）</caption><thead><tr><th scope="col">入力</th><th scope="col">公表済みの欠陥と一致</th><th scope="col">読み直しで一致の有無が変化</th></tr></thead><tbody>
+              <tr><th scope="row">変更ファイルのみ</th><td>9/20回</td><td>3/10件</td></tr>
+              <tr><th scope="row">変更＋関連ファイル</th><td>9/20回</td><td>1/10件</td></tr>
+</tbody></table></div>
+            <p>全48回でレビューは完了したが、2件に関する7/48回は資料だけで所見の一致を確定できず、判定を保留した。表4の10件では、同じ方向の条件差が2回続いた例は0/10件だった。各条件2回で、前回の結果が分かれた例を多く選んでいる。人による独立採点も行っていない。関連ファイルの効果や、147件全体で判断が変わる割合を推定するには、無作為に選んだ事例での再測定が必要である。</p>
+            <h3 id="graph-selection">6.8　AIに渡すファイルを自動で選べるか</h3>
+            <p>公開12プロジェクトの履歴で、次も一緒に編集されるファイルを上位5候補に含められたのは、名前や場所で選ぶと2,255/8,285件、過去の同時変更を使うと3,815/8,285件だった。今回編集されていない参照先を探すと、82/172件と90/172件にとどまる。候補に入ることと、AIが欠陥を指摘できることは別に測る必要がある。<a href="./context-selection.html">選定方法・3時間の連続試験</a></p>
+            <p>そこで、自作18件（陽性9件、陰性9件）に対し、簡易な選定器を9条件・計162レビューで比較した。関連候補12ファイルをすべて渡すと検出9/9件。参照を2段までたどり上限5ファイルに絞ると3/9件、上限2ファイルでは0/9件だった。深さや上限を広げ、設定経由の参照と選定理由も加えると、平均7.0ファイルで検出9/9件、誤検知0/9件だった。複数条件を同時に変えており、どれが効いたかは未確定である。これは実験用の選定器での測定である。</p>
+          </section>
+          <section id="limitations"><h2 id="limitations-title">7. 考察と開発現場の記録</h2>
+            <h3 id="l4-case">7.1　開発中のどの変更に修正が求められたか</h3>
+            <p>別プロジェクトの12月7日時点のプルリクエスト（PR、変更の取り込み申請）全70件を調べた。L3導入後にCIが動いた65件のうち、少なくとも一度L3が不合格となったのは3件。内訳は検証用の認証情報に対する指摘、品質診断の失敗、検査環境の準備失敗が各1件である。</p>
+            <p>同じコミットでL3の合格とL4の合否を確認できた56件のうち、L4が取り込み前の修正を一度以上求めたのは6件だった。実装に関わる5件を当時のコードと修正内容で照合すると、情報の保護に関わる問題2件、動作や変更同士の整合性に関する指摘3件だった。当時のL3設定に、これらを直接確認する項目は見つからなかった。全PRの正解は確定しておらず、検出率や防げた事故の件数は算出できない。共通アダプターとは別の運用事例である。</p>
+            <h3 id="mode-comparison">7.2　検査範囲が違えば、所見も変わる</h3>
+            <p>架空の6製品を共通のL3で調べた。CIで全体を調べる条件では101ファイルで7件、GitHub APIの応答を模擬して変更分を読む条件では12ファイルで3件の指摘があった。増えた4件はいずれも未変更ファイルで、入力をそろえると6/6製品で結果は一致した。L4はこの比較に含めていない。<a href="./mode-comparison.html">検査方式ごとの結果とグラフ</a></p>
+            <h3 id="independence">7.3　レビュー資料と、他のAIの意見をどこまで信じるか</h3>
+            <p>同じコードでも、添えた仕様やコメントの説明と実装の照合を省くと、見逃しが増える条件があった。仕様を扱った小規模な比較では、資料の信頼の置き方を変えた一条件で対象の問題を指摘できたのは7/24回だった。レビュー担当には根拠となるコードを示させ、入力資料の出典も記録する必要がある。</p>
+            <p>複数AIの二択課題では、先行者の回答を共有しない条件の後続の誤答は9/36回、先行者の結論だけを共有すると36/36回だった。各条件3系列の模擬実験で、同じ系列内の判断は互いに影響する。実務で複数の指摘が一致しても、独立した根拠がいくつあるかは別に確認する必要がある。</p>
+            <details class="source-details"><summary>複数AIに仕事やルールを共有させた、ほかの模擬実験</summary><ul>
+            <li id="team-coordination">作業の分担を調べた89試行で、実行がちょうど1回だったのは78試行。重複が10試行、未実行が1試行あった。</li>
+            <li id="team-capacity">16体で利用枠を共有する実験では、通常条件の緊急処理は192/192件成功した。個々のレビューを優先する条件では0/192件となり、実行環境に緊急用の枠を設けると192/192件に戻った。各条件2試行である。</li>
+            <li id="team-rules">5体で規則集を管理すると、通常条件でも3項目が10〜11項目に増えた。全試行を通して削除は0回だった。項目数を制限しても、一つの項目に文章を詰め込む傾向が残った。</li>
+            <li id="team-ownership">共有の仕事を誰が引き受けるかを調べた97試行では、全員が登録する例も多かった。一方、参加の便益が小さい条件では担当者が決まったのは0/3試行である。全員が見送ることが不合理だったかは、この実験では判別できない。</li></ul>
+            <p>いずれも条件を変えたシミュレーションであり、DB更新の8役を業務で継続運用した実績ではない。</p></details>
+          </section>
+          <section id="future-work"><h2 id="future-title">8. 残った課題と次の検証</h2>
+            <ul><li><strong>未検査を説明できるか。</strong> ファイル選定で落とした参照先と理由を記録し、同じ変更・モデル・入力予算で、人が選んだ場合と比較する。指摘数に加え、根拠の正しさを人が採点する。</li>
+            <li><strong>同じ判断を再現できるか。</strong> 実務に近い複数ファイルと仕様を用意し、同じ入力を繰り返し測る。保留・出力打ち切りを含め、外部AIと自社管理GPU上のモデルの品質・時間・費用を比べる計画である。</li>
+            <li><strong>現場で確認の負担が減るか。</strong> L4を共通CLI・CIにつなぎ、指摘への対応、担当者の確認時間、承認の根拠を記録する。DB更新と検査ルールの配布についても、更新遅延と、過去に検出できた問題を改訂後も検出できるかを測る。</li></ul>
+            <p id="languages">現在の言語別評価はJavaとPythonが中心である。拡張候補はJavaScript／TypeScript、C／C++、Go、Rust、PHP、Ruby、C#、Kotlin、Swift、Shell、SQLである。言語を追加する際は、その言語で弱点のある例と安全な例の両方を用意して測定する。</p>
+          </section>
+          <section id="references"><h2 id="references-title">参考文献・測定記録</h2>
+            <ol class="references"><li id="ref-ssdf">Souppaya, M., Scarfone, K. &amp; Dodson, D. (2022). <cite>Secure Software Development Framework (SSDF), Version 1.1</cite>. NIST SP 800-218. <a href="https://doi.org/10.6028/NIST.SP.800-218">DOI</a></li>
+            <li id="ref-benchmark-java">OWASP Foundation. <cite>OWASP Benchmark</cite>. 評価に使用した版は<a href="https://github.com/OWASP-Benchmark/BenchmarkJava/tree/10dfcc54ad02dcfcb358b0ba4a0fef8c919a6d17">Java 1.2</a>、<a id="ref-benchmark-python" href="https://github.com/OWASP-Benchmark/BenchmarkPython/tree/f1291485808b66e20ddb6b01b10dc71b3df8c8ba">Python 0.1</a>である。</li>
+            <li>Guardrail Labo (2026). <cite>多層ガードレールの測定記録</cite>。12月11日までの採点表、判定条件、出典を<a href="../2026-12-11/report.html#references">保存版の参考文献</a>に収録した。</li>
+            <li>Guardrail Labo (2026). <cite>静的検査の比較、関連ファイル選定、同一入力の再レビュー</cite>。研究記録の版は順に <code>3f80c718</code>、<code>94f37859</code>、<code>1722ed13</code>。DBの12月12日版は <code>48920437381-1</code>。本稿に集計値と条件を掲載し、実装・判定原本・DB本体は非公開で管理する。</li></ol>
+          </section>
+        </div></div></article>
+  </main>
+  <footer class="site-footer"><div class="shell footer-row">
+    <p class="license-note">© 2026 Guardrail Labo · 本文と導入ガイドは <a href="https://creativecommons.org/licenses/by/4.0/deed.ja" rel="license">CC BY 4.0</a> で利用できます。</p>
+    <nav aria-label="資料"><a href="../">過去の公開資料</a><a href="./implementation-guide.md">導入ガイド（Markdown）</a></nav>
+  </div></footer>
+</body>
+</html>

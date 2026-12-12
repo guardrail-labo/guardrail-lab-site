@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta name="robots" content="noindex">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="AIに開発を任せたとき、責任者は何を見て公開を決めるか。身近な例と実際の開発記録から考えます。">
+  <meta property="og:title" content="経営者・非エンジニア向けのやさしい解説｜Guardrail Labo">
+  <meta property="og:description" content="AIに開発を任せたとき、責任者は何を見て公開を決めるか。身近な例と実際の開発記録から考えます。">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://guardrail-labo.github.io/guardrail-lab-site/overview.html">
+  <link rel="canonical" href="https://guardrail-labo.github.io/guardrail-lab-site/overview.html">
+  <title>経営者・非エンジニア向けのやさしい解説｜Guardrail Labo</title>
+  <link rel="stylesheet" href="./assets/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <header class="site-header"><div class="shell header-row"><a class="brand" href="./index.html" aria-label="Guardrail Labo トップ"><span class="brand-mark" aria-hidden="true"></span>Guardrail <span class="brand-lab">Labo</span></a>
+    <nav class="header-nav" aria-label="サイト内ナビゲーション"><a href="index.html">プロジェクト概要</a><a href="findings.html">研究成果</a><a href="report.html">技術レポート</a><a href="overview.html" aria-current="page">やさしい解説</a></nav>
+  </div></header>
+  <aside class="shell" aria-label="保存版" style="padding-block:.65rem">第3版の保存資料　<a href="../index.html#v3">この版の研究の問い</a>　<a href="../../overview.html">最新版を読む</a></aside>
+  <main id="main">
+    <article class="paper reader-story" aria-labelledby="overview-title">
+      <header class="paper-header"><div class="shell story-width">
+        <h1 id="overview-title">「検査に通りました」と聞いたら</h1>
+        <p class="story-intro">AIに開発を任せたとき、責任者は何を見て公開を決めればよいでしょうか。申込フォームの締切を変える場面を例に考えます。</p>
+      </div></header>
+      <div class="shell paper-content reading-content story-width">
+        <section id="layers"><h2 id="layers-title">画面の日付は変わった。受付はどうか。</h2>
+        <p>画面に新しい締切が表示されても、申込みを受け付ける処理に古い日付が残っていれば、お客さんは期限内なのに申し込めません。画面だけを確認した人が「問題ありません」と答えるのも、無理のないことです。</p>
+        <p>そこで、作業を頼む前に「表示と実際の受付をそろえる」と決め、AIが触れられる範囲を設定します。変更後は、決まった規則でコードを調べ、別のAIにも読み直してもらいます。最後に担当者が、どこを調べたかを見て公開を決めます。これがGuardrail Laboの考える5つの安全策です。</p></section>
+        <section id="measurements"><h2 id="measurements-title">同じ資料を読んでも、AIの答えが変わる</h2>
+        <p>研究では、既知の欠陥がある同じコードをAIに2回読ませました。ある例では、1回目は関連ファイルまで読ませて初めて欠陥を指摘できました。ところが2回目には、変更したファイルだけでも同じ欠陥に気づきました。1度うまくいった理由を言い切るのは難しいのです。</p>
+        <p>反対に、別のファイルに安全を確保する処理があり、それを見せると警告が消えた例もあります。担当者にとって大切なのは、警告の数だけでなく、その判断に使った資料までたどれることです。<a href="./report.html#context-repeat">読み直しの実験条件</a> · <a href="./report.html#l4-followup">関連ファイルを加えた実験（6.5節）</a></p></section>
+        <section id="field-use"><h2 id="field-use-title">実際の開発では、どんな役に立ったか</h2>
+        <p>あるプロジェクトでは、機械の検査を通り、AIの判断も記録されていた56件の変更のうち、6件でAIが取り込み前の修正を求めました。実装に関わる5件を後から確かめると、2件は情報の保護に関するもの、3件は処理の動きや変更同士の食い違いでした。</p>
+        <p>人が見直すきっかけを作れた事例です。ただ、指摘が出なかった変更にいくつ問題が残ったかも、実際に何件の事故を防げたかも、この記録では分かりません。<a href="./report.html#l4-case">開発記録の詳しい内訳</a></p></section>
+        <section id="next"><h2 id="next-title">公開前に、一つ聞くなら</h2>
+        <blockquote><p>今回の変更で、まだ確かめていないところはどこですか。</p></blockquote>
+        <p>冒頭の例なら、「画面は確認した。締切当日に申込みを受け付けるかは未確認」と答えが返ってくれば、次に確かめることが決まります。何を根拠に進めるか、残る不確かさを誰が引き受けるか。そこを人が判断できるようにするのが、この取り組みの目的です。</p>
+        <p>この仕組みで担当者の確認時間が減るか、重要な見落としが減るかは、これから実際の開発で測ります。<a href="./report.html#future-work">次に確かめること</a></p></section>
+      </div></article>
+  </main>
+  <footer class="site-footer"><div class="shell footer-row">
+    <p class="license-note">© 2026 Guardrail Labo · 本文と導入ガイドは <a href="https://creativecommons.org/licenses/by/4.0/deed.ja" rel="license">CC BY 4.0</a> で利用できます。</p>
+    <nav aria-label="資料"><a href="../">過去の公開資料</a><a href="./implementation-guide.md">導入ガイド（Markdown）</a></nav>
+  </div></footer>
+</body>
+</html>
