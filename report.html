@@ -4,17 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="5層の設計、静的検査とAIレビューの評価方法・結果・限界を報告します。実在の欠陥での再レビュー、週次の知識更新、次の検証課題を収録。">
-  <meta property="og:title" content="AI駆動開発の多層ガードレール｜Guardrail labo">
+  <meta property="og:title" content="AI駆動開発の多層ガードレール｜Guardrail Labo">
   <meta property="og:description" content="5層の設計、静的検査とAIレビューの評価方法・結果・限界を報告します。実在の欠陥での再レビュー、週次の知識更新、次の検証課題を収録。">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://guardrail-labo.github.io/guardrail-lab-site/report.html">
   <link rel="canonical" href="https://guardrail-labo.github.io/guardrail-lab-site/report.html">
-  <title>AI駆動開発の多層ガードレール｜Guardrail labo</title>
+  <title>AI駆動開発の多層ガードレール｜Guardrail Labo</title>
   <link rel="stylesheet" href="./assets/style.css">
 </head>
 <body>
   <a class="skip-link" href="#main">本文へ移動</a>
-  <header class="site-header"><div class="shell header-row"><a class="brand" href="./index.html" aria-label="Guardrail labo トップ"><span class="brand-mark" aria-hidden="true"></span>Guardrail <span class="brand-lab">labo</span></a>
+  <header class="site-header"><div class="shell header-row"><a class="brand" href="./index.html" aria-label="Guardrail Labo トップ"><span class="brand-mark" aria-hidden="true"></span>Guardrail <span class="brand-lab">Labo</span></a>
     <nav class="header-nav" aria-label="サイト内ナビゲーション"><a href="index.html">プロジェクト概要</a><a href="report.html" aria-current="page">技術レポート</a><a href="overview.html">やさしい解説</a></nav>
   </div></header>
   <main id="main">
@@ -23,7 +23,7 @@
         <p class="paper-series">技術レポート</p>
         <h1 id="paper-title">AI駆動開発の多層ガードレール</h1>
         <p class="paper-deck">静的検査とAIレビューは、どの条件で見逃すか</p>
-        <p class="paper-meta">Guardrail labo　改訂 <time datetime="2026-12-12">2026年12月12日</time></p>
+        <p class="paper-meta">Guardrail Labo　改訂 <time datetime="2026-12-12">2026年12月12日</time></p>
       </div></header>
       <div class="shell paper-layout"><nav class="paper-toc" aria-label="レポートの目次"><strong>目次</strong><ul><li><a href="#abstract">抄録</a></li><li><a href="#introduction">1　研究の問い</a></li><li><a href="#related-work">2　関連研究</a></li><li><a href="#architecture">3　5層の設計</a></li><li><a href="#method">4　知識の更新</a></li><li><a href="#implementation">5　実装範囲</a></li><li><a href="#results">6　実験と結果</a></li><li><a href="#l4-followup">6.5　入力の影響</a></li><li><a href="#l4-realworld">6.6　実在のコード</a></li><li><a href="#context-repeat">6.7　再現性</a></li><li><a href="#graph-selection">6.8　ファイル選定</a></li><li><a href="#limitations">7　考察と運用事例</a></li><li><a href="#future-work">8　今後の課題</a></li><li><a href="#references">参考文献・記録</a></li></ul></nav>
         <div class="paper-content report-body">
@@ -121,13 +121,13 @@
           <section id="references"><h2 id="references-title">参考文献・測定記録</h2>
             <ol class="references"><li id="ref-ssdf">Souppaya, M., Scarfone, K. &amp; Dodson, D. (2022). <cite>Secure Software Development Framework (SSDF), Version 1.1</cite>. NIST SP 800-218. <a href="https://doi.org/10.6028/NIST.SP.800-218">DOI</a></li>
             <li id="ref-benchmark-java">OWASP Foundation. <cite>OWASP Benchmark</cite>. 評価に使用した版は<a href="https://github.com/OWASP-Benchmark/BenchmarkJava/tree/10dfcc54ad02dcfcb358b0ba4a0fef8c919a6d17">Java 1.2</a>、<a id="ref-benchmark-python" href="https://github.com/OWASP-Benchmark/BenchmarkPython/tree/f1291485808b66e20ddb6b01b10dc71b3df8c8ba">Python 0.1</a>である。</li>
-            <li>Guardrail labo (2026). <cite>多層ガードレールの測定記録</cite>。12月11日までの採点表、判定条件、出典を<a href="./versions/2026-12-11/report.html#references">保存版の参考文献</a>に収録した。</li>
-            <li>Guardrail labo (2026). <cite>静的検査の比較、関連ファイル選定、同一入力の再レビュー</cite>。研究記録の版は順に <code>3f80c718</code>、<code>94f37859</code>、<code>1722ed13</code>。DBの12月12日版は <code>48920437381-1</code>。本稿に集計値と条件を掲載し、実装・判定原本・DB本体は非公開で管理する。</li></ol>
+            <li>Guardrail Labo (2026). <cite>多層ガードレールの測定記録</cite>。12月11日までの採点表、判定条件、出典を<a href="./versions/2026-12-11/report.html#references">保存版の参考文献</a>に収録した。</li>
+            <li>Guardrail Labo (2026). <cite>静的検査の比較、関連ファイル選定、同一入力の再レビュー</cite>。研究記録の版は順に <code>3f80c718</code>、<code>94f37859</code>、<code>1722ed13</code>。DBの12月12日版は <code>48920437381-1</code>。本稿に集計値と条件を掲載し、実装・判定原本・DB本体は非公開で管理する。</li></ol>
           </section>
         </div></div></article>
   </main>
   <footer class="site-footer"><div class="shell footer-row">
-    <p class="license-note">© 2026 Guardrail labo · 本文と導入ガイドは <a href="https://creativecommons.org/licenses/by/4.0/deed.ja" rel="license">CC BY 4.0</a> で利用できます。</p>
+    <p class="license-note">© 2026 Guardrail Labo · 本文と導入ガイドは <a href="https://creativecommons.org/licenses/by/4.0/deed.ja" rel="license">CC BY 4.0</a> で利用できます。</p>
     <nav aria-label="資料"><a href="./versions/">過去の公開資料</a><a href="./implementation-guide.md">導入ガイド（Markdown）</a></nav>
   </div></footer>
 </body>
