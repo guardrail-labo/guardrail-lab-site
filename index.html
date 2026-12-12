@@ -3,161 +3,65 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Guardrail Labは、AI駆動開発の安全性を調べる研究プロジェクトです。ガードレールの設計方針、検証したこと、実際の開発での結果を公開しています。">
+  <meta name="description" content="AIが書いたコードを、どう確かめてから取り込むか。開発方針から人の承認までの5層と、公開テストや開発現場での検証を紹介します。">
+  <meta property="og:title" content="AI駆動開発のガードレール｜Guardrail labo">
+  <meta property="og:description" content="AIが書いたコードを、どう確かめてから取り込むか。開発方針から人の承認までの5層と、公開テストや開発現場での検証を紹介します。">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="AI駆動開発のガードレール｜Guardrail Lab">
-  <meta property="og:description" content="AIが書いたコードを、どう確かめてから取り込むか。ガードレールの設計方針と、試したことや結果を紹介します。">
   <meta property="og:url" content="https://guardrail-labo.github.io/guardrail-lab-site/">
-  <meta name="theme-color" content="#ecf8f5">
-  <title>AI駆動開発のガードレール｜Guardrail Lab</title>
+  <link rel="canonical" href="https://guardrail-labo.github.io/guardrail-lab-site/">
+  <title>AI駆動開発のガードレール｜Guardrail labo</title>
   <link rel="stylesheet" href="./assets/style.css">
-  <link rel="alternate" type="text/markdown" href="./implementation-guide.md" title="AI向け導入ガイド">
 </head>
 <body>
   <a class="skip-link" href="#main">本文へ移動</a>
-  <header class="site-header">
-    <div class="shell header-row">
-      <a class="brand" href="./index.html" aria-label="Guardrail Lab トップ"><span class="brand-mark" aria-hidden="true"></span>Guardrail<span class="brand-lab">Lab</span></a>
-      <nav class="primary-nav" aria-label="メインナビゲーション">
-        <a href="#layers">5つの安全策</a>
-        <a href="#research">検証の過程と結果</a>
-        <a href="#try">導入ガイド</a>
-      </nav>
-    </div>
-  </header>
-
+  <header class="site-header"><div class="shell header-row"><a class="brand" href="./index.html" aria-label="Guardrail labo トップ"><span class="brand-mark" aria-hidden="true"></span>Guardrail <span class="brand-lab">labo</span></a>
+    <nav class="header-nav" aria-label="サイト内ナビゲーション"><a href="index.html" aria-current="page">プロジェクト概要</a><a href="report.html">技術レポート</a><a href="overview.html">やさしい解説</a></nav>
+  </div></header>
   <main id="main">
-    <section class="hero" id="top" aria-labelledby="hero-title">
-      <div class="shell hero-content" id="why">
-        <h1 id="hero-title">AI駆動開発のガードレール</h1>
-        <p class="hero-description" id="why-title">AIが書いたコードを、どう確かめてから取り込むか。Guardrail Labは、開発チームがその判断をするためのオープンな研究プロジェクトです。ルールで調べる検査を作り、AIが何を補えるか、どこまで調べると判断が変わるかを試してきました。</p>
-        <p class="hero-link hero-resources">
-          <a href="./overview.html">やさしい解説を読む <span aria-hidden="true">→</span></a>
-          <a href="./report.html">技術レポート</a>
-        </p>
+    <section class="hero" id="top">
+      <div class="shell project-opening">
+        <div id="why">
+          <h1 id="hero-title">AIが書いたコードを、<br>どう確かめるか。</h1>
+          <p class="hero-description" id="why-title">Guardrail laboは、AIを使った開発で、どこまで機械に任せ、何を人が確かめるかを研究しています。検査の仕組みと実験結果を公開し、見逃しや誤検知も記録します。</p>
+          <div class="reader-links"><a href="./overview.html">開発を任せる方へ <span>やさしい解説 →</span></a><a href="./report.html">仕組みと数字を知りたい方へ <span>技術レポート →</span></a></div>
+        </div>
+        <section class="layer-figure" id="layers" aria-labelledby="layers-title">
+          <h2 id="layers-title">開発を支える5つの層</h2>
+          <ol class="layer-list">
+            <li class="layer-item"><span class="layer-id">L1</span><div class="layer-copy"><h3>開発方針</h3><p>AIに任せる作業と完了の条件を決める。</p></div></li>
+            <li class="layer-item"><span class="layer-id">L2</span><div class="layer-copy"><h3>実行制御</h3><p>ファイルやコマンドの権限を制限する。</p></div></li>
+            <li class="layer-item"><span class="layer-id">L3</span><div class="layer-copy"><h3>静的検査</h3><p>コードを実行せず、既知の問題を探す。</p></div></li>
+            <li class="layer-item"><span class="layer-id">L4</span><div class="layer-copy"><h3>AIレビュー</h3><p>変更内容を読み、気になる点と根拠を示す。</p></div></li>
+            <li class="layer-item"><span class="layer-id">L5</span><div class="layer-copy"><h3>人の承認</h3><p>指摘と未検査の範囲を確認して取り込みを決める。</p></div></li>
+          </ol>
+        </section>
       </div>
     </section>
 
-    <section class="section section-layers" id="layers" aria-labelledby="layers-title">
-      <div class="shell">
-        <div class="section-heading split">
-          <h2 id="layers-title">開発を支える5つの安全策</h2>
-          <p>作業の前にルールと権限を決め、作業の後に機械とAIで調べます。変更を取り込む前に、人が結果を確認します。</p>
-        </div>
-        <ol class="layer-list">
-          <li class="layer-item">
-            <span class="layer-id">L1</span>
-            <div class="layer-copy"><h3>開発方針</h3><p>AIが守るルールと、作業を終える条件を <code>AGENTS.md</code> や <code>CLAUDE.md</code> などに書きます。</p></div>
-          </li>
-          <li class="layer-item">
-            <span class="layer-id">L2</span>
-            <div class="layer-copy"><h3>実行制御</h3><p>AIが触れられるファイルや、実行できる操作を権限設定で制限します。</p></div>
-          </li>
-          <li class="layer-item">
-            <span class="layer-id">L3</span>
-            <div class="layer-copy"><h3>静的検査</h3><p>コードを実行せず、決めたルールで問題を探します。何を調べられたかも記録します。</p></div>
-          </li>
-          <li class="layer-item">
-            <span class="layer-id">L4</span>
-            <div class="layer-copy"><h3>AIレビュー</h3><p>変更したコードや関連ファイル、仕様を読み、人が確認する点を理由とともに示します。</p></div>
-          </li>
-          <li class="layer-item">
-            <span class="layer-id">L5</span>
-            <div class="layer-copy"><h3>人の承認</h3><p>指摘と未検査の範囲を人が確認し、承認してから変更を取り込みます。例外を認めた場合も理由を残します。</p></div>
-          </li>
-        </ol>
+    <section class="section" id="research"><div class="shell">
+      <div class="section-heading" id="status"><h2 id="research-title">検証を重ねて分かったこと</h2></div>
+      <div class="evidence-list">
+        <article id="evaluation"><h3 id="evaluation-title">公開テストと実際の欠陥で、何を確かめたか</h3><div><p>公開テストでは、静的検査が弱点のある550件中529件を検出し、弱点のない631件中61件を誤って指摘しました。別の実験では、過去に修正された欠陥147件をAIがレビューしました。公表された欠陥を指摘できたのは、変更ファイルだけで49件、関連ファイルも加えて51件でした。</p><a href="./report.html#l4-realworld">対象を変えて測った結果</a></div></article>
+        <article><h3 id="context-selection-title">AIは何を読み、何を読めなかったか</h3><div><p>関連ファイルを人が選ぶと指摘が増えた実験がある一方、自動で選ぶと肝心の呼び出し先を外すことがありました。同じ入力でも、読み直すと先ほどの指摘が消える例があります。</p><a href="./report.html#context-repeat">同じコードを2回読ませた追試</a></div></article>
+        <article><h3 id="case-title">現場で数えたのは、修正を求めた変更の数</h3><div><p>ある開発プロジェクトで、同じ版のコードについて静的検査の合格とAIの判断がそろった56件を調べました。AIが修正を求めた変更は6件。セキュリティに関する指摘のほか、動作の不整合も含みます。</p><a href="./report.html#l4-case">開発記録から確かめたこと</a></div></article>
       </div>
-    </section>
+    </div></section>
 
-    <section class="section section-research" id="research" aria-labelledby="research-title">
-      <div class="shell">
-        <div class="section-heading" id="status">
-          <h2 id="research-title">検証の過程と結果</h2>
-          <p>最初に、正解が分かっている問題を用意して静的検査を測りました。その上で、AIが追加で指摘できるかを試し、実際の開発でどう使われたかも確認しました。検査が読むファイルの範囲については、別の実験で調べました。</p>
-        </div>
-        <div class="paper-content">
-          <section id="evaluation" aria-labelledby="evaluation-title">
-            <h3 id="evaluation-title">静的検査でどこまで見つけられるか</h3>
-            <p>まず、決めたルールでコードを調べるL3を作りました。検査器の改善に使う問題と、結果を確かめる問題を分け、検査器の版を固定してから確認用の1,181件で測りました。正解が分かっているので、見つけられた数と、問題がないのに指摘した数の両方を数えられます。</p>
-            <p>対象の弱点がある550件中529件を検出しました（96.18%）。弱点がない631件中61件にも指摘が出ました（誤検知率9.67%）。この結果は、選んだ公開テストで、定めた弱点を見つけられた割合です。<a href="./report.html#results">評価に使ったデータと採点方法</a></p>
-          </section>
+    <section class="section" id="foundation"><div class="shell editorial-split" id="ci">
+      <div class="section-heading"><h2 id="foundation-title">いま動いている仕組み</h2></div>
+      <div class="prose"><p>静的検査には、開発チームの自動検査に組み込む方式と、GitHubから変更を読み取る方式があります。AIレビューは単独で検証しており、共通の自動検査に接続する作業が残っています。<a href="./mode-comparison.html">2つの方式の比較</a></p>
+      <p>脆弱性の公開情報を毎週確認し、訂正や撤回もデータベースに反映します。12月12日の初回更新では25の情報源すべてを確認しました。新しい報告を検査ルールに反映するときには、見逃しと誤検知を改めて測る必要があります。<a href="./report.html#method">収集元と更新の仕組み</a></p></div>
+    </div></section>
 
-          <section aria-labelledby="first-l4-title">
-            <h3 id="first-l4-title">AIは静的検査の見逃しを補えるか</h3>
-            <p>次に、確認用の公開テストから選んだ200件を、Claudeに1ファイルずつ読ませました。渡したのは言語とコードで、仕様や静的検査の結果は渡していません。同じ200件をL3でも調べると、対象の弱点をL3が見逃した3件を、L4はすべて指摘しました。</p>
-            <p>APIを使った1回の試行で、1件は回答が途中で切れ、採点できませんでした。公開テストなので、AIが学習時に同じコードを見ていた可能性もあります。<a href="./report.html#l4-measurement">初回の測定条件と結果</a></p>
-          </section>
-
-          <section aria-labelledby="case-title">
-            <h3 id="case-title">実際の開発で、どんな修正を求めたか</h3>
-            <p>別の開発プロジェクトでは、2026年12月7日時点の変更の取り込み申請（PR）70件を調べました。L3が動いた65件のうち、3件が少なくとも一度、不合格になりました。内訳はダミーの認証情報を検出した検証用の申請、品質診断の失敗、検査環境の準備の失敗が各1件でした。</p>
-            <p>同じ版のコードでL3に合格し、L4の結果も確認できた56件のうち、6件でL4が修正を求めました。実装に関わる5件をコードと変更履歴で照合したところ、2件はセキュリティやプライバシー上の問題で、3件は動作や関連する変更の整合性に関する指摘でした。当時のL3に、これらを直接確認する項目は見つかりませんでした。<a href="./report.html#l4-case">記録の集計方法と内訳</a></p>
-          </section>
-
-          <section aria-labelledby="mode-study-title">
-            <h3 id="mode-study-title">全体を読むか、変更したファイルだけを読むか</h3>
-            <p>次に、架空のアプリ6つで、変更が提出されたときの自動検査を想定して全体を読む方法と、外部ツールがGitHubから変更ファイルだけを読む方法を試しました。GitHubの応答を実験環境で再現し、どちらも同じL3で検査しました。</p>
-            <p>全体を調べたときは101ファイルで7件、変更ファイルだけを調べたときは12ファイルで3件の指摘が出ました。増えた4件は変更していないファイルにあり、両方式で調べるファイルをそろえると、6つすべてで指摘は同じでした。何を調べ、どこに指摘が出たかを、ファイルの関係と合わせて図にしています。<a href="./mode-comparison.html">検査方式とSecurity Graphの比較</a></p>
-          </section>
-
-          <section aria-labelledby="l4-result-title">
-            <h3 id="l4-result-title">AIに何を渡すと、判断が変わるか</h3>
-            <p>初回測定で残った疑問の一つは、AIが公開問題の名前やコメントを手がかりにしていたかです。そこで公開テスト1,181件を、元の文面と、コメントや名前を置き換えた2通りで読み直しました。Claude Codeを使った計3,543回のレビューで、弱点がある550件のうち、指摘は順に549件、547件、549件でした。処理の流れは共通なので、コードの構造を覚えていた可能性は残ります。</p>
-            <p>もう一つの疑問は、変更した箇所の外にある情報がどれくらい役立つかです。架空の変更48件を作り、同じ変更で渡す情報を変えました。問題がある版24件を各3回レビューすると、対象の弱点の指摘は、変更ファイルだけで72回中27回、関連ファイルも渡すと70回、仕様も渡すと72回でした。</p>
-            <p>L3の結果やSecurity Graphを加えた条件でも72回でした。仕様を渡した段階ですべて指摘できていたため、この実験では、それらを加えた効果を個別に測れませんでした。<a href="./report.html#l4-followup">6.5節で実験の過程と全結果を読む</a></p>
-          </section>
-
-          <section aria-labelledby="realworld-title">
-            <h3 id="realworld-title">実在の新しい脆弱性と、AIが書いたコードではどうか</h3>
-            <p>AIが学習した後に公開された、実在のPythonプロジェクトの脆弱性147件で試すと、AIレビューが公開された欠陥を指摘できたのは修正前のコードで49件、関連ファイルも渡して51件でした。ファイルの場所を悪用する欠陥は19件中12件を見つけましたが、処理を重くさせて止めるような欠陥はほとんど見つけられませんでした。公開テストでの結果ほどには見つけられないことが分かりました。</p>
-            <p>また、3つのAIに24の機能を作らせた648件では、脆弱なコードは14件でした。弱点を具体的に書いた指示を渡すと0件になりました。14件のうち13件は、静的検査かAIレビューのどちらかが指摘しました。<a href="./report.html#l4-realworld">6.6節で2つの実験の結果を読む</a></p>
-          </section>
-
-          <section aria-labelledby="context-selection-title">
-            <h3 id="context-selection-title">AIに追加で渡すファイルをどう選ぶか</h3>
-            <p>公開12プロジェクトの履歴から、以前一緒に変わったファイルを候補にする方法を調べました。同時変更を当てる試験では名前や場所だけより多く拾えましたが、変更されていない参照先を探す試験では差が小さくなりました。 <a href="./context-selection.html">関連ファイルの選定実験を読む</a></p>
-          </section>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section-foundation" id="foundation" aria-labelledby="foundation-title">
-      <div class="shell">
-        <div class="section-heading" id="ci">
-          <h2 id="foundation-title">実装したことと、これから試すこと</h2>
-        </div>
-        <div class="paper-content">
-          <p>静的検査を共通コマンドから実行し、指摘、検査した範囲、未検査の理由を記録するところまで実装しました。実際の開発で自動検査が動いた事例は、そのプロジェクトのGitHub Actions設定によるものです。Guardrail Labの共通コマンドを使う設定例は手元で試した段階で、共通の自動検査にL4をつなぐ作業はこれからです。</p>
-          <p>検査を更新するため、公開情報の出典を台帳にまとめ、初回のデータベースに20,047件の原票を収めました。同じ脆弱性について複数の記録が含まれます。公開情報の収集、整理、テストの準備、採点などを8つの役割に分け、更新前後の結果を人が確認する方針です。<a href="./report.html#method">情報源と検査の更新方法</a></p>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section-onboarding" id="try" aria-labelledby="try-title">
-      <div class="shell">
-        <div class="section-heading split">
-          <h2 id="try-title">導入ガイド</h2>
-          <p>ガイドをAIに渡し、使っている言語やチームの承認ルールを伝えると、最初のリポジトリに合わせた設定案を作れます。</p>
-        </div>
-        <p class="guide-link"><a href="./implementation-guide.md" download>導入ガイドをダウンロード（Markdown）</a></p>
-        <aside class="onboarding-notice" aria-labelledby="onboarding-notice-title">
-          <h3 id="onboarding-notice-title">利用上の注意</h3>
-          <p>研究段階の試作です。調べられる言語や弱点には限りがあり、新しい脆弱性に合わせて検査を自動更新する仕組みはまだ動いていません。既存の検査を併用し、結果と未検査の範囲を人が確認してください。</p>
-        </aside>
-      </div>
-    </section>
+    <section class="section" id="try"><div class="shell editorial-split">
+      <div class="section-heading"><h2 id="try-title">自分のチームで試すには</h2></div>
+      <div class="prose"><p>導入ガイドをAIに渡し、使っている言語と、人の承認が必要な作業を伝えると、開発ルールや検査設定の案を作れます。</p>
+      <p>検査できる言語や弱点の種類には限りがあります。設定案はチームで見直し、既存の検査と併用しながら、何を調べられたかを確認してください。</p><a href="./implementation-guide.md" download>導入ガイドをダウンロード（Markdown）</a></div>
+    </div></section>
   </main>
-
-  <footer class="site-footer">
-    <div class="shell footer-row">
-      <a class="brand" href="#top" aria-label="Guardrail Lab ページの先頭へ"><span class="brand-mark" aria-hidden="true"></span>Guardrail<span class="brand-lab">Lab</span></a>
-      <nav aria-label="関連資料">
-        <a href="./overview.html">やさしい解説</a>
-        <a href="./report.html">技術レポート</a>
-        <a href="./mode-comparison.html">検査方式の比較</a>
-      </nav>
-    </div>
-    <div class="shell"><p class="license-note">本文と導入ガイドは <a href="https://creativecommons.org/licenses/by/4.0/deed.ja" rel="license">CC BY 4.0</a> で利用できます。© 2026 Guardrail Lab</p></div>
-  </footer>
+  <footer class="site-footer"><div class="shell footer-row">
+    <p class="license-note">© 2026 Guardrail labo · 本文と導入ガイドは <a href="https://creativecommons.org/licenses/by/4.0/deed.ja" rel="license">CC BY 4.0</a> で利用できます。</p>
+    <nav aria-label="資料"><a href="./versions/">過去の公開資料</a><a href="./implementation-guide.md">導入ガイド（Markdown）</a></nav>
+  </div></footer>
 </body>
 </html>
