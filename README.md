@@ -2,7 +2,23 @@
 
 AIが書いたコードを、どう確かめてから取り込むか。Guardrail laboは、開発チームがAIにどこまで任せ、何を人が確かめるかを研究しています。実験の手順と結果を公開しています。
 
-[公開サイト](https://guardrail-labo.github.io/guardrail-lab-site/) · [やさしい解説](https://guardrail-labo.github.io/guardrail-lab-site/overview.html) · [技術レポート](https://guardrail-labo.github.io/guardrail-lab-site/report.html) · [導入ガイド（Markdown）](https://guardrail-labo.github.io/guardrail-lab-site/implementation-guide.md)
+## プロジェクトの全体方針
+
+Guardrail laboでは、研究の記録、成果報告、メディア記事を次の3か所で管理します。ChatGPT・Claude・Museで作業を始めるときは、この節で目的を確かめ、作業先のREADMEで手順を確認してください。役割や読者が変わったときは、この節を更新します。
+
+| リポジトリ | 役割 |
+| --- | --- |
+| ① [guardrail-labo](https://github.com/guardrail-labo/guardrail-labo)（非公開） | L1〜L5のガードレールを設計・実装し、実験で確かめる。研究の問い、条件、測定結果、未解決の点と次の検証を記録する。 |
+| ② [guardrail-lab-site](https://github.com/guardrail-labo/guardrail-lab-site)（ここ） | ①の成果を公開する。何を試し、どこまで確かめられたかを、読者に合わせて伝える。 |
+| ③ [guardrail-labo-media](https://github.com/guardrail-labo/guardrail-labo-media) | 研究で生まれた一つの問いを1本の記事で扱う。前半は非エンジニアが読める具体的な話、後半はエンジニアが方法と根拠を追える技術編とする。記事を通じて企業からの相談や問い合わせにつなげる。 |
+
+**②の成果報告は、読者に合わせて3ページに書き分けます。**
+
+- [プロジェクト概要](https://guardrail-labo.github.io/guardrail-lab-site/)は、初めて訪れた人が、取り組みの目的・5層の仕組み・いま分かっていることを見渡せるページです。
+- [技術レポート](https://guardrail-labo.github.io/guardrail-lab-site/report.html)は、エンジニア向けに研究の問い、方法、結果、限界を論文形式で示します。専門用語や数値は、読んだ人が自分の言葉で説明できるように書きます。
+- [やさしい解説](https://guardrail-labo.github.io/guardrail-lab-site/overview.html)は、経営者や非エンジニアが、身近な場面から取り組み全体の意味をつかめる読み物です。
+
+**成果を伝えるときは、判断の根拠も伝えます。** 数値には対象・分母・測定条件を添えます。見逃し、誤検知、未採点の例や、期待した効果が出なかった条件も記録し、次に何を確かめるかを示します。原本を読めない場合は、②で公開済みの結果を根拠にします。③で研究結果を扱うときは、読者が確かめられる②の該当箇所にリンクします。実プロジェクトの事例は、顧客や個別機能を特定できない形で紹介します。
 
 ## 何を調べているか
 
