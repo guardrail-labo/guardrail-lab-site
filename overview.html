@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="AIに開発を任せたとき、責任者は何を見て公開を決めるか。身近な例と実際の開発記録から考えます。">
-  <meta property="og:title" content="経営者・非エンジニア向けのやさしい解説｜Guardrail Labo">
-  <meta property="og:description" content="AIに開発を任せたとき、責任者は何を見て公開を決めるか。身近な例と実際の開発記録から考えます。">
+  <meta name="description" content="検査に合格したコードに、なぜAIが修正を求めたのか。実際の開発記録と実験結果から、変更を承認する前にチームで確認したいことを解説します。">
+  <meta property="og:title" content="AIが書いたコードを承認する前に｜Guardrail Labo">
+  <meta property="og:description" content="検査に合格したコードに、なぜAIが修正を求めたのか。実際の開発記録と実験結果から、変更を承認する前にチームで確認したいことを解説します。">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://guardrail-labo.github.io/guardrail-lab-site/overview.html">
   <link rel="canonical" href="https://guardrail-labo.github.io/guardrail-lab-site/overview.html">
-  <title>経営者・非エンジニア向けのやさしい解説｜Guardrail Labo</title>
+  <title>AIが書いたコードを承認する前に｜Guardrail Labo</title>
   <link rel="stylesheet" href="./assets/style.css">
 </head>
 <body>
@@ -19,29 +19,183 @@
   </div></header>
   <main id="main">
     <article class="paper reader-story" aria-labelledby="overview-title">
-      <header class="paper-header"><div class="shell story-width">
-        <h1 id="overview-title">「検査に通りました」と聞いたら</h1>
-        <p class="story-intro">AIに開発を任せたとき、責任者は何を見て公開を決めればよいでしょうか。申込フォームの締切を変える場面を例に考えます。</p>
-      </div></header>
-      <div class="shell paper-content reading-content story-width">
-        <section id="layers"><h2 id="layers-title">画面の日付は変わった。受付はどうか。</h2>
-        <p>画面に新しい締切が表示されても、申込みを受け付ける処理に古い日付が残っていれば、お客さんは期限内なのに申し込めません。画面だけを確認した人が「問題ありません」と答えるのも、無理のないことです。</p>
-        <p>そこで、作業を頼む前に「表示と実際の受付をそろえる」と決め、AIが触れられる範囲を設定します。変更後は、決まった規則でコードを調べ、別のAIにも読み直してもらいます。最後に担当者が、どこを調べたかを見て公開を決めます。これがGuardrail Laboの考える5つの安全策です。</p></section>
-        <section id="measurements"><h2 id="measurements-title">同じ資料を読んでも、AIの答えが変わる</h2>
-        <p>研究では、既知の欠陥がある同じコードをAIに2回読ませました。ある例では、1回目は関連ファイルまで読ませて初めて欠陥を指摘できました。ところが2回目には、変更したファイルだけでも同じ欠陥に気づきました。1度うまくいった理由を言い切るのは難しいのです。</p>
-        <p>反対に、別のファイルに安全を確保する処理があり、それを見せると警告が消えた例もあります。担当者にとって大切なのは、警告の数だけでなく、その判断に使った資料までたどれることです。<a href="./report.html#context-repeat">読み直しの実験条件</a> · <a href="./report.html#l4-followup">関連ファイルを加えた実験（6.5節）</a></p></section>
-        <section id="field-use"><h2 id="field-use-title">実際の開発では、どんな役に立ったか</h2>
-        <p>あるプロジェクトでは、機械の検査を通り、AIの判断も記録されていた56件の変更のうち、6件でAIが取り込み前の修正を求めました。実装に関わる5件を後から確かめると、2件は情報の保護に関するもの、3件は処理の動きや変更同士の食い違いでした。</p>
-        <p>人が見直すきっかけを作れた事例です。ただ、指摘が出なかった変更にいくつ問題が残ったかも、実際に何件の事故を防げたかも、この記録では分かりません。<a href="./report.html#l4-case">開発記録の詳しい内訳</a></p></section>
-        <section id="next"><h2 id="next-title">公開前に、一つ聞くなら</h2>
-        <blockquote><p>今回の変更で、まだ確かめていないところはどこですか。</p></blockquote>
-        <p>冒頭の例なら、「画面は確認した。締切当日に申込みを受け付けるかは未確認」と答えが返ってくれば、次に確かめることが決まります。何を根拠に進めるか、残る不確かさを誰が引き受けるか。そこを人が判断できるようにするのが、この取り組みの目的です。</p>
-        <p>この仕組みで担当者の確認時間が減るか、重要な見落としが減るかは、これから実際の開発で測ります。<a href="./report.html#future-work">次に確かめること</a></p></section>
-      </div></article>
+      <header class="paper-header">
+        <div class="shell">
+          <p class="paper-series">非エンジニア向け　<a href="./versions/#v4">第4版</a></p>
+          <h1 id="overview-title">AIが書いたコードを<wbr>承認する前に</h1>
+          <p class="story-intro">ある開発チームで、自動検査に合格したコードの変更56件を調べました。そのうち6件で、同じコードを読んだAIが修正を求めていました。</p>
+          <p class="story-intro">合格という結果だけでは、何を見落としたかは分かりません。変更を承認する前に、開発チームが何を調べ、どこをまだ確認できていないかを聞いてみてください。</p>
+        </div>
+      </header>
+
+      <div class="shell paper-layout">
+        <nav class="paper-toc" aria-label="やさしい解説の目次">
+          <strong>目次</strong>
+          <ul>
+            <li><a href="#field-use">AIが修正を求めた理由</a></li>
+            <li><a href="#layers">人とAIの役割</a></li>
+            <li><a href="#instructions">AIへの頼み方</a></li>
+            <li><a href="#static-check">見逃しと誤った警告</a></li>
+            <li><a href="#scope">検査した範囲</a></li>
+            <li><a href="#related-files">AIに渡す資料</a></li>
+            <li><a href="#file-choice">資料の選び方</a></li>
+            <li><a href="#measurements">読み直すと変わる答え</a></li>
+            <li><a href="#independence">複数のAIの判断</a></li>
+            <li><a href="#next">承認前の確認事項</a></li>
+          </ul>
+        </nav>
+
+        <div class="paper-content story-width">
+          <section id="field-use" aria-labelledby="field-use-title">
+            <h2 id="field-use-title">AIは、検査項目にない問題を指摘した</h2>
+            <p>このチームでは、変更を取り入れる前に二つの方法でコードを確認していました。</p>
+            <ul>
+              <li><strong>静的検査</strong>では、プログラムを動かさずに、あらかじめ決めたルールに沿ってコードを調べます。</li>
+              <li><strong>AIレビュー</strong>では、AIがコードを読み、どこに問題がありそうか、理由とともに指摘します。</li>
+            </ul>
+            <p>変更の申請は全部で70件ありました。変更前と変更後のコードが混ざらないよう、静的検査に合格した時点のコードをAIも読んだと確認できる56件に絞りました。</p>
+            <p>AIが修正を求めた6件のうち、1件は検査を試すための申請でした。残る5件のうち、2件は情報の保護やプライバシーに関する指摘です。ほかの3件では、処理が意図どおりに動くか、関連する変更を一緒に取り入れても矛盾が生じないかが問題になりました。</p>
+            <p>当時の静的検査には、この5件の問題を直接調べる項目が見当たりませんでした。AIの指摘は見直しのきっかけになりましたが、事故を何件防げたかまでは分かりません。</p>
+            <p class="paper-note"><a href="./report.html#l4-case">技術レポート 7.1　開発記録の調べ方と修正依頼の内訳</a></p>
+          </section>
+
+          <section id="layers" aria-labelledby="layers-title">
+            <h2 id="layers-title">AIに任せる範囲は、作業を頼む前に決める</h2>
+            <p>Guardrail Laboでは、AIに仕事を頼んでから、人が変更を承認するまでの手順を5つに分けて研究しています。</p>
+            <ol>
+              <li>人が、AIに頼む仕事と守ってほしいことを書きます。</li>
+              <li>AIが使える機能や、変更できるファイルを制限します。</li>
+              <li>静的検査で、すでに知られている問題を探します。</li>
+              <li>AIレビューで、依頼した内容と実際のコードを照らし合わせます。</li>
+              <li>人が指摘の根拠と未確認の部分を見て、変更を取り入れるか決めます。</li>
+            </ol>
+            <p>現在の検査ツールは、静的検査でどのファイルを調べ、どれを調べられなかったかを記録します。冒頭のチームは独自の設定でAIレビューも使っていました。私たちのツールで静的検査に続いてAIレビューも自動で行えるようにするのは、これからです。</p>
+            <details class="source-details">
+              <summary>新しく見つかった問題も、すぐに検査できる？</summary>
+              <p>新しい問題の報告を集めても、すぐに自動検査で見つけられるわけではありません。まず、どんなコードに警告を出すかを決めます。そのうえで、問題を見逃さないか、問題のないコードに誤って警告を出さないかを試します。</p>
+              <p>25の情報源を毎週確認する仕組みは動いています。情報の収集から検査ルールの見直しまでを8つの役割に分けてAIに任せる計画は、まだ実現していません。</p>
+              <p class="paper-note"><a href="./report.html#method">技術レポート 4　情報の更新と検査ルールの見直し</a></p>
+            </details>
+            <p class="paper-note"><a href="./report.html#architecture">技術レポート 3　5つの役割</a> · <a href="./report.html#implementation">5　現在できること</a></p>
+          </section>
+
+          <section id="instructions">
+            <h2>避けたい問題を先に伝えると、どう変わったか</h2>
+            <p><strong>今回の実験では、避けたい問題を具体的に伝えたときに、その問題を含むコードが最も少なくなりました。</strong></p>
+            <p>24の課題を3種類のAIに渡し、各課題のコードを3回ずつ書かせました。頼み方ごとに216件のコードができました。同じ種類のAIを2つ用意して採点を任せ、両方が「指定した問題がある」と判断した件数を比べました。</p>
+            <ul>
+              <li>追加の指示を出さなかった場合は、216件中<strong>9件</strong>。</li>
+              <li>短い共通ルールを伝えた場合は、216件中<strong>5件</strong>。</li>
+              <li>避けたい問題を具体的に書いた場合は、216件中<strong>0件</strong>。</li>
+            </ul>
+            <p>2つのAIの採点は648件すべてで一致しました。問題が見つかった14件は、エラーが起きたときに表示する情報と、ログイン状態を保つ設定に関する2つの課題に集中しています。別の仕事でも同じ効果があるかは、まだ分かりません。</p>
+            <p class="paper-note"><a href="./report.html#generation">技術レポート 6.6　頼み方を変えてAIにコードを書かせた実験</a></p>
+          </section>
+
+          <section id="static-check">
+            <h2>検査を増やすと、誤った警告も増えた</h2>
+            <p>検査には、問題があるのに見逃す場合と、問題がないのに警告を出す場合があります。後者を「誤検知」と呼びます。</p>
+            <p>静的検査の性能を試すために、公開の問題集から1,181件を選びました。調べたい弱点がコードにあるかどうかは、問題ごとに正解が分かっています。</p>
+            <ul>
+              <li>調べたい弱点がある550件のうち、独自の静的検査は529件を見つけ、<strong>21件を見逃しました。</strong></li>
+              <li>その弱点がない631件のうち、<strong>61件に誤って警告を出しました。</strong></li>
+            </ul>
+            <h3>静的検査をもう一つ加えると？</h3>
+            <p>別に用意した114件の課題で、独自の静的検査に「Semgrep」という検査ツールを加えました。弱点のある68件のうち、どちらかのツールが見つけたのは44件です。独自の検査だけのときより8件増えましたが、24件はどちらも見逃しました。一方、弱点のない46件への誤った警告も2件から5件に増えました。</p>
+            <p>検査を増やすときは、新たに見つかった問題がどれだけ重要か、警告の確認にどれだけ時間がかかるかを一緒に見てください。</p>
+            <h3>AIに読み直してもらうと？</h3>
+            <p>最初の公開問題から選んだ200件では、静的検査が見逃した3件を、AIがすべて指摘しました。ただし、AIの回答が途中で切れて採点できなかった問題も1件ありました。採点用の正解は渡していませんが、AIが以前にこの公開問題を学習した可能性はあります。</p>
+            <p class="paper-note"><a href="./report.html#static-results">技術レポート 6.2　見逃しと誤検知</a> · <a href="./report.html#scanner-comparison">6.3　検査ツールの比較</a> · <a href="./report.html#l4-measurement">6.4　AIの結果</a></p>
+          </section>
+
+          <section id="scope">
+            <h2>指摘が少ないときは、調べた範囲を確かめる</h2>
+            <p>同じ静的検査でも、調べるファイルを絞ると指摘は減りました。実験用のソフトウェア6本で、今回変更した12ファイルを調べると、指摘は計3件でした。全101ファイルを調べると、計7件でした。</p>
+            <p>増えた4件はすべて、今回は変更しなかったファイルにありました。「今回の変更を確認した」と聞いたら、以前から使っている部分も検査したかを尋ねてみてください。</p>
+            <p class="paper-note"><a href="./report.html#mode-comparison">技術レポート 7.2　変更した部分と全体を調べた場合の違い</a></p>
+          </section>
+
+          <section id="related-files">
+            <h2>関連するコードを見せると、AIの見逃しは減る？</h2>
+            <p><strong>自分たちで作った課題では大きく減りました。実際のソフトウェアでは、新たに見つけた問題も、逆に見落とした問題もありました。</strong></p>
+            <h3>実験用に作った24の課題</h3>
+            <p>一つの処理が、複数のファイルに分かれて書かれていることがあります。そこで、問題を含む24の課題を用意し、AIにどこまで読ませるかを変えました。各課題を3回ずつ調べ、問題の種類と、その問題があるファイルの両方を正しく指摘した回数を数えました。</p>
+            <ul>
+              <li>変更したファイルだけを読ませると、72回中<strong>27回</strong>。</li>
+              <li>人が選んだ関連ファイルも読ませると、72回中<strong>70回</strong>。</li>
+              <li>さらに、本来どう動くべきかを書いた仕様書も渡すと、72回中<strong>72回</strong>。</li>
+            </ul>
+            <h3>実際に見つかり、修正された147件の問題</h3>
+            <p>まず、不具合を直すために書き換えたファイルを、修正前の状態でAIに読ませました。当時の報告と同じ問題を指摘できたのは147件中49件です。次に、関連ファイルがあれば一緒に読ませました。147件のうち131件でファイルを追加でき、全体では147件中51件の問題を指摘しました。</p>
+            <p>差は2件ですが、<strong>関連ファイルを加えて初めて見つけた問題が10件、逆に見逃した問題が8件</strong>ありました。指摘の数だけを比べていると、この8件に気づけません。</p>
+            <details class="source-details">
+              <summary>関連するコードを見せて、誤った警告が消えた例</summary>
+              <p>別の実験で、AIが繰り返し誤った警告を出した21件を調べました。どれも利用者が入力したデータを扱っているように見えます。ところが、データを渡す側のファイルを読むと、毎回同じ文字列を渡していると分かりました。</p>
+              <p>データを渡す側のファイルも添えて21件を各3回調べると、計63回で誤った警告は一度も出ませんでした。実際に利用者の入力を渡す18件でも同様に試すと、計54回すべてで問題を指摘できました。</p>
+              <p class="paper-note"><a href="./report.html#helper">技術レポート 6.5　別ファイルの処理を確認した実験</a></p>
+            </details>
+            <p class="paper-note"><a href="./report.html#context-inputs">技術レポート 6.5　実験用の課題</a> · <a href="./report.html#l4-realworld">6.6　実際の修正事例</a></p>
+          </section>
+
+          <section id="file-choice">
+            <h2>過去の編集記録だけでは、必要なファイルが抜ける</h2>
+            <p>AIに追加で読ませるファイルを自動で選ぶ方法を試しました。過去に一緒に編集したファイルを優先すると、今回も一緒に編集したファイルは見つけやすくなりました。</p>
+            <p>難しいのは、変更したコードが使っていても、今回は書き換えなかったファイルを探すことです。172件の変更について、AIに読ませる候補を5つずつ選びました。探していたファイルが一つでも入ったのは、編集記録を使うと90件、名前や保存場所で選ぶと82件でした。</p>
+            <p>どちらの方法でも、約半数の変更で必要なファイルが一つも候補に入りませんでした。開発チームには、変更したコードが実際にどの処理を使っているかも確かめてもらいましょう。</p>
+            <details class="source-details">
+              <summary>ファイルを絞ると、どれくらい見逃した？</summary>
+              <p>別に作った課題で、問題を含む9件をAIに調べてもらいました。候補の12ファイルをすべて渡すと、9件すべてで問題を指摘しました。関連する処理を2段階までたどってファイルを選ぶと、最大5ファイルでは9件中3件しか見つけられず、最大2ファイルでは9件すべてを見逃しました。</p>
+              <p>探す範囲を広げ、選んだ理由も伝えると、平均7ファイルで9件すべてを指摘できました。いくつかの条件を一緒に変えたため、どの変更が効果的だったかはまだ分かりません。</p>
+              <p class="paper-note"><a href="./report.html#file-selection-test">技術レポート 6.8　読ませるファイルを絞った結果</a></p>
+            </details>
+            <p class="paper-note"><a href="./report.html#graph-selection">技術レポート 6.8　ファイルを自動で選ぶ実験</a> · <a href="./context-selection.html">選び方の比較</a></p>
+          </section>
+
+          <section id="measurements" aria-labelledby="measurements-title">
+            <h2 id="measurements-title">同じ資料を読み直すだけで、AIの答えが変わった</h2>
+            <p>先ほどの147件で答えが変わったのは、関連ファイルを見せたからでしょうか。読み直すだけでも答えが変わるかを確かめるため、12件を選び、別のAIに同じ資料を2回ずつ読ませました。採点に必要な情報が足りなかった2件を除き、10件で結果を比べました。</p>
+            <p>同じ問題を、1回目と2回目のどちらか一方でしか指摘できなかった事例があります。変更したファイルだけを読ませると10件中3件、関連ファイルも読ませると10件中1件でした。</p>
+            <p>最初の実験で結果が分かれた事例を多めに選んでいるので、この割合をほかの仕事に当てはめることはできません。答えが変わったときは、どちらの回答も、判断の根拠になったコードに戻って確認してください。</p>
+            <p class="paper-note"><a href="./report.html#context-repeat">技術レポート 6.7　同じ資料を2回ずつ読ませた実験</a></p>
+          </section>
+
+          <section id="independence">
+            <h2>複数のAIが同じ間違いをすることもある</h2>
+            <p>先に答えたAIの結論を見せると、後から答えたAIが全員、同じ誤りを繰り返した実験があります。</p>
+            <p>実験で出したのは「採点役のAIは、作業の記録まで読んだか、最終回答だけを見たか」という二択です。正解は「最終回答だけ」です。最初に答える4体のAIには、わざと「作業の記録まで読んだ」と思わせる手がかりを渡しました。</p>
+            <p>続く12体のAIに、順番に答えてもらいました。条件ごとに3回ずつ試し、後から答えた12体の回答を計36回分ずつ比べました。</p>
+            <ul>
+              <li>前の回答を見せないと、36回中9回が誤りでした。</li>
+              <li>前のAIの結論だけを見せると、36回すべてで「作業の記録まで読んだ」と誤って答えました。</li>
+            </ul>
+            <p>これは二択の模擬実験です。実際のコードを複数のAIに確認させる場合も、まずはそれぞれに調べてもらい、判断の根拠を持ち寄ってから答えを比べる方法を検討しています。</p>
+            <details class="source-details">
+              <summary>複数のAIに作業も分担させると？</summary>
+              <p>一つの仕事を誰が引き受けるか、複数のAIに決めてもらいました。89回の模擬実験のうち、10回は複数のAIが同じ仕事をすると答え、1回は誰も引き受けませんでした。誰が引き受けたかと、実際に完了したかの両方を確かめる必要があります。</p>
+              <p>別の模擬実験では、各AIが自分の作業を優先すると、緊急の仕事192件を一つも処理できませんでした。あらかじめ緊急用の枠を確保すると、192件すべてを処理できました。各条件を試したのは2回ずつです。</p>
+            </details>
+            <p class="paper-note"><a href="./report.html#independence">技術レポート 7.3　他のAIの意見が与える影響</a> · <a href="./report.html#teams">7.4　AI同士の分担</a></p>
+          </section>
+
+          <section id="next" aria-labelledby="next-title">
+            <h2 id="next-title">承認する前に、開発チームに聞きたいこと</h2>
+            <p>検査に合格したという報告を受けたら、まずこの質問から始めてください。</p>
+            <blockquote><p>どこまで調べましたか。何がまだ分かりませんか。</p></blockquote>
+            <ul>
+              <li><strong>調べた範囲</strong>　今回変更した部分とつながる処理も確認しましたか。調べられなかった部分はどこですか。</li>
+              <li><strong>判断の根拠</strong>　AIの指摘を受けて、何を直しましたか。修正が不要だったものは、何を確かめてそう判断しましたか。</li>
+              <li><strong>残った作業</strong>　承認の前に何を確認する必要がありますか。誰が、いつ確認しますか。</li>
+            </ul>
+            <p>今後は実際の開発で、この進め方が重要な見落としをどれだけ減らせるか、人が確認に使う時間がどう変わるかを調べます。</p>
+            <p class="paper-note"><a href="./report.html#future-work">技術レポート 8　今後の検証課題</a> · <a href="./findings.html">研究テーマごとの検証の経緯</a></p>
+          </section>
+        </div>
+      </div>
+    </article>
   </main>
   <footer class="site-footer"><div class="shell footer-row">
     <p class="license-note">© 2026 Guardrail Labo · 本文と導入ガイドは <a href="https://creativecommons.org/licenses/by/4.0/deed.ja" rel="license">CC BY 4.0</a> で利用できます。</p>
-    <nav aria-label="資料"><a href="./versions/">過去の公開資料</a><a href="./implementation-guide.md">導入ガイド（Markdown）</a></nav>
+    <nav aria-label="資料"><a href="./versions/">研究の問いと版の履歴</a><a href="./implementation-guide.md">導入ガイド（Markdown）</a></nav>
   </div></footer>
 </body>
 </html>

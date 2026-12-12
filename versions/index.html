@@ -3,62 +3,69 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Guardrail Laboの現在のページと、過去に公開した資料を読めます。">
-  <title>公開資料｜Guardrail Labo</title>
+  <meta name="description" content="Guardrail Laboの研究の問いと、各版で分かったことをたどれます。当時の原稿や評価表も残しています。">
+  <title>研究の問いと版の履歴｜Guardrail Labo</title>
   <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body>
   <a class="skip-link" href="#main">本文へ移動</a>
   <header class="site-header">
     <div class="shell header-row">
-      <a class="brand" href="../" aria-label="Guardrail Labo トップ"><span class="brand-mark" aria-hidden="true"></span>Guardrail <span class="brand-lab">Labo</span></a>
+      <a class="brand" href="../index.html" aria-label="Guardrail Labo トップ"><span class="brand-mark" aria-hidden="true"></span>Guardrail <span class="brand-lab">Labo</span></a>
       <nav class="header-nav" aria-label="サイト内ナビゲーション">
-        <a class="header-link" href="../findings.html">研究成果</a>
-        <a class="header-link" href="../overview.html">やさしい解説</a>
-        <a class="header-link" href="../report.html">技術レポート</a>
+        <a href="../index.html">プロジェクト概要</a>
+        <a href="../findings.html">研究成果</a>
+        <a href="../report.html">技術レポート</a>
+        <a href="../overview.html">やさしい解説</a>
       </nav>
     </div>
   </header>
-
-  <main class="paper" id="main">
-    <header class="shell paper-header">
-      <h1>公開資料</h1>
-      <p>研究の方針、検証の過程、結果は現在のサイトに掲載しています。</p>
-    </header>
-    <div class="shell section">
+  <main id="main" class="paper">
+    <header class="paper-header"><div class="shell">
+      <h1>研究の問いと版の履歴</h1>
+      <p class="paper-deck">どの問題を見つけられるか。そこから、人の判断にどう役立つかへ。</p>
+      <p>各版の主な問いと、次の検証につながった結果をまとめました。特定の実験を追いたい方は、<a href="../findings.html">研究成果一覧</a>で最初の検証から追試までを読めます。</p>
+    </div></header>
+    <div class="shell paper-layout">
+      <nav class="paper-toc" aria-label="版を選ぶ"><strong>公開資料の版</strong>
+        <ul><li><a href="#v4">第4版　人の判断</a></li><li><a href="#v3">第3版　結果の再現性</a></li><li><a href="#v2">第2版　実際の不具合</a></li><li><a href="#v1">第1版　検査の性能</a></li></ul>
+      </nav>
       <div class="paper-content">
-        <section class="paper-section" aria-labelledby="current-version-title">
-          <h2 id="current-version-title">現在のサイト</h2>
-          <ul>
-            <li><a href="../">トップページ</a></li>
-            <li><a href="../findings.html">研究成果一覧</a></li>
-            <li><a href="../overview.html">やさしい解説</a></li>
-            <li><a href="../report.html">技術レポート</a></li>
-            <li><a href="../mode-comparison.html">検査方式の比較</a></li>
-            <li><a href="../implementation-guide.md">導入ガイド（Markdown）</a></li>
-          </ul>
+        <section id="v4" aria-labelledby="current-version-title">
+          <p class="paper-series">第4版　最新版</p>
+          <h2 id="current-version-title">AIの指摘を読むと、人の見落としは減るか</h2>
+          <p>静的検査が見逃した問題をAIが見つけた例がある一方、AI自身が見逃したり、手元の情報だけで誤った警告を出したりする例もありました。次は、人が承認を誤った件数と確認にかかった時間も測る計画です。</p>
+          <p>この版では、既存の結果を読み直し、実験の条件と数字の意味を補いました。非エンジニア向けの解説と技術レポートをテーマごとに結びました。新たな実験結果の追加はありません。</p>
+          <p><a href="../report.html#introduction">研究の問い</a> ／ <a href="../report.html#future-work">次の検証</a> ／ <a href="../overview.html#next">承認前の確認事項</a></p>
+          <p><a href="../index.html">トップ</a> ／ <a href="../overview.html">やさしい解説</a> ／ <a href="../report.html">技術レポート</a> ／ <a href="../context-selection.html">関連ファイルの選び方</a> ／ <a href="../findings.html">研究成果一覧</a></p>
+          <p><a href="../mode-comparison.html">検査方式の比較</a> ／ <a href="../implementation-guide.md">導入ガイド</a></p>
         </section>
-        <section class="paper-section" aria-labelledby="dec11-title">
-          <h2 id="dec11-title">2026年12月11日版</h2>
-          <p>公開ベンチマークの採点表、再レビューの対象、当時の実装状況を確認できます。</p>
-          <ul><li><a href="./2026-12-11/index.html">プロジェクト概要</a></li><li><a href="./2026-12-11/report.html">技術レポート</a></li><li><a href="./2026-12-11/overview.html">やさしい解説</a></li></ul>
+        <section id="v3">
+          <p class="paper-series">第3版　改稿前の保存版</p>
+          <h2>同じコードを読ませても、AIの指摘は変わるか</h2>
+          <p>実際の修正事例から12件を選んで再度調べました。全条件を採点できた10件のうち、変更したファイルだけを2回読ませると、3件では片方の回にしか問題を指摘できませんでした。関連ファイルの効果と、読み直したときのばらつきを分けて考える必要が出てきました。</p>
+          <p><a href="./v3/report.html#introduction">当時の問い</a> ／ <a href="./v3/report.html#context-repeat">12件の追試</a> ／ <a href="./v3/report.html#future-work">当時の課題</a></p>
+          <p><a href="./v3/index.html">トップ</a> ／ <a href="./v3/overview.html">やさしい解説</a> ／ <a href="./v3/report.html">技術レポート</a> ／ <a href="./v3/context-selection.html">関連ファイルの選び方</a> ／ <a href="./v3/findings.html">研究成果一覧</a></p>
+          <p class="paper-note"><a href="https://github.com/guardrail-labo/guardrail-lab-site/tree/e26865517ab32dad6ef731875f2869e48d12c555">公開時のファイル一式</a></p>
         </section>
-        <section class="paper-section" aria-labelledby="first-version-title">
-          <h2 id="first-version-title">過去に公開した資料</h2>
-          <p><time datetime="2026-12-10">2026年12月10日</time>に公開していた内容です。各実験の詳しい表、情報源ごとの件数、引用文献を確認できます。</p>
-          <ul>
-            <li><a href="./v1/">トップページ</a></li>
-            <li><a href="./v1/overview.html">やさしい解説</a></li>
-            <li><a href="./v1/report.html">技術レポート</a></li>
-            <li><a href="./v1/mode-comparison.html">検査方式の比較</a></li>
-            <li><a href="./v1/implementation-guide.md">導入ガイド（Markdown）</a></li>
-          </ul>
-          <p>追加実験で再レビューした38件の内訳は、<a href="../report.html#l4-followup">現在の技術レポート6.5節</a>で訂正しました。</p>
+        <section id="v2" aria-labelledby="dec11-title">
+          <p class="paper-series">第2版　保存版</p>
+          <h2 id="dec11-title">関連ファイルを渡すと、実際の不具合も見つけやすくなるか</h2>
+          <p>実際の不具合147件で、変更ファイルだけでは49件、関連ファイルを加える条件では51件をAIが指摘しました。見つかった問題が入れ替わったため、同じ条件で再度読ませた場合も調べることにしました。</p>
+          <p><a href="./2026-12-11/report.html#validation-process">当時の検証手順</a> ／ <a href="./2026-12-11/report.html#l4-realworld">実際の不具合とAIが書いたコードの評価</a></p>
+          <p><a href="./2026-12-11/index.html">トップ</a> ／ <a href="./2026-12-11/overview.html">やさしい解説</a> ／ <a href="./2026-12-11/report.html">技術レポート</a></p>
+        </section>
+        <section id="v1" aria-labelledby="first-version-title">
+          <p class="paper-series">第1版　保存版</p>
+          <h2 id="first-version-title">静的検査とAIレビューは、どんな弱点を見つけられるか</h2>
+          <p>初版では、開発方針から人の承認までの5層を示し、公開の評価テストで静的検査とAIレビューを調べました。実際の変更申請でAIが修正を求めた記録も掲載しました。</p>
+          <p><a href="./v1/report.html#introduction">当時の研究目的</a> ／ <a href="./v1/report.html#results">初期の評価表</a></p>
+          <p><a href="./v1/index.html">トップ</a> ／ <a href="./v1/overview.html">やさしい解説</a> ／ <a href="./v1/report.html">技術レポート</a> ／ <a href="./v1/mode-comparison.html">検査方式の比較</a> ／ <a href="./v1/implementation-guide.md">導入ガイド</a></p>
+          <p><strong>初版の訂正</strong>　再レビューした38件の内訳は誤検知35件と見逃し3件です。詳細は<a href="../report.html#helper">技術レポート6.5節</a>で確認できます。</p>
         </section>
       </div>
     </div>
   </main>
-
   <footer class="site-footer">
     <div class="shell"><p class="license-note">本文と導入ガイドは <a href="https://creativecommons.org/licenses/by/4.0/deed.ja" rel="license">CC BY 4.0</a> で利用できます。© 2026 Guardrail Labo</p></div>
   </footer>

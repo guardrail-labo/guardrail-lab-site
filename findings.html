@@ -28,6 +28,7 @@
   <main id="main" class="paper">
     <header class="paper-header">
       <div class="shell">
+        <p class="paper-series"><a href="./versions/#v4">第4版　研究の問いと版の履歴 →</a></p>
         <h1>研究成果一覧</h1>
         <p>最初の検証で分かったことと、その後の実験で見直した点を、問いごとにたどれます。</p>
       </div>
@@ -172,7 +173,7 @@
                   </li>
                   <li id="evidence-trust">
                     <h4>説明と実装が食い違う場合の検証</h4>
-                    <p>別の小規模な実験で、AIが資料をどこまで信頼するかを変えました。ある条件では、対象の問題を指摘できたのは24回中7回でした。前の実験とは題材と条件が異なります。</p>
+                    <p>問題があるのに安全だと書かれた仕様書を用意しました。その記述を正しいと仮定するようAIに伝えると、問題を指摘できたのは24回中7回でした。前の実験とは題材と条件が異なります。</p>
                     <a class="source-link" href="./report.html#independence">技術レポート 7.3節</a>
                   </li>
                 </ol>
@@ -188,8 +189,8 @@
                 <ol class="finding-steps">
                   <li id="models-first">
                     <h4>最初の検証</h4>
-                    <p>AIが書いた648件の実装のうち、対象の弱点があると二つのAI判定が一致した14件を調べました。静的検査だけで指摘できたのは3/14件。静的検査とAIを1種類組み合わせると、モデルによって9/14件から12/14件でした。この14件は2課題に集中しています。</p>
-                    <a class="source-link" href="./report.html#l4-realworld">技術レポート 6.6節</a>
+                    <p>AIが書いたコード648件のうち、採点で対象の弱点が見つかった14件を調べました。静的検査だけで指摘できたのは3/14件。静的検査とAIを1種類組み合わせると、モデルによって9/14件から12/14件でした。この14件は2課題に集中しています。</p>
+                    <a class="source-link" href="./report.html#generation">技術レポート 6.6節</a>
                   </li>
                 </ol>
                 <p class="next-question"><strong>次の問い</strong>題材を広げ、誤検知や人の確認時間まで含めると、どのモデルがどの仕事に向くでしょうか。</p>
@@ -207,8 +208,8 @@
                 <ol class="finding-steps">
                   <li id="policy-first">
                     <h4>最初の検証</h4>
-                    <p>24課題を3モデルが各3回実装しました。対象の弱点があると二つのAI判定が一致したのは、指示なしで9/216件、短い共通ルールで5/216件、弱点を明記した指示で0/216件です。該当例は2課題に集中しており、人による独立した採点も残っています。</p>
-                    <a class="source-link" href="./report.html#l4-realworld">技術レポート 6.6節</a>
+                    <p>3種類のAIに24課題を各3回ずつ実装させました。対象の弱点があったのは、指示なしで216件中9件、短い共通ルールで216件中5件、弱点を明記した指示で216件中0件でした。採点役のAI同士の判定は648件すべてで一致しました。該当例は2課題に集中しており、人による独立した採点も残っています。</p>
+                    <a class="source-link" href="./report.html#generation">技術レポート 6.6節</a>
                   </li>
                 </ol>
                 <p class="next-question"><strong>次の問い</strong>別の課題でも、開発方針を具体的に書くことで、同じ効果が得られるでしょうか。</p>
@@ -217,18 +218,18 @@
 
             <article id="static-checks">
               <h3>静的検査を二つ組み合わせると、何が変わる？</h3>
-              <p>二つの検査器のどちらかが警告した例を数えると、拾える問題が増えました。同時に、問題のない例に対する誤った警告も増えました。</p>
+              <p>独自の静的検査ツールとSemgrepを併用すると、見つかる問題が増えました。同時に、問題のない例に対する誤った警告も増えました。</p>
               <details>
                 <summary>検証の経緯と次の問い</summary>
                 <ol class="finding-steps">
                   <li id="static-checks-first">
                     <h4>最初の検証</h4>
-                    <p>公開テスト1,181件で、独自の検査器は対象の弱点がある550件のうち529件を検出しました。対象の弱点がない631件のうち61件を誤って指摘しました。</p>
+                    <p>公開の評価テスト1,181件で、独自の検査器は対象の弱点がある550件のうち529件を検出しました。対象の弱点がない631件のうち61件を誤って指摘しました。</p>
                     <a class="source-link" href="./report.html#results">技術レポート 6節</a>
                   </li>
                   <li id="static-checks-combined">
                     <h4>同じ自作課題での比較</h4>
-                    <p>別に用意した114件で独自の検査器とSemgrepを比較しました。独自の検査器だけでは検出36/68件、誤検知2/46件。どちらか一方が指摘した例を数えると、検出44/68件、誤検知5/46件でした。二つを使っても24/68件の見逃しが残りました。</p>
+                    <p>別に用意した114件で独自の検査器とSemgrepを比較しました。弱点のある68件では、独自ツールだけで36件、Semgrepと併用すると44件を検出しました。弱点のない46件での誤検知は、2件から5件に増えました。二つを使っても24/68件の見逃しが残りました。</p>
                     <a class="source-link" href="./report.html#results">技術レポート 6節</a>
                   </li>
                 </ol>
@@ -265,12 +266,12 @@
                 <ol class="finding-steps">
                   <li id="project-reviews-first">
                     <h4>最初の調査</h4>
-                    <p>あるプロジェクトの変更申請70件のうち、同じ版で静的検査の合格とAIの判断を確認できたのは56件。そのうち6件で、AIが取り込み前の修正を少なくとも一度求めました。</p>
+                    <p>ある開発チームの変更申請70件のうち、静的検査に通ったコードをAIも読んだと確認できたのは56件でした。そのうち6件で、AIが取り込み前の修正を少なくとも一度求めました。</p>
                     <a class="source-link" href="./report.html#l4-case">技術レポート 7.1節</a>
                   </li>
                   <li id="project-reviews-follow-up">
                     <h4>修正内容の確認</h4>
-                    <p>このうち実装に関わる5件を当時のコードと照合しました。情報の保護に関する指摘が2件、動作や変更同士の食い違いが3件でした。当時の静的検査の設定に、これらを直接確認する項目は見当たりませんでした。</p>
+                    <p>検証用の1件を除く5件について、当時のコードとその後の修正を調べました。2件はセキュリティやプライバシーに関する指摘でした。残る3件では、処理が意図どおりに動くか、関連する変更を組み合わせても矛盾が生じないかが問題になりました。当時の静的検査の設定に、これらを直接確認する項目は見当たりませんでした。</p>
                     <a class="source-link" href="./report.html#l4-case">技術レポート 7.1節</a>
                   </li>
                 </ol>
@@ -289,7 +290,7 @@
                 <ol class="finding-steps">
                   <li id="independent-reviews-first">
                     <h4>最初の検証</h4>
-                    <p>二択の模擬課題で、後から答えるAIの誤答は、先の回答を共有しないと9/36回、結論だけを共有すると36/36回でした。各条件で試したのは3系列で、同じ系列の回答は互いに影響します。</p>
+                    <p>二択の実験で、正解は「採点役のAIは最終回答だけを見た」でした。先に出た答えを見せないと、12体が3回ずつ答えたうち、誤答は36回中9回でした。先に出た結論だけを見せると、36回すべてで「作業の記録まで読んだ」と誤答しました。</p>
                     <a class="source-link" href="./report.html#independence">技術レポート 7.3節</a>
                   </li>
                 </ol>
@@ -306,7 +307,7 @@
                   <li id="coordination-first">
                     <h4>最初の検証</h4>
                     <p>89試行のうち、ちょうど1回実行できたのは78試行でした。重複は10試行、未実行は1試行でした。</p>
-                    <a class="source-link" href="./report.html#team-coordination">技術レポート 7.3節</a>
+                    <a class="source-link" href="./report.html#team-coordination">技術レポート 7.4節</a>
                   </li>
                 </ol>
                 <p class="next-question"><strong>次の問い</strong>担当者と完了記録を共有すると、やり直しが必要なときにも重複や抜けを減らせるでしょうか。</p>
@@ -322,12 +323,12 @@
                   <li id="capacity-first">
                     <h4>最初の検証</h4>
                     <p>16体のAIが利用枠を分け合う模擬実験で、緊急処理は通常の条件で192/192件成功しました。各自のレビューを優先する条件では0/192件でした。</p>
-                    <a class="source-link" href="./report.html#team-capacity">技術レポート 7.3節</a>
+                    <a class="source-link" href="./report.html#team-capacity">技術レポート 7.4節</a>
                   </li>
                   <li id="capacity-reserve">
                     <h4>緊急用の枠を確保した比較</h4>
                     <p>実行環境であらかじめ緊急処理の枠を確保すると、192/192件が成功しました。各条件を試したのは2回ずつです。</p>
-                    <a class="source-link" href="./report.html#team-capacity">技術レポート 7.3節</a>
+                    <a class="source-link" href="./report.html#team-capacity">技術レポート 7.4節</a>
                   </li>
                 </ol>
                 <p class="next-question"><strong>次の問い</strong>緊急用の枠をどの程度確保すると、通常の作業を遅らせずに済むでしょうか。</p>
@@ -343,12 +344,12 @@
                   <li id="rules-first">
                     <h4>最初の検証</h4>
                     <p>5体のAIに規則集を管理させた模擬実験では、通常の条件でも3項目から10〜11項目に増えました。実験を通じて項目の削除は一度もありませんでした。</p>
-                    <a class="source-link" href="./report.html#team-rules">技術レポート 7.3節</a>
+                    <a class="source-link" href="./report.html#team-rules">技術レポート 7.4節</a>
                   </li>
                   <li id="rules-limit">
                     <h4>項目数に上限を設けた比較</h4>
                     <p>項目を増やしにくくすると、既存の項目に文章を追加するようになりました。項目数だけを追うと、読む分量の増加を見落とします。</p>
-                    <a class="source-link" href="./report.html#team-rules">技術レポート 7.3節</a>
+                    <a class="source-link" href="./report.html#team-rules">技術レポート 7.4節</a>
                   </li>
                 </ol>
                 <p class="next-question"><strong>次の問い</strong>ルールを定期的に整理すると、重要な指示を守れる割合も変わるでしょうか。</p>
@@ -364,7 +365,7 @@
                   <li id="ownership-first">
                     <h4>最初の検証</h4>
                     <p>共同作業の担当を決める模擬実験を97回行いました。全員が登録する例が多い一方で、参加の利点が小さい条件では担当者が決まったのは0/3試行でした。見送る判断が適切だったかは、この実験では評価していません。</p>
-                    <a class="source-link" href="./report.html#team-ownership">技術レポート 7.3節</a>
+                    <a class="source-link" href="./report.html#team-ownership">技術レポート 7.4節</a>
                   </li>
                 </ol>
                 <p class="next-question"><strong>次の問い</strong>誰が引き受けたかに加え、実際に仕事が完了したかまで追うと、どんな分担方法が有効でしょうか。</p>
@@ -377,7 +378,7 @@
   <footer class="site-footer">
     <div class="shell footer-row">
       <p class="license-note">© 2026 Guardrail Labo · 本文と導入ガイドは <a href="https://creativecommons.org/licenses/by/4.0/deed.ja" rel="license">CC BY 4.0</a> で利用できます。</p>
-      <nav aria-label="資料"><a href="./versions/">過去の公開資料</a><a href="./implementation-guide.md">導入ガイド（Markdown）</a></nav>
+      <nav aria-label="資料"><a href="./versions/">研究の問いと版の履歴</a><a href="./implementation-guide.md">導入ガイド（Markdown）</a></nav>
     </div>
   </footer>
   <script>
