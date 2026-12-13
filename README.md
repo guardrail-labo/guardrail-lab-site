@@ -62,6 +62,14 @@ ChatGPTは毎朝、5つのリポジトリを照合し、数字や説明の食い
 
 過去に公開した資料は `versions/` から読めます。初版 `versions/v1/` は公開コミット `a937753` の保存版です。`research.html` は旧レポートURLからの案内に使っています。 [過去の公開資料](https://guardrail-labo.github.io/guardrail-lab-site/versions/) · [初版時点のコミット](https://github.com/guardrail-labo/guardrail-lab-site/commit/a93775334c5e828e2bc377c767b5edc01d4fa729)
 
+## 公開前の確認
+
+変更は PR にまとめ、`Lab Site publication checks` の結果と差分を確認してから主宰者が公開を判断します。AI は主宰者が依頼した場合に限りマージします。PC で同じ確認をするには、リポジトリのルートで `python3 scripts/check_publication.py` を実行します。
+
+保存版を含め、各ページの先頭でブラウザが読み込める内容を制限しています。研究成果の開閉と旧 URL の転送に使うスクリプトは、内容が一致したときだけ動きます。変更時は本文とハッシュを照合し、動作を確認してから、該当ページと検査の両方を更新してください。過去版に加えたのは保護用のメタ情報のみです。
+
+この検査では認証情報に多い書式も一部確認します。別サイトへの埋め込みを防ぐ `frame-ancestors` は HTML 内では指定できません。配信元で HTTP ヘッダーを設定できるようになったら追加します。
+
 ## ライセンス
 
 サイトの文章、導入ガイド、HTMLとCSSは [CC BY 4.0](LICENSE) で利用できます。出典として「Guardrail Labo」を示してください。

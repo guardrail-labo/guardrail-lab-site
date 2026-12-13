@@ -326,3 +326,5 @@ caption { caption-side: top; color: var(--ink); font-weight: 700; padding-bottom
   .paper-content .table-wrap table { min-width: 32rem; }
   .paper-toc ul { column-gap: .8rem; }
 }
+
+.archive-banner { padding-block: .65rem; }
