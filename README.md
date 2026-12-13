@@ -4,13 +4,17 @@ AIが書いたコードを確かめる。Guardrail Laboは、開発チームがA
 
 ## プロジェクトの全体方針
 
-Guardrail Laboでは、研究の記録、成果報告、メディア記事を次の3か所で管理します。ChatGPT・Claude・Museで作業を始めるときは、この節で目的を確かめ、作業先のREADMEで手順を確認してください。役割や読者が変わったときは、この節を更新します。
+Guardrail Laboでは、5つのリポジトリで研究、成果報告、記事制作、サンプルアプリでの検証を進めています。作業を始める前に、担当と記録先を確認してください。
 
-| リポジトリ | 役割 |
-| --- | --- |
-| ① [guardrail-labo](https://github.com/guardrail-labo/guardrail-labo)（非公開） | L1〜L5のガードレールを設計・実装し、実験で確かめる。研究の問い、条件、測定結果、未解決の点と次の検証を記録する。 |
-| ② [guardrail-lab-site](https://github.com/guardrail-labo/guardrail-lab-site)（ここ） | ①の成果を公開する。何を試し、どこまで確かめられたかを、読者に合わせて伝える。 |
-| ③ [guardrail-labo-media](https://github.com/guardrail-labo/guardrail-labo-media) | 研究で生まれた一つの問いを1本の記事で扱う。前半は非エンジニアが読める具体的な話、後半はエンジニアが方法と根拠を追える技術編とする。記事を通じて企業からの相談や問い合わせにつなげる。 |
+| リポジトリ | 担当 | 何を記録するか |
+| --- | --- | --- |
+| ① [guardrail-labo](https://github.com/guardrail-labo/guardrail-labo)（非公開） | Codex・Claude | 基礎研究。L1〜L5の設計と実装、研究の問い、実験条件、測定結果、未解決の点と次の検証を記録します。 |
+| ② [guardrail-lab-site](https://github.com/guardrail-labo/guardrail-lab-site)（ここ） | ChatGPT | 検証結果を原本と照らし合わせ、公開できる内容を技術レポートとやさしい解説に反映します。 |
+| ③ [guardrail-labo-media](https://github.com/guardrail-labo/guardrail-labo-media) | Muse | 記事の題材を検証し、一つの問いにつき1本の記事を作ります。前半は非エンジニア向けの読み物、後半は技術的な補足です。詳しい検証条件は②に案内します。 |
+| ④ 請求書・見積管理のサンプルアプリ（非公開） | Muse | 機能を追加したときに、テストやレビューで何が見つかり、何を見逃したかを記録します。 |
+| ⑤ ECのサンプルアプリ（非公開） | Muse | 注文や返品などの機能を変更し、テストやレビューの結果と修正の経緯を記録します。 |
+
+ChatGPTは毎朝、5つのリポジトリを照合し、数字や説明の食い違い、古い参照先を報告します。点検だけで記事や検証結果を自動公開することはありません。検証を引き継いだ場合は、実際に担当した作業を記録します。担当や読者が変わったときは、この節を更新します。
 
 **②の成果報告は、読者に合わせて3ページに書き分けます。**
 
