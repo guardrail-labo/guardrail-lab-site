@@ -8,7 +8,7 @@ Guardrail Laboでは、5つのリポジトリで研究、成果報告、記事�
 
 | リポジトリ | 担当 | 何を記録するか |
 | --- | --- | --- |
-| ① [guardrail-labo](https://github.com/guardrail-labo/guardrail-labo)（非公開） | Codex・Claude | 基礎研究。L1〜L5の設計と実装、研究の問い、実験条件、測定結果、未解決の点と次の検証を記録します。 |
+| ① [guardrail-labo](https://github.com/guardrail-labo/guardrail-labo)（非公開） | Claude Code・Codex・Duet・Muse・ChatGPT | Claude Codeが基礎研究、Codexが土台改善の実装と再検証、Duetが先行研究の調査と独立審査、Museが記事のための検証を担当します。ChatGPTが各担当の記録を照合して研究結果をまとめ、主宰者が研究の優先順位と公開可否を決めます。 |
 | ② [guardrail-lab-site](https://github.com/guardrail-labo/guardrail-lab-site)（ここ） | ChatGPT | 検証結果を原本と照らし合わせ、公開できる内容を技術レポートとやさしい解説に反映します。 |
 | ③ [guardrail-labo-media](https://github.com/guardrail-labo/guardrail-labo-media) | Muse | 記事の題材を検証し、一つの問いにつき1本の記事を作ります。前半は非エンジニア向けの読み物、後半は技術的な補足です。詳しい検証条件は②に案内します。 |
 | ④ 請求書・見積管理のサンプルアプリ（非公開） | Muse | 機能を追加したときに、テストやレビューで何が見つかり、何を見逃したかを記録します。 |
