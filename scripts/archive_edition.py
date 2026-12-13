@@ -15,7 +15,7 @@ def archived_page(source, edition, name):
     # The archive has its own pages and assets. Only cross-edition links leave it.
     html = re.sub(r'((?:href|src)=")(?:\./)?versions/', r'\1../', source)
     html = html.replace("<head>", '<head>\n  <meta name="robots" content="noindex">', 1)
-    banner = (f'<aside class="shell" aria-label="保存版" style="padding-block:.65rem">'
+    banner = (f'<aside class="shell archive-banner" aria-label="保存版">'
               f'第{edition}版の保存資料　<a href="../index.html#v{edition}">この版の研究の問い</a>'
               f'　<a href="../../{name}">最新版を読む</a></aside>')
     if '<main ' not in html:
