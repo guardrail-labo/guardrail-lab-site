@@ -94,14 +94,30 @@
     </div></section>
 
     <section class="section" id="try"><div class="shell editorial-split">
-      <div class="section-heading"><h2 id="try-title">自分のチームで<wbr>試すには</h2></div>
-      <div class="prose"><p>まずは一つのプロジェクトで、警告が出ても作業を止めずに、何を検査できたかを確認してみてください。見逃しや誤検知に加え、人が確認にかけた時間も記録すると、検査を続けるかどうかを判断しやすくなります。</p>
-      <p>普段使っているAIに導入ガイドを渡し、開発言語と、人の承認が必要な作業を伝えると、チームに合った検査の設定案を作れます。</p>
-      <a href="./implementation-guide.md">導入ガイドを読む（Markdown）→</a></div>
+      <div class="section-heading"><h2 id="try-title">AI向けの開発ルールを<wbr>ダウンロード</h2></div>
+      <div class="prose">
+        <p>AIにコードを書いてもらうとき、何を守り、どこまで確認してほしいか。Guardrail Laboの研究をもとに、開発方針（L1）のひな形を作りました。</p>
+        <p><strong>推奨開発ルール v0.1（試作版）</strong>　内容は共通です。お使いのAIに合わせて選んでください。</p>
+        <div class="reader-links">
+          <a href="./downloads/v0.1/rules.md" download="CLAUDE.md">Claude Code 用<span>CLAUDE.md をダウンロード ↓</span></a>
+          <a href="./downloads/v0.1/rules.md" download="AGENTS.md">Codex 用<span>AGENTS.md をダウンロード ↓</span></a>
+        </div>
+        <p>内容を確認し、プロジェクトの一番上のフォルダに置いてください。同じ名前のファイルがある場合は、上書きせず、必要な項目だけを追記してください。</p>
+        <p>このひな形を使うと、どんな問題をどれだけ減らせるかは、これから検証します。</p>
+      </div>
+    </div></section>
+
+    <section class="section" id="goals"><div class="shell editorial-split">
+      <div class="section-heading"><h2>私たちが目指すこと</h2></div>
+      <div class="prose">
+        <p>セキュリティの専門家が身近にいないチームでも、AIが書いたコードを自分たちで確かめられるようにしたい。そうしたチームを増やすことで、サービスを使う人の情報や暮らしを守ることに貢献したいと考えています。</p>
+        <p>Guardrail Laboはまだ研究段階です。私たちの実感では、今やりたいと考えていることのうち、実現できたのは<strong>約10％</strong>です。</p>
+        <p>まずは開発方針（L1）から始めます。将来は、AIの操作権限の設定例（L2）、静的検査の設定ファイル（L3）、AIへのレビュー依頼文（L4）、人が確認するためのチェックリスト（L5）も公開し、各チームが必要なものを選んで使えるようにします。</p>
+      </div>
     </div></section>
   </main>
   <footer class="site-footer"><div class="shell footer-row"><p class="footer-media">検証結果を非エンジニア向けに読み物化した姉妹サイト <a href="https://guardrail-labo-media.pages.dev/">Guardrail Labo Media（読み物）</a> も公開しています。</p>
-    <p class="license-note">© 2026 Guardrail Labo · 本文と導入ガイドは <a href="https://creativecommons.org/licenses/by/4.0/deed.ja" rel="license">CC BY 4.0</a> で利用できます。</p>
+    <p class="license-note">© 2026 Guardrail Labo · 本文・導入ガイド・開発ルールは <a href="https://creativecommons.org/licenses/by/4.0/deed.ja" rel="license">CC BY 4.0</a> で利用できます。</p>
     <nav aria-label="資料"><a href="./versions/">研究の問いと版の履歴</a><a href="./implementation-guide.md">導入ガイド（Markdown）</a></nav>
   </div></footer>
 </body>
