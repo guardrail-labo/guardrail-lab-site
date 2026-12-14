@@ -22,7 +22,7 @@
   <main id="main">
     <article class="paper" aria-labelledby="study-title">
       <header class="paper-header"><div class="shell">
-        <p class="paper-series">関連ファイルの選び方　<a href="./versions/#v4">第4版</a></p>
+        <p class="paper-series">関連ファイルの選び方　<a href="./versions/#v5">第5版</a></p>
         <h1 id="study-title">AIレビューで、どのファイルを追加で読ませるか</h1>
         <p class="paper-deck">12の公開プロジェクトで、変更履歴から関連ファイルを探す方法を比べました。</p>
         <p class="paper-meta"><a href="./report.html#graph-selection">技術レポート 6.8節</a> で紹介した実験の詳細</p></div>
@@ -38,6 +38,7 @@
             <li><a href="#imports">実験2　編集していない参照先</a></li>
             <li><a href="#checks">選び方を変えた場合</a></li>
             <li><a href="#endurance">資料をまとめる処理の検証</a></li>
+            <li><a href="#review-input">AIに渡した資料の量</a></li>
             <li><a href="#next">次に確かめること</a></li>
           </ul>
         </nav>
@@ -178,8 +179,24 @@
             </details>
           </section>
 
+          <section id="review-input">
+            <h2>AIに渡す資料を減らすと、どんな問題を見逃すか</h2>
+            <p><strong>必要な処理を残せたときは、資料を約46％短くしても、18件すべてで判定が一致しました。</strong> 一方、近くのファイルだけを選ぶと、3段先の処理や、設定で呼び出し先が決まる処理を見落としました。</p>
+            <p>ここでは公開プロジェクトの履歴を使った実験とは別に、Museが自作した18件のレビュー記録をCodexが再集計しました。9通りの選び方を各1回試した計162回のうち、4通りを示します。AIに新しくレビューを頼んだ回数は0回です。</p>
+            <div class="table-wrap" tabindex="0" role="region" aria-label="資料の量と検出結果">
+              <table><caption>変更ファイルを含む資料の平均と、弱点を見つけた件数</caption>
+                <thead><tr><th scope="col">関連ファイルの選び方</th><th scope="col">ファイル数</th><th scope="col">文字数</th><th scope="col">検出</th></tr></thead>
+                <tbody><tr><th scope="row">候補12件すべて</th><td>13</td><td>2,094</td><td>9/9件</td></tr>
+                <tr><th scope="row">2段先まで、最大5件</th><td>6</td><td>797</td><td>3/9件</td></tr>
+                <tr><th scope="row">2段先まで、最大2件</th><td>3</td><td>486</td><td>0/9件</td></tr>
+                <tr><th scope="row">3段先や設定も調べ、選んだ理由を添える</th><td>7</td><td>1,135</td><td>9/9件</td></tr></tbody>
+              </table>
+            </div>
+            <p>弱点のない9件への誤検知は、この4条件ではすべて0件でした。選び方を一度に複数変えたため、7ファイルあれば十分とは言えません。処理時間や利用料金は測っていません。</p>
+            <p class="paper-note"><a href="./report.html#graph-selection">技術レポート 6.8　関連ファイルを加えると誤検知が減った実験</a></p>
+          </section>
           <section id="next" aria-labelledby="next-title">
-            <h2 id="next-title">次は、AIの見逃しが減るかを確かめる</h2>
+            <h2 id="next-title">次は、実際の開発でも見逃しが減るかを確かめる</h2>
             <p><strong>一緒に編集したファイルや、コードが読み込むファイルのすべてが、レビューに必要とは限りません。</strong>そこで次は、実際の開発で担当者が確認したいファイルと、自動で選んだファイルを比べます。</p>
             <ol>
               <li>自動で選んだ結果を見せる前に、担当者に必要なファイルとその理由を記録してもらいます。</li>

@@ -32,7 +32,7 @@
   <main id="main" class="paper">
     <header class="paper-header">
       <div class="shell">
-        <p class="paper-series"><a href="./versions/#v4">第4版　研究の問いと版の履歴 →</a></p>
+        <p class="paper-series"><a href="./versions/#v5">第5版　研究の問いと版の履歴 →</a></p>
         <h1>研究成果一覧</h1>
         <p>最初の検証で分かったことと、その後の実験で見直した点を、問いごとにたどれます。</p>
       </div>
@@ -52,6 +52,7 @@
           </ul>
           <a class="group-link" href="#development">開発方針と検査</a>
           <ul>
+            <li><a href="#reporting">完了報告の根拠</a></li>
             <li><a href="#policy">開発方針の伝え方</a></li>
             <li><a href="#static-checks">静的検査の併用</a></li>
             <li><a href="#scope">検査方式と範囲</a></li>
@@ -180,8 +181,9 @@
                     <p>問題があるのに安全だと書かれた仕様書を用意しました。その記述を正しいと仮定するようAIに伝えると、問題を指摘できたのは24回中7回でした。前の実験とは題材と条件が異なります。</p>
                     <a class="source-link" href="./report.html#independence">技術レポート 7.3節</a>
                   </li>
+                  <li><h4>課題を変えて再確認</h4><p>仕様書を信用するよう伝えると検出は72回中14回。さらにコード上の根拠を求めると72回すべてで検出しました。ただし、呼び出し元が読めない別の実験では、問題のない12件にもすべて警告が出ました。</p><a class="source-link" href="./report.html#trust-followup">技術レポート 7.3節の追試</a></li>
                 </ol>
-                <p class="next-question"><strong>次の問い</strong>仕様の出典を示し、判断の根拠をコードからも挙げてもらうと、食い違いに気づきやすくなるでしょうか。</p>
+                <p class="next-question"><strong>次の問い</strong>実際の開発で、どの処理を追加で見せれば、見逃しと誤った警告の両方を減らせるでしょうか。</p>
               </details>
             </article>
 
@@ -204,6 +206,18 @@
 
           <section id="development" aria-labelledby="development-title">
             <h2 id="development-title">開発方針と検査</h2>
+            <article id="reporting">
+              <h3>開発ルールを渡すと、AIの報告は詳しくなる？</h3>
+              <p>Sonnetで120課題を比べると、実行したコマンドと結果を記した報告が42件、未確認の点を記した報告が20件増えました。コードの安全性に明確な差は見られませんでした。</p>
+              <details open><summary>検証の経緯と次の問い</summary>
+                <ol class="finding-steps">
+                  <li><h4>11項目のルールを比較</h4><p>SonnetとHaikuのどちらでも、未確認の点を記した報告が増えました。実行内容の報告にはモデルによって差がありました。</p></li>
+                  <li><h4>短縮版を別の45課題で確認</h4><p>Sonnetでは短くしても報告に根拠を書く割合が上がりました。通常の起動時にルールが読み込まれるかは確認が残っています。</p>
+                  <a class="source-link" href="./report.html#reporting">技術レポート 6.9節</a></li>
+                </ol>
+                <p class="next-question"><strong>次の問い</strong>人が実行記録と報告を照らし合わせると、確認漏れに気づきやすくなるでしょうか。</p>
+              </details>
+            </article>
             <article id="policy">
               <h3>コードを書く前に、AIに何を伝えるとよい？</h3>
               <p>今回の課題では、避けたい弱点を具体的に伝えた条件で、問題のある実装が少なくなりました。</p>

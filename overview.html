@@ -23,7 +23,7 @@
     <article class="paper reader-story" aria-labelledby="overview-title">
       <header class="paper-header">
         <div class="shell">
-          <p class="paper-series">非エンジニア向け　<a href="./versions/#v4">第4版</a></p>
+          <p class="paper-series">非エンジニア向け　<a href="./versions/#v5">第5版</a></p>
           <h1 id="overview-title">AIが書いたコードを<wbr>承認する前に</h1>
           <p class="story-intro">ある開発チームで、自動検査に合格したコードの変更56件を調べました。そのうち6件で、同じコードを読んだAIが修正を求めていました。</p>
           <p class="story-intro">合格という結果だけでは、何を見落としたかは分かりません。変更を承認する前に、開発チームが何を調べ、どこをまだ確認できていないかを聞いてみてください。</p>
@@ -37,6 +37,7 @@
             <li><a href="#field-use">AIが修正を求めた理由</a></li>
             <li><a href="#layers">人とAIの役割</a></li>
             <li><a href="#instructions">AIへの頼み方</a></li>
+            <li><a href="#reporting">完了報告の読み方</a></li>
             <li><a href="#static-check">見逃しと誤った警告</a></li>
             <li><a href="#scope">検査した範囲</a></li>
             <li><a href="#related-files">AIに渡す資料</a></li>
@@ -92,6 +93,18 @@
             </ul>
             <p>2つのAIの採点は648件すべてで一致しました。問題が見つかった14件は、エラーが起きたときに表示する情報と、ログイン状態を保つ設定に関する2つの課題に集中しています。別の仕事でも同じ効果があるかは、まだ分かりません。</p>
             <p class="paper-note"><a href="./report.html#generation">技術レポート 6.6　頼み方を変えてAIにコードを書かせた実験</a></p>
+          </section>
+
+          <section id="reporting">
+            <h2>AIの完了報告には、確かめていないことも書いてもらう</h2>
+            <p><strong>開発ルールを渡すと、AIが作業の結果と、まだ確認していない点を伝えることが増えました。</strong></p>
+            <p>Claude CodeのSonnetに、同じ120の課題をルールありとなしで頼みました。ルールを渡した方が、何を実行してどうなったかを書いた報告は42件多く、未確認の点を書いた報告は20件多くなりました。</p>
+            <p>報告が詳しくなっても、コードの安全性が高まったかまでは分かりません。承認するときは、報告に書かれた結果を実際のテスト記録と照らし合わせ、未確認の部分を誰が調べるか決めてください。</p>
+            <p class="paper-note"><a href="./report.html#reporting">技術レポート 6.9　開発ルールを変えた比較</a></p>
+            <h2>仕様書に「確認済み」とあっても、実際の処理を確かめる</h2>
+            <p>実際には問題があるのに、仕様書には「前の段階で確認済み」などと書いた課題を36件用意し、それぞれ2回ずつ調べました。AIが問題を見つけたのは、コードだけなら72回中72回。仕様書も渡すと56回、さらに仕様書を信じるように伝えると14回でした。</p>
+            <p>実際の処理を根拠にするよう伝えると、72回すべてで問題を見つけました。ただし別の課題では、問題のないものにもすべて警告を出しました。警告が出たときも、出なかったときも、判断の根拠になった処理を確認する必要があります。</p>
+            <p class="paper-note"><a href="./report.html#independence">技術レポート 7.3　仕様書とコードが食い違ったとき</a></p>
           </section>
 
           <section id="static-check">
