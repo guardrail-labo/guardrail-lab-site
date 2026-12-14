@@ -17,7 +17,7 @@
 <body>
   <a class="skip-link" href="#main">本文へ移動</a>
   <header class="site-header"><div class="shell header-row"><a class="brand" href="./index.html" aria-label="Guardrail Labo トップ"><span class="brand-mark" aria-hidden="true"></span>Guardrail <span class="brand-lab">Labo</span></a>
-    <nav class="header-nav" aria-label="サイト内ナビゲーション"><a href="index.html">プロジェクト概要</a><a href="findings.html">研究成果</a><a href="report.html" aria-current="page">技術レポート</a><a href="overview.html">やさしい解説</a><a href="roadmap.html">ロードマップ</a><a href="https://guardrail-labo-media.pages.dev/">読み物（メディア） <span aria-hidden="true">↗</span></a><a class="profile-btn" href="https://www.linkedin.com/in/msyr/"><span class="li-badge" aria-hidden="true">in</span>著者プロフィール</a></nav>
+    <nav class="header-nav" aria-label="サイト内ナビゲーション"><a href="index.html">プロジェクト概要</a><a class="index-link" href="./index.html#result-index">研究索引</a><a href="findings.html">研究成果</a><a href="report.html" aria-current="page">技術レポート</a><a href="overview.html">やさしい解説</a><a href="roadmap.html">ロードマップ</a><a href="https://guardrail-labo-media.pages.dev/">読み物（メディア） <span aria-hidden="true">↗</span></a><a class="profile-btn" href="https://www.linkedin.com/in/msyr/"><span class="li-badge" aria-hidden="true">in</span>著者プロフィール</a></nav>
   </div></header>
   <main id="main">
     <article class="paper" aria-labelledby="paper-title">
@@ -114,7 +114,7 @@
                 <li>版を確認する16の資料は、MITRE CWE、OWASP Cheat Sheet Series、GitHub CodeQL、OWASP Benchmark（Java版とPython版）、Vul4J、PrimeVul、NIST SARD／Juliet、SecurityEval、CVEfixes、SAP Project KB、Big-Vul、PySecDB、CyberSecEval、OWASP Juice Shop、OWASP WebGoatです。</li>
               </ul>
             </details>
-            <h3>データベースの54,630件は何を数えた数字か</h3>
+            <h3 id="first-update">データベースの54,630件は何を数えた数字か</h3>
             <p>ソフトウェア名、報告の識別番号、出典を記録し、同じ脆弱性を2機関が報告すれば2件と数えます。初回の週次更新で25か所すべてを確認でき、保存した報告は8か所分の20,047件から、9か所分の54,630件になりました。</p>
             <p>この更新で、追加34,321件、訂正42件、撤回・拒否246件を記録しました。追加分には過去に公表された報告も含みます。以前の記録も残すため、保存件数の増加と「追加」の件数は一致しません。</p>
             <details class="source-details"><summary>保存件数が34,583件増えたのに、追加が34,321件なのはなぜか</summary>
@@ -279,7 +279,7 @@
             <h3 id="context-repeat">6.7　同じコードをもう一度読ませても、同じ欠陥を指摘するか</h3>
             <p><strong>同じファイルを2回読ませても、どちらか一方でしか欠陥を指摘できない例がありました。</strong> 6.6節で関連ファイルを加えたときの差には、読み直すだけで生じる差も含まれている可能性があります。</p>
             <p>関連ファイルを追加できた131件を、表3cの結果別に四つのグループに分けました。それぞれから3件、計12件を選び、修正前のコードをCodexに読ませました。「変更ファイルだけ」と「関連ファイルも追加」を各2回、毎回新しい会話で試しました。</p>
-            <p>12件すべてで4回のレビューが完了しました。ただし、2件に関する7回は、資料だけでは指摘と欠陥が一致するか判断できず、採点を保留しました。表4は、4回とも採点できた残り10件の結果です。</p>
+            <p id="scoring-holds">12件すべてで4回のレビューが完了しました。ただし、2件に関する7回は、資料だけでは指摘と欠陥が一致するか判断できず、採点を保留しました。表4は、4回とも採点できた残り10件の結果です。</p>
             <div class="table-wrap" tabindex="0" role="region" aria-label="表4　同じ10件を各条件で2回ずつ読ませた結果">
               <table><caption>表4　同じ10件を各条件で2回ずつ読ませた結果</caption>
                 <thead><tr><th scope="col">AIに渡したファイル</th><th scope="col">公表された欠陥を指摘した回数</th><th scope="col">2回のうち片方だけで指摘した事例</th></tr></thead>
@@ -292,7 +292,7 @@
             <p>関連ファイルを加えた場合にだけ2回とも指摘できた例は、10件中0件でした。逆に、変更ファイルだけの場合に限って2回とも指摘できた例も0件でした。</p>
             <details class="source-details">
               <summary>採点方法と、147件全体に当てはめられない理由</summary>
-              <p>どのファイルを渡したかを伏せ、レビュー担当とは別の二つのAIが、指摘した箇所と原因を公開報告と照合しました。48回中6回は判定が分かれ、第三の採点者も独立に評価しました。人による採点は行っていません。</p>
+              <p id="scoring-differences">どのファイルを渡したかを伏せ、レビュー担当とは別の二つのAIが、指摘した箇所と原因を公開報告と照合しました。48回中6回は判定が分かれ、第三の採点者も独立に評価しました。人による採点は行っていません。</p>
               <p>6.6節のClaudeからCodexに変え、採点方法も変えたため、今回は48回の中だけで比較しました。前の実験で結果が分かれた例を多く選び、各条件を2回ずつしか試していません。147件全体で結果が変わる割合を知るには、無作為に選んだ事例で繰り返し測る必要があります。</p>
             </details>
 
@@ -335,10 +335,10 @@
               </table>
             </div>
             <p>複数の項目を同時に比べた影響を補正すると、Haikuのコマンドと結果の差は偶然の可能性が残りました。ここで数えたのは記載の有無です。作業全体の評価には実行記録やコードの差分、課題ごとに用意したテストも使いました。</p>
-            <h4>短縮版を別の45課題で試した結果</h4>
+            <h4 id="short-rules">短縮版を別の45課題で試した結果</h4>
             <p>ルール作成に使わなかった45課題で、各条件を1回ずつ試しました。Sonnetではルールなしに比べ、短縮版でコマンドと結果の記載が46.7ポイント、未確認事項の記載が26.7ポイント増えました。短縮版の再評価はSonnetとHaikuで行い、Opusでは行っていません。</p>
             <p>実験では作業を担当するサブエージェントにルールの本文を渡しました。通常の起動時にファイルを読み込むか、懸念の残る作業記録を人がどう評価するかは確認が必要です。また、AIが書いたテストの効果については、集計方法で差の大きさが変わるため、ここでは数値の掲載を見送りました。</p>
-            <p>Codex用の開発ルールは、通常の配置で24回とも全文が入力に含まれました。ただし、配置や上位のルールの長さによって指示が欠ける場合がありました。予定した48回の開発作業は未実施で、品質への効果は分かりません。どちらのルールも配布は保留しています。</p>
+            <p id="codex-input">Codex用の開発ルールは、通常の配置で24回とも全文が入力に含まれました。ただし、配置や上位のルールの長さによって指示が欠ける場合がありました。予定した48回の開発作業は未実施で、品質への効果は分かりません。どちらのルールも配布は保留しています。</p>
             <p class="paper-note"><a href="./overview.html#reporting">やさしい解説で読む　完了報告の読み方 →</a></p>
           </section>
           <section id="limitations">
@@ -384,8 +384,8 @@
                 <tr><th scope="row">加えて、安全と判断するにはコード上の根拠が必要と伝える</th><td>72/72回</td><td>0/24回</td></tr></tbody>
               </table>
             </div>
-            <p>別の実験では、Museで20体のAIに同じ16件をそれぞれ読ませ、誤った説明を信じるよう指示しました。14体は1件も見つけず、残る6体も各1件だけでした。同じ前提でレビュー担当を増やしても、見逃しが重なる場合があります。</p>
-            <h4>コード上の根拠を求めれば十分か</h4>
+            <p id="review-panel">別の実験では、Museで20体のAIに同じ16件をそれぞれ読ませ、誤った説明を信じるよう指示しました。14体は1件も見つけず、残る6体も各1件だけでした。同じ前提でレビュー担当を増やしても、見逃しが重なる場合があります。</p>
+            <h4 id="trust-context">コード上の根拠を求めれば十分か</h4>
             <p>Museに呼び出し元を見せず、36件を6条件で各2回、計432回調べました。誤った仕様書を信じるよう指示すると、弱点24件のうち1回目は8件、2回目は0件の検出でした。さらに専門チームが確認済みと書くと、どちらも0件でした。</p>
             <p>そこにコードの根拠を求める指示を加えると、2回とも24件すべてを検出しました。ただし、問題のない12件すべてにも警告を出しました。変更ファイルだけを通常の指示で読ませても同じ結果でした。見逃しと誤検知の両方で判断する必要があります。</p>
             <h4 id="two-choices">ほかのAIの結論を見せると、後から答えた全員が同じ間違いをしました</h4>
@@ -448,9 +448,8 @@
           </section>
         </div></div></article>
   </main>
-  <footer class="site-footer"><div class="shell footer-row"><p class="footer-media">検証結果を非エンジニア向けに読み物化した姉妹サイト <a href="https://guardrail-labo-media.pages.dev/">Guardrail Labo Media（読み物）</a> も公開しています。</p>
+  <footer class="site-footer"><div class="shell footer-notes"><p class="footer-media">検証結果を非エンジニア向けに読み物化した姉妹サイト <a href="https://guardrail-labo-media.pages.dev/">Guardrail Labo Media（読み物）</a> も公開しています。</p>
     <p class="license-note">© 2026 Guardrail Labo · 本文と導入ガイドは <a href="https://creativecommons.org/licenses/by/4.0/deed.ja" rel="license">CC BY 4.0</a> で利用できます。</p>
-    <nav aria-label="資料"><a href="./versions/">研究の問いと版の履歴</a><a href="./implementation-guide.md">導入ガイド（Markdown）</a></nav>
   </div></footer>
 </body>
 </html>

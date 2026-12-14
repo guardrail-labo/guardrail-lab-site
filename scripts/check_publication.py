@@ -24,6 +24,7 @@ def check_files():
 
 
 BASE_POLICY = "default-src 'none'; base-uri 'none'; form-action 'none'; img-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com"
+INDEX_SCRIPT = "ykgFPJ6srvMsjIMY5Og+1JWccNgdjQ+YMDr32mbOx0g="
 SCRIPTS = {
     "research.html": "XA0+99ApydqbfZPeGSAKZENl/8RbgjTx+HyFh+ofXW4=",
     "findings.html": "e7mmkZyqelFftavS2WWWvfQdnZE+fh9ysAhoFsKeyPQ="
@@ -85,6 +86,9 @@ class Page(HTMLParser):
                 if css in self.styles:
                     policy += f" 'sha256-{digest}'"
         script = SCRIPTS.get(self.path.name)
+        # The filter appears on the home page starting with edition 5.
+        if self.path == Path('index.html') or re.fullmatch(r'versions/v([5-9]|[1-9][0-9]+)/index\.html', self.path.as_posix()):
+            script = INDEX_SCRIPT
         self.require(self.script is None and self.scripts == ([script] if script else []),
                      'スクリプトの変更を確認してください')
         if script:
