@@ -376,3 +376,11 @@ caption { caption-side: top; color: var(--ink); font-weight: 700; padding-bottom
 .plan-body .progress-by-area tr > :first-child { width:auto; }
 .plan-body .progress-by-area tr > :last-child { width:8rem; text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums; }
 .plan-body .progress-by-area tbody th { font-weight:400; }
+
+.research-approach { margin-top:1.35rem; border-top:1px solid var(--line); max-width:52rem; }
+.research-approach > div { display:grid; grid-template-columns:5em minmax(0,1fr); gap:.75rem; padding:.75rem 0; border-bottom:1px solid var(--line); font-size:.98rem; line-height:1.65; }
+.research-approach dt { font-weight:700; }
+.research-approach dd { margin:0; }
+@media (max-width: 480px) {
+  .research-approach > div { grid-template-columns:1fr; gap:.2rem; }
+}
