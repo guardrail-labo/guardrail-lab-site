@@ -21,20 +21,44 @@
   </div></header>
   <main id="main" class="roadmap">
     <header class="paper-header"><div class="shell">
-      <p class="paper-series">研究計画　初版　／　<a href="./versions/#v5">研究報告 第5版</a> 時点</p>
+      <p class="paper-series">研究計画　第2版　／　<a href="./versions/#v5">研究報告 第5版</a> 時点</p>
       <h1>研究ロードマップと進捗</h1>
       <p class="paper-deck">AIが「問題なし」と答えたとき、人は何を確かめればいいのか。</p>
       <p class="paper-meta">目標は、セキュリティの専門家が身近にいないチームでも、AIが書いたコードを使ってよいか、自分たちで判断できるようにすることです。</p>
       <div id="progress" class="plan-progress">
-        <div><strong>約2<span>％</span></strong><p>構想全体の進み具合<br>主宰者の見立て</p></div>
+        <div><strong>約5<span>％</span></strong><p>構想全体の進み具合<br>私たちの見立て</p></div>
         <div><h2>今は、研究結果を確かめ直す段階です</h2>
           <p>AIが問題を見逃す条件がいくつか分かってきました。次は、別のAIや開発環境でも同じことが起きるかを調べます。</p>
-          <p>約2％は、研究から実務での検証、資料の配布までを含めた概算です。実験の件数から計算した割合ではありません。</p>
+          <p>約5％は、研究から実務での検証、各チームへの資料の配布までを見通した概算です。領域別の数字を単純に平均したものではありません。</p>
         </div>
       </div>
-      <nav class="plan-links" aria-label="このページの目次"><a href="#evidence">分かったこと</a><a href="#steps">ロードマップ</a><a href="#questions">研究すること</a><a href="#layers">改善すること</a><a href="#practice">実際に試すこと</a></nav>
+      <nav class="plan-links" aria-label="このページの目次"><a href="#areas">領域別の進捗</a><a href="#evidence">分かったこと</a><a href="#steps">ロードマップ</a><a href="#questions">研究すること</a><a href="#layers">改善すること</a><a href="#practice">実際に試すこと</a></nav>
     </div></header>
     <div class="shell plan-body">
+      <section id="areas" aria-labelledby="areas-title">
+        <h2 id="areas-title">領域別の進捗</h2>
+        <p>各領域で目指すところまで、どれくらい進んだかを私たちが見積もりました。実験の成功率や、問題を見つけられた割合とは異なります。</p>
+        <div class="table-wrap">
+          <table class="progress-by-area" aria-labelledby="areas-title">
+            <thead><tr><th scope="col">領域</th><th scope="col">進捗の目安</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">研究方針・全体設計</th><td>35%</td></tr>
+              <tr><th scope="row">研究・評価基盤の整備</th><td>15%</td></tr>
+              <tr><th scope="row">L1 開発方針</th><td>15%</td></tr>
+              <tr><th scope="row">L2 実行制御</th><td>3%</td></tr>
+              <tr><th scope="row">L3 静的検査</th><td>15%</td></tr>
+              <tr><th scope="row">L4 AIレビュー</th><td>20%</td></tr>
+              <tr><th scope="row">L5 人間の判断</th><td>2%</td></tr>
+              <tr><th scope="row">研究結果の信頼性確保</th><td>5%</td></tr>
+              <tr><th scope="row">継続的な自動改善</th><td>2%</td></tr>
+              <tr><th scope="row">実務での有効性検証</th><td>1%</td></tr>
+              <tr><th scope="row">一般配布・社会実装</th><td>1%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3>研究が進んでも、進捗率が下がることがあります</h3>
+        <p>たとえば、あるAIで効果があった対策が、別のAIでは逆に見逃しを増やすと分かったら、その違いが生まれる条件も調べる必要があります。新しい発見によって、ゴールまでに確かめたいことが増えるためです。</p>
+      </section>
       <section id="evidence">
         <h2>何が分かって、何がまだ分からないか</h2>
         <div class="plan-pair">

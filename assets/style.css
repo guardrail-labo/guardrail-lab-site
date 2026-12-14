@@ -372,3 +372,7 @@ caption { caption-side: top; color: var(--ink); font-weight: 700; padding-bottom
   .plan-body summary span { min-width:0; margin-right:.7rem; }
   .plan-body th, .plan-body td { padding:.6rem .32rem; font-size:.86rem; }
 }
+
+.plan-body .progress-by-area tr > :first-child { width:auto; }
+.plan-body .progress-by-area tr > :last-child { width:8rem; text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums; }
+.plan-body .progress-by-area tbody th { font-weight:400; }
