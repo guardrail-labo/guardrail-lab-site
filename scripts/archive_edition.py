@@ -39,10 +39,13 @@ def main():
         parser.error("既存の保存版は上書きできません")
     with tempfile.TemporaryDirectory(dir=destination.parent) as temp:
         archive = Path(temp) / destination.name
-        pages = {name: git('show', f'{commit}:{name}').decode() for name in PAGES}
+        names = PAGES
+        if git('ls-tree', '--name-only', commit, '--', 'roadmap.html').strip():
+            names += ('roadmap.html',)
+        pages = {name: git('show', f'{commit}:{name}').decode() for name in names}
         downloads = set(re.findall(r'href="\./(downloads/v[0-9.]+/rules\.md)"', pages['index.html']))
-        for name in PAGES + RESOURCES + tuple(sorted(downloads)):
-            if name in PAGES:
+        for name in names + RESOURCES + tuple(sorted(downloads)):
+            if name in pages:
                 content = archived_page(pages[name], args.edition, name).encode()
             else:
                 content = git('show', f'{commit}:{name}')
