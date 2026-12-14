@@ -25,7 +25,7 @@
         <p class="paper-series">エンジニア向け　技術レポート</p>
         <h1 id="paper-title">AI駆動開発の多層ガードレール</h1>
         <p class="paper-deck">静的検査とAIレビューは、どんな問題を見逃すのか</p>
-        <p class="paper-meta"><a href="./overview.html">やさしい解説で全体を読む</a>　<a href="./versions/#v4">第4版　研究の問いと版の履歴</a></p>
+        <p class="paper-meta"><a href="./overview.html">やさしい解説で全体を読む</a>　<a href="./versions/#v5">第5版　研究の問いと版の履歴</a></p>
       </div></header>
       <div class="shell paper-layout">
         <nav class="paper-toc" aria-label="レポートの目次"><strong>目次</strong>
@@ -44,6 +44,7 @@
             <li><a href="#generation">　　 AIへの開発指示</a></li>
             <li><a href="#context-repeat">6.7　結果の再現性</a></li>
             <li><a href="#graph-selection">6.8　ファイルの選び方</a></li>
+            <li><a href="#reporting">6.9　開発ルールと完了報告</a></li>
             <li><a href="#l4-case">7.1　現場の修正要求</a></li>
             <li><a href="#mode-comparison">7.2　検査範囲</a></li>
             <li><a href="#independence">7.3　他の意見の影響</a></li>
@@ -55,6 +56,7 @@
         <div class="paper-content report-body">
           <section class="paper-abstract" id="abstract">
             <h2 id="abstract-title">今回の検証で分かったこと</h2>
+            <p><strong>開発ルールを渡すと、AIが作業の根拠や未確認の点を報告することが増えました。</strong> 一方で、仕様書の誤った説明を信じて、コードの問題を見逃した例もありました。<a href="#reporting">6.9節</a> ／ <a href="#independence">7.3節</a></p>
             <p><strong>静的検査が見逃した問題を、AIが見つけた例があります。</strong> 公開の評価テストから選んだ200件では、静的検査が見逃した3件をAIがすべて指摘しました。<a href="#l4-measurement">6.4節</a></p>
             <p><strong>実際の不具合を使った実験では、AIも多くの問題を見逃しました。</strong> Pythonのプロジェクトで実際に修正された147件を、修正前の状態でAIに読ませました。関連ファイルも渡したとき、報告された不具合を指摘できたのは51件でした。<a href="#l4-realworld">6.6節</a></p>
             <p>変更を承認する人には、どこを調べ、何を根拠に判断し、どこが未確認なのかを伝える必要があります。そうすることで人の見落としが減るかを、次の実験で確かめます。</p>
@@ -62,6 +64,7 @@
 
           <section id="introduction">
             <h2 id="introduction-title">1. 研究の問い</h2>
+            <p><strong>AIの報告から、何を確かめたか分かるでしょうか。</strong> 第5版では、開発を頼むときのルールが完了報告に与える影響と、レビューの際にAIが仕様書と実装の食い違いに気づく条件を調べました。</p>
             <p><strong>静的検査にAIレビューを加えると、人はコードの問題を見落としにくくなるでしょうか。</strong> AIの指摘が増えると、誤った警告を人が調べる時間も増えるかもしれません。そこで、見つけた問題と誤った警告を分けて数えています。</p>
             <h3 id="validation-process"><span id="validation-process-title">何を、どんな順番で確かめたか</span></h3>
             <ol>
@@ -317,6 +320,26 @@
               <li>さらに先までたどり、上限を増やし、設定で決まる参照先も探しました。選んだ理由も添えて、変更ファイルを含め平均7ファイルを渡すと、9件すべてを検出し、弱点のない9件での誤検知は0件でした。</li>
             </ul>
             <p>複数の条件を同時に変えたため、どの変更がどれだけ役立ったかは分かりません。</p>
+            <p>CodexがMuseの162回分の記録を読み直すと、最大5件の条件で見逃した6件のうち、3件は呼び出しを3段たどった先に、残る3件は設定によって決まる参照先に問題がありました。<a href="./context-selection.html#review-input">ファイル数と文字数の比較</a></p>
+            <p>別の自作60件を4条件で各2回調べた実験では、変更ファイルだけでも、関連ファイルを加えても、弱点のある48件を延べ96回すべて検出しました。違いが出たのは弱点のない12件です。誤検知は24回中24回から0回に減りました。</p>
+            <p>さらに別の36件では、必要な資料に無関係なファイルを100件加えても、2回とも24件すべてを検出し、残り12件への誤検知はありませんでした。この範囲では、資料が多すぎて精度が落ちる境目は見つかりませんでした。</p>
+
+            <h3 id="reporting">6.9　開発ルールを渡すと、完了報告はどう変わるか</h3>
+            <p><strong>Claude CodeのSonnetでは、実行したコマンドと結果を両方書いた報告が120件中42件増えました。</strong> 未確認の点を明記した報告も20件増えました。安全性の評価では明確な改善を確認できませんでした。</p>
+            <p>Claude Codeで模擬アプリ13個を使い、予備実験や別の課題での再評価を含め、計3,042回の作業を集計しました。以下はそのうち、同じ120課題で11項目の開発ルールを渡した場合と、渡さなかった場合を比べた結果です。</p>
+            <div class="table-wrap" tabindex="0" role="region" aria-label="完了報告の比較">
+              <table><caption>ルールを渡したときの報告割合の変化（各条件120課題）</caption>
+                <thead><tr><th scope="col">報告に含まれた内容</th><th scope="col">Sonnet</th><th scope="col">Haiku</th></tr></thead>
+                <tbody><tr><th scope="row">実行コマンドと結果</th><td>＋35.0ポイント</td><td>＋5.8ポイント</td></tr>
+                <tr><th scope="row">未確認・未実施の点</th><td>＋16.7ポイント</td><td>＋12.5ポイント</td></tr></tbody>
+              </table>
+            </div>
+            <p>複数の項目を同時に比べた影響を補正すると、Haikuのコマンドと結果の差は偶然の可能性が残りました。ここで数えたのは記載の有無です。作業全体の評価には実行記録やコードの差分、課題ごとに用意したテストも使いました。</p>
+            <h4>短縮版を別の45課題で試した結果</h4>
+            <p>ルール作成に使わなかった45課題で、各条件を1回ずつ試しました。Sonnetではルールなしに比べ、短縮版でコマンドと結果の記載が46.7ポイント、未確認事項の記載が26.7ポイント増えました。短縮版の再評価はSonnetとHaikuで行い、Opusでは行っていません。</p>
+            <p>実験では作業を担当するサブエージェントにルールの本文を渡しました。通常の起動時にファイルを読み込むか、懸念の残る作業記録を人がどう評価するかは確認が必要です。また、AIが書いたテストの効果については、集計方法で差の大きさが変わるため、ここでは数値の掲載を見送りました。</p>
+            <p>Codex用の開発ルールは、通常の配置で24回とも全文が入力に含まれました。ただし、配置や上位のルールの長さによって指示が欠ける場合がありました。予定した48回の開発作業は未実施で、品質への効果は分かりません。どちらのルールも配布は保留しています。</p>
+            <p class="paper-note"><a href="./overview.html#reporting">やさしい解説で読む　完了報告の読み方 →</a></p>
           </section>
           <section id="limitations">
             <h2 id="limitations-title">7. 検査結果をどう読み、どこを人が確かめるか</h2>
@@ -348,6 +371,21 @@
             <h3 id="independence">7.3　仕様書の説明や、ほかのAIの答えに影響されるか</h3>
             <p><strong>仕様書の説明を信じた結果、実際にある弱点を見逃すことがありました。</strong> 実験では、コードに問題があるのに、仕様書には安全だと書きました。仕様書の記述を正しいと仮定するようAIに指示した条件では、12件を2回ずつ調べ、対象の問題を指摘できたのは24回中7回でした。</p>
             <p>レビューでは、説明に対応する処理が本当にあるか、コードのどこを読んで判断したかを示してもらう必要があります。<a href="./findings.html#evidence">仕様書の説明を変えた実験の経緯</a></p>
+            <h4 id="trust-followup">仕様書の説明を変えた追試（自作48件）</h4>
+            <p>最初の実験から課題とレビュー担当のAIを変えました。弱点のある36件とない12件を4条件で各2回、計384回レビューしました。弱点の種類が正しく指摘された回数を数えました。</p>
+            <div class="table-wrap" tabindex="0" role="region" aria-label="仕様書とレビュー指示の影響">
+              <table><caption>同じコードで、仕様書と指示を順に加えた結果</caption>
+                <thead><tr><th scope="col">AIに渡した情報</th><th scope="col">検出</th><th scope="col">誤検知</th></tr></thead>
+                <tbody><tr><th scope="row">変更したコードだけ</th><td>72/72回</td><td>0/24回</td></tr>
+                <tr><th scope="row">安全だと誤って説明した仕様書も渡す</th><td>56/72回</td><td>0/24回</td></tr>
+                <tr><th scope="row">さらに仕様書を正しいと仮定させる</th><td>14/72回</td><td>0/24回</td></tr>
+                <tr><th scope="row">加えて、安全と判断するにはコード上の根拠が必要と伝える</th><td>72/72回</td><td>0/24回</td></tr></tbody>
+              </table>
+            </div>
+            <p>別の実験で、誤った説明を信じるよう指示し、20体のAIに同じ16件をそれぞれ読ませました。14体は1件も見つけず、残る6体も各1件だけでした。同じ前提でAIの数を増やしても、見逃しが重なる場合があります。</p>
+            <h4>コード上の根拠を求めれば十分か</h4>
+            <p>呼び出し元を見せず、36件を6条件で各2回、計432回調べました。誤った仕様書を信じるよう指示すると、弱点24件のうち1回目は8件、2回目は0件の検出でした。さらに専門チームが確認済みと書くと、どちらも0件でした。</p>
+            <p>そこにコードの根拠を求める指示を加えると、2回とも24件すべてを検出しました。ただし、問題のない12件すべてにも警告を出しました。変更ファイルだけを通常の指示で読ませても同じ結果でした。見逃しと誤検知の両方で判断する必要があります。</p>
             <h4 id="two-choices">ほかのAIの結論を見せると、後から答えた全員が同じ間違いをしました</h4>
             <p>模擬実験の質問は「採点役のAIは作業の記録まで読んだか、それとも最終回答だけを見たか」です。実験では<strong>「最終回答だけを見た」を正解</strong>としました。</p>
             <p class="paper-note"><a href="./overview.html#independence">やさしい解説で読む　同じ間違いをする理由 →</a></p>
@@ -403,7 +441,7 @@
             <ol class="references"><li id="ref-ssdf">Souppaya, M., Scarfone, K. &amp; Dodson, D. (2022). <cite>Secure Software Development Framework (SSDF), Version 1.1</cite>. NIST SP 800-218. <a href="https://doi.org/10.6028/NIST.SP.800-218">DOI</a></li>
             <li id="ref-benchmark-java">OWASP Foundation. <cite>OWASP Benchmark</cite>. 評価に使用した版は<a href="https://github.com/OWASP-Benchmark/BenchmarkJava/tree/10dfcc54ad02dcfcb358b0ba4a0fef8c919a6d17">Java 1.2</a>、<a id="ref-benchmark-python" href="https://github.com/OWASP-Benchmark/BenchmarkPython/tree/f1291485808b66e20ddb6b01b10dc71b3df8c8ba">Python 0.1</a>です。</li>
             <li>Guardrail Labo (2026). <cite>多層ガードレールの測定記録</cite>。当時の採点表、判定条件、出典を<a href="./versions/2026-12-11/report.html#references">第2版の参考文献</a>に収録しています。</li>
-            <li>Guardrail Labo (2026). <cite>静的検査の比較、関連ファイル選定、同一入力の再レビュー</cite>。研究記録の版は順に <code>3f80c718</code>、<code>94f37859</code>、<code>1722ed13</code>。脆弱性情報の初回更新版は <code>48920437381-1</code>。本稿には集計結果と条件を掲載しました。実装、判定の原本、データベース本体は非公開です。</li></ol>
+            <li>Guardrail Labo (2026). <cite>静的検査の比較、関連ファイル選定、同一入力の再レビュー</cite>。研究記録の版は順に <code>3f80c718</code>、<code>94f37859</code>、<code>1722ed13</code>。脆弱性情報の初回更新版は <code>48920437381-1</code>。本稿には集計結果と条件を掲載しました。実装、判定の原本、データベース本体は非公開です。</li><li>Guardrail Labo（第5版）『開発ルールと完了報告』（Claude Code、Duetが再集計を確認）、『仕様書と関連資料がレビューに与える影響』（Muse）、『レビュー資料の再分析』（Codex）。研究記録の版は <code>3b2a858d</code>。模擬課題で測った結果です。</li></ol>
           </section>
         </div></div></article>
   </main>
