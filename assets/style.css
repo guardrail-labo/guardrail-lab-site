@@ -378,7 +378,7 @@ caption { caption-side: top; color: var(--ink); font-weight: 700; padding-bottom
 .plan-body .progress-by-area tbody th { font-weight:400; }
 
 .research-approach { margin-top:1.35rem; border-top:1px solid var(--line); max-width:52rem; }
-.research-approach > div { display:grid; grid-template-columns:5em minmax(0,1fr); gap:.75rem; padding:.75rem 0; border-bottom:1px solid var(--line); font-size:.98rem; line-height:1.65; }
+.research-approach > div { display:grid; grid-template-columns:9em minmax(0,1fr); gap:.75rem; padding:.75rem 0; border-bottom:1px solid var(--line); font-size:.98rem; line-height:1.65; }
 .research-approach dt { font-weight:700; }
 .research-approach dd { margin:0; }
 @media (max-width: 480px) {
