@@ -200,6 +200,7 @@ caption { caption-side: top; color: var(--ink); font-weight: 700; padding-bottom
 .story-intro { margin-top: 1.2rem; font-size: 1.09rem; color: var(--muted); }
 .reader-story .paper-content { line-height: 2; }
 .reader-story blockquote { margin: 1.3rem 0; padding: .8rem 1.2rem; border-left: .2rem solid var(--accent); background: var(--wash); font-weight: 700; }
+.report-edition { display: inline-block; margin-right: .45em; padding: .12em .7em; border-radius: .35em; background: var(--accent-dark); color: var(--paper); line-height: 1.55; white-space: nowrap; }
 .paper-series { color: var(--accent-dark); font-weight: 700; margin-bottom: .65rem; }
 .report-body h3 { margin-top: 1.75rem; }
 .report-body table th:first-child { min-width: 4rem; }
