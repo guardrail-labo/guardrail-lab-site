@@ -40,14 +40,18 @@
           <p class="paper-series">第5版　最新版</p>
           <p><a href="../roadmap.html#areas">研究ロードマップ 第2版</a>では、11領域の進み具合を整理し、研究から実務での検証、配布までを見通して全体の目安を更新しました。研究報告は第5版のままです。<a href="https://github.com/guardrail-labo/guardrail-lab-site/blob/b05180076b856a7488e7226d16fbaf262537c7fb/roadmap.html">ロードマップ初版の記録</a></p>
           <h2 id="current-version-title">AIの報告から、何を確かめたか分かるか</h2>
-          <p>開発ルールを渡すと、AIがテストの結果や未確認の点を報告する機会が増えました。一方、レビューでは、仕様書に「確認済み」と書かれているだけで、実際の問題を見逃すことがありました。</p>
+          <p>開発ルールを渡すと、AIがテストの結果や未確認の点を報告する機会が増えました。別の実験では、誤った仕様書を信じるように指示すると、Museが実際の問題を見逃すことがありました。</p>
           <p>人が判断する手がかりとして、AIが何を読んだか、どんな根拠を示したかを調べました。人の承認ミスが減るかは引き続き検証課題です。</p>
           <p><a href="../overview.html#reporting">やさしい解説</a> ／ <a href="../report.html#reporting">開発ルールの比較</a> ／ <a href="../report.html#independence">仕様書の影響</a> ／ <a href="../context-selection.html#review-input">関連ファイルの再分析</a></p>
           <p><a href="../index.html">トップ</a> ／ <a href="../findings.html">研究成果一覧</a> ／ <a href="../report.html">技術レポート</a></p>
+          <h3 id="muse-correction">訂正　仕様書を信じるよう指示した実験の検証範囲</h3>
+          <p>研究報告の第3版から第5版と、研究ロードマップの初版・第2版で、レビューに使ったAIの説明が不足していました。最初の実験（24回中7回検出）も追試（72回中14回検出）も、Museの1経路だけで行いました。別のAIでも同じ傾向が出るかは、まだ確かめていません。</p>
+          <p>第5版の<a href="../report.html#trust-followup">技術レポート7.3節</a>には、別のAIで追試したように読める記述がありました。新しい課題を使い、追試の各回でMuseのレビュー担当を入れ替えたことが分かるように訂正しました。実験結果の数値と版番号は変えていません。過去の保存版は公開当時のままです。</p>
         </section>
         <section id="v4" aria-labelledby="v4-title">
           <p class="paper-series">第4版　保存版</p>
           <h2 id="v4-title">AIの指摘を読むと、人の見落としは減るか</h2>
+          <p class="paper-note"><a href="#muse-correction">仕様書を信じるよう指示した実験についての訂正</a></p>
           <p>静的検査が見逃した問題をAIが見つけた例がある一方、AI自身が見逃したり、手元の情報だけで誤った警告を出したりする例もありました。次は、人が承認を誤った件数と確認にかかった時間も測る計画です。</p>
           <p>この版では、既存の結果を読み直し、実験の条件と数字の意味を補いました。非エンジニア向けの解説と技術レポートをテーマごとに結びました。新たな実験結果の追加はありません。</p>
           <p><a href="./v4/report.html#introduction">研究の問い</a> ／ <a href="./v4/report.html#future-work">次の検証</a> ／ <a href="./v4/overview.html#next">承認前の確認事項</a></p>
@@ -57,6 +61,7 @@
         <section id="v3">
           <p class="paper-series">第3版　改稿前の保存版</p>
           <h2>同じコードを読ませても、AIの指摘は変わるか</h2>
+          <p class="paper-note"><a href="#muse-correction">仕様書を信じるよう指示した実験についての訂正</a></p>
           <p>実際の修正事例から12件を選んで再度調べました。全条件を採点できた10件のうち、変更したファイルだけを2回読ませると、3件では片方の回にしか問題を指摘できませんでした。関連ファイルの効果と、読み直したときのばらつきを分けて考える必要が出てきました。</p>
           <p><a href="./v3/report.html#introduction">当時の問い</a> ／ <a href="./v3/report.html#context-repeat">12件の追試</a> ／ <a href="./v3/report.html#future-work">当時の課題</a></p>
           <p><a href="./v3/index.html">トップ</a> ／ <a href="./v3/overview.html">やさしい解説</a> ／ <a href="./v3/report.html">技術レポート</a> ／ <a href="./v3/context-selection.html">関連ファイルの選び方</a> ／ <a href="./v3/findings.html">研究成果一覧</a></p>
