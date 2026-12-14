@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; img-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; img-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'sha256-ykgFPJ6srvMsjIMY5Og+1JWccNgdjQ+YMDr32mbOx0g='">
   <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="google-site-verification" content="MyW4Qf3a0NyGln0EnzD2soD0752QJiawCKtX0Sq_Cx8" />
@@ -18,7 +18,7 @@
 <body>
   <a class="skip-link" href="#main">本文へ移動</a>
   <header class="site-header"><div class="shell header-row"><a class="brand" href="./index.html" aria-label="Guardrail Labo トップ"><span class="brand-mark" aria-hidden="true"></span>Guardrail <span class="brand-lab">Labo</span></a>
-    <nav class="header-nav" aria-label="サイト内ナビゲーション"><a href="index.html" aria-current="page">プロジェクト概要</a><a href="findings.html">研究成果</a><a href="report.html">技術レポート</a><a href="overview.html">やさしい解説</a><a href="roadmap.html">ロードマップ</a><a href="https://guardrail-labo-media.pages.dev/">読み物（メディア） <span aria-hidden="true">↗</span></a><a class="profile-btn" href="https://www.linkedin.com/in/msyr/"><span class="li-badge" aria-hidden="true">in</span>著者プロフィール</a></nav>
+    <nav class="header-nav" aria-label="サイト内ナビゲーション"><a href="index.html" aria-current="page">プロジェクト概要</a><a class="index-link" href="#result-index">研究索引</a><a href="findings.html">研究成果</a><a href="report.html">技術レポート</a><a href="overview.html">やさしい解説</a><a href="roadmap.html">ロードマップ</a><a href="https://guardrail-labo-media.pages.dev/">読み物（メディア） <span aria-hidden="true">↗</span></a><a class="profile-btn" href="https://www.linkedin.com/in/msyr/"><span class="li-badge" aria-hidden="true">in</span>著者プロフィール</a></nav>
   </div></header>
   <main id="main">
     <section class="hero" id="top">
@@ -46,6 +46,103 @@
         </section>
       </div>
     </section>
+
+    <nav id="result-index" aria-labelledby="index-title">
+      <div class="shell">
+        <div class="index-heading">
+          <h2 id="index-title">研究結果の索引</h2>
+          <div class="index-tools" hidden>
+            <span id="index-count" role="status"></span>
+            <label class="index-search">
+              <input type="search" aria-label="研究結果をキーワードで絞り込む" aria-controls="index-groups" placeholder="キーワードで絞り込む">
+            </label>
+          </div>
+        </div>
+        <div id="index-groups">
+          <div class="index-group" data-terms="L1 ルール 開発ルール プロンプト 開発方針">
+            <h3>AIへの開発指示</h3>
+            <ul>
+              <li><a href="./findings.html#policy" data-terms="指示 予防 安全性 セキュリティ 弱点 216 648">頼み方で問題は減る？</a></li>
+              <li><a href="./findings.html#reporting" data-terms="Claude Code CLAUDE.md 未確認 報告書 作業報告 確認漏れ 承認 120 Sonnet 根拠 テスト">完了報告の詳しさ</a></li>
+              <li><a href="./report.html#reporting" data-terms="Claude Code モデル 比較 完了報告 120 3042 3,042">SonnetとHaikuの差</a></li>
+              <li><a href="./report.html#short-rules" data-terms="Claude Code 短縮 規約 指示 CLAUDE.md 45 完了報告">短いルールでも効く？</a></li>
+              <li><a href="./report.html#codex-input" data-terms="AGENTS.md 規約 長さ 読み込み 全文 24">Codexに届いた指示</a></li>
+            </ul>
+          </div>
+          <div class="index-group" data-terms="L4 コードレビュー">
+            <h3>AIレビューの精度</h3>
+            <ul>
+              <li><a href="./findings.html#related-files" data-terms="関連ファイル 変更ファイル 147 誤り 見落とし">関連資料と見逃し</a></li>
+              <li><a href="./findings.html#related-files-repeat" data-terms="再現性 再レビュー 安定性 読み直し Codex 同じ入力 再読 追試">同じコードで別の答え？</a></li>
+              <li><a href="./findings.html#false-alarms" data-terms="関連ファイル 誤警告 警告 実装 関数">呼び出し先と誤検知</a></li>
+              <li><a href="./findings.html#models" data-terms="静的検査 生成コード 精度 比較 648 14件">モデルによる指摘の差</a></li>
+              <li><a href="./report.html#l4-followup" data-terms="名前 変更 Claude Code 誤検知 3543 3,543">コメントや変数名の影響</a></li>
+            </ul>
+          </div>
+          <div class="index-group" data-terms="L4 AIレビュー 仕様書 信用 信頼">
+            <h3>仕様書と判断の偏り</h3>
+            <ul>
+              <li><a href="./report.html#context-inputs" data-terms="関連ファイル 見逃し 72">正しい仕様を添えた結果</a></li>
+              <li><a href="./findings.html#evidence" data-terms="Muse 確認済み 誤った仕様 信頼 見逃し 見落とし 最初の検証 24">仕様と実装の食い違い</a></li>
+              <li><a href="./report.html#trust-followup" data-terms="Muse 見逃し 追試 正しい前提 信頼 14/72 384">「確認済み」と見逃し</a></li>
+              <li><a href="./report.html#trust-context" data-terms="Muse 誤警告 コード上の根拠 呼び出し元 432">根拠を求めても誤検知？</a></li>
+              <li><a href="./report.html#review-panel" data-terms="Muse 20体 複数AI 同じ間違い 14体">20体での見逃しの偏り</a></li>
+            </ul>
+          </div>
+          <div class="index-group" data-terms="エージェント チーム 複数のAI">
+            <h3>複数AIの協調</h3>
+            <ul>
+              <li><a href="./findings.html#independent-reviews" data-terms="同調 意見の一致 偏り 独立 判断 間違い 多数決">全員一致なら安心？</a></li>
+              <li><a href="./findings.html#coordination" data-terms="分担 未実行 二重実行 89">作業の重複や抜け</a></li>
+              <li><a href="./findings.html#capacity" data-terms="リソース 制限 割り当て 予約 上限 API 192 L2">緊急時の利用枠</a></li>
+              <li><a href="./findings.html#rules" data-terms="規約 管理 肥大化 L1">ルールの増え方</a></li>
+              <li><a href="./findings.html#ownership" data-terms="分担 誰もやらない 参加 97">担当者が決まらない条件</a></li>
+            </ul>
+          </div>
+          <div class="index-group" data-terms="L3 検査ツール">
+            <h3>静的検査の精度</h3>
+            <ul>
+              <li><a href="./report.html#static-results" data-terms="公開テスト 見逃し 弱点 529 550 61 631 96.18">検出率と誤検知率</a></li>
+              <li><a href="./findings.html#static-checks" data-terms="複数 ツール 組み合わせ 追加 誤警告 誤検知 114">Semgrepとの併用</a></li>
+              <li><a href="./findings.html#extra-review" data-terms="AIレビュー 追加 見落とし 公開テスト 200 Claude">AIが補えた見逃し</a></li>
+              <li><a href="./findings.html#scope" data-terms="ファイル 対象外 全体 PR 差分 範囲">変更ファイルだけの検査</a></li>
+              <li><a href="./findings.html#extra-review-real" data-terms="Python 修正前 AIレビュー 見逃し 0/147 49/147">実際の欠陥147件</a></li>
+            </ul>
+          </div>
+          <div class="index-group" data-terms="L4 AIレビュー 関連資料 選定">
+            <h3>関連ファイルの選び方</h3>
+            <ul>
+              <li><a href="./findings.html#selection" data-terms="履歴 参照先 自動選定">自動で選べる範囲</a></li>
+              <li><a href="./context-selection.html#co-change" data-terms="同時変更 Git 8285 8,285 プロジェクト">一緒に編集された履歴</a></li>
+              <li><a href="./context-selection.html#imports" data-terms="履歴 依存関係 172">変更していない参照先</a></li>
+              <li><a href="./context-selection.html#matching-tests" data-terms="テストファイル 履歴 名前 19415">対応するテストの探し方</a></li>
+              <li><a href="./context-selection.html#review-input" data-terms="トークン 文字数 見逃し 判定 46% Muse Codex 162">資料を減らすと？</a></li>
+            </ul>
+          </div>
+          <div class="index-group" data-terms="実務 コード 実例 AIレビュー">
+            <h3>開発現場でのレビュー</h3>
+            <ul>
+              <li><a href="./findings.html#project-reviews" data-terms="プルリクエスト 変更申請 承認 GitHub 合格 静的検査 56 6件">検査通過後のPRの指摘</a></li>
+              <li><a href="./findings.html#project-reviews-follow-up" data-terms="PR プルリクエスト 修正依頼 修正内容 セキュリティ プライバシー">修正を求めた理由</a></li>
+              <li><a href="./findings.html#related-files-real" data-terms="Python 147 Claude 関連ファイル 変更ファイル">実際の不具合と関連資料</a></li>
+              <li><a href="./report.html#scoring-holds" data-terms="Codex 再現性 12件 結論 同じコード 読み直し">採点を保留した理由</a></li>
+              <li><a href="./report.html#scoring-differences" data-terms="判定 評価 採点者 不一致 意見 48">AIの採点が割れた回数</a></li>
+            </ul>
+          </div>
+          <div class="index-group" data-terms="自動化">
+            <h3>検査の仕組みと運用</h3>
+            <ul>
+              <li><a href="./mode-comparison.html#results" data-terms="PR 静的検査 検査範囲 6件 L3">CIとGitHub APIの比較</a></li>
+              <li><a href="./mode-comparison.html#graphs" data-terms="グラフ 関連ファイル Security Graph PR CI GitHub">検査範囲を図で見る</a></li>
+              <li><a href="./report.html#sources" data-terms="情報源 25 データベース DB CVE">脆弱性情報の収集先</a></li>
+              <li><a href="./report.html#first-update" data-terms="脆弱性 情報 データベース DB 54,630 54630 収録">初回更新で集めた情報</a></li>
+              <li><a href="./context-selection.html#endurance" data-terms="3時間 負荷 耐久 メモリ 性能 関連ファイル">資料作成の連続試験</a></li>
+            </ul>
+          </div>
+        </div>
+        <p class="index-empty" hidden>該当する項目がありません。<button type="button">絞り込みを解除</button></p>
+      </div>
+    </nav>
 
     <section class="section" id="research" aria-labelledby="research-title">
       <div class="shell">
@@ -119,9 +216,49 @@
       </div>
     </div></section>
   </main>
-  <footer class="site-footer"><div class="shell footer-row"><p class="footer-media">検証結果を非エンジニア向けに読み物化した姉妹サイト <a href="https://guardrail-labo-media.pages.dev/">Guardrail Labo Media（読み物）</a> も公開しています。</p>
+  <footer class="site-footer"><div class="shell footer-notes"><p class="footer-media">検証結果を非エンジニア向けに読み物化した姉妹サイト <a href="https://guardrail-labo-media.pages.dev/">Guardrail Labo Media（読み物）</a> も公開しています。</p>
     <p class="license-note">© 2026 Guardrail Labo · 本文と導入ガイドは <a href="https://creativecommons.org/licenses/by/4.0/deed.ja" rel="license">CC BY 4.0</a> で利用できます。</p>
-    <nav aria-label="資料"><a href="./versions/">研究の問いと版の履歴</a><a href="./implementation-guide.md">導入ガイド（Markdown）</a></nav>
   </div></footer>
+  <script>
+    const directory = document.getElementById('result-index');
+    const search = directory.querySelector('input');
+    const count = document.getElementById('index-count');
+    const empty = directory.querySelector('.index-empty');
+    const normalize = text => text.normalize('NFKC').toLowerCase().replace(/[\s,、]/g, '');
+    const groups = Array.from(directory.querySelectorAll('.index-group'), group => {
+      const topic = group.querySelector('h3').textContent + group.dataset.terms;
+      const links = Array.from(group.querySelectorAll('a'), link => ({
+        row: link.parentElement,
+        words: normalize(topic + link.textContent + link.dataset.terms)
+      }));
+      return { group, links };
+    });
+
+    function filterIndex() {
+      const terms = search.value.trim().split(/\s+/).map(normalize);
+      let total = 0;
+      for (const { group, links } of groups) {
+        let matches = 0;
+        for (const { row, words } of links) {
+          row.hidden = !terms.every(term => words.includes(term));
+          if (!row.hidden) matches++;
+        }
+        group.hidden = !matches;
+        total += matches;
+      }
+      count.textContent = total + '項目';
+      empty.hidden = total > 0;
+    }
+
+    search.addEventListener('input', filterIndex);
+    empty.querySelector('button').addEventListener('click', () => {
+      search.value = '';
+      filterIndex();
+      search.focus();
+    });
+    window.addEventListener('pageshow', filterIndex);
+    filterIndex();
+    directory.querySelector('.index-tools').hidden = false;
+  </script>
 </body>
 </html>
