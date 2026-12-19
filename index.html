@@ -24,7 +24,8 @@
     <section class="hero" id="top">
       <div class="shell project-opening">
         <div id="why">
-          <p class="edition"><a href="./versions/#v5">第5版　研究の問いと版の履歴 →</a></p>
+          <p class="edition"><a href="./versions/#v6">第6版　研究の問いと版の履歴 →</a></p>
+          <p><a href="./overview.html#measurements">第6版の問い　2回目にAIの指摘が消えたら、もう安心？</a></p>
           <h1 id="hero-title"><span>AIが書いたコードを</span><span>確かめる。</span></h1>
           <p class="hero-description" id="why-title">AIにどこまで開発を任せられるのか。どこから人間が確認しなければならないのか。そして、その境界は何によって変わるのか。</p>
           <dl class="research-approach" aria-label="Guardrail Laboの3つの取り組み">
@@ -66,9 +67,10 @@
             <h3 id="context-selection-title">AIに関連ファイルを渡しても、<wbr>見逃しが減るとは限りません</h3>
             <div>
               <p>問題のあるコードを24件用意し、AIにそれぞれ3回ずつ読ませました。変更したファイルだけで問題を指摘できたのは72回中27回。人が選んだ関連ファイルも渡し、呼び出し先の処理まで読めるようにすると、72回中70回に増えました。</p>
-              <p>ところが、実際に修正された不具合147件で試すと、関連ファイルを加えて初めて見つかったものが10件、逆に見逃したものが8件ありました。</p>
+              <p>ところが、実際に修正された不具合147件をClaudeが調べると、関連ファイルを加えて初めて見つかったものが10件、逆に見逃したものが8件ありました。</p>
               <a href="./report.html#l4-realworld">147件の結果と内訳 →</a>
-              <a href="./findings.html#related-files">同じコードを2回読ませた結果 →</a>
+              <p>そこから選んだ事例をCodexが読み直しました。全条件を採点できた10件では、どちらの渡し方でも20回中9回、問題を指摘できました。2回とも指摘できたのは変更ファイルだけで3件、関連ファイルも渡すと4件。合計からは見えない違いです。</p>
+              <a href="./findings.html#related-files-counts">同じコードを2回読ませた結果 →</a>
             </div>
           </article>
           <article id="evaluation">
@@ -155,6 +157,9 @@
             <ul>
               <li><a href="./findings.html#related-files" data-terms="関連ファイル 変更ファイル 147 誤り 見落とし">関連資料と見逃し</a></li>
               <li><a href="./findings.html#related-files-repeat" data-terms="再現性 再レビュー 安定性 読み直し Codex 同じ入力 再読 追試">同じコードで別の答え？</a></li>
+              <li><a href="./findings.html#related-files-counts" data-terms="Codex 再集計 9/20 回数 件数 6件 5件 関連ファイル 第6版">一度でも見つけた欠陥は何件？</a></li>
+              <li><a href="./report.html#repeat-breakdown" data-terms="Codex 9/20 20回中9回 10件 3件 4件 表4 再現性 一致 第6版">同じ9回の内訳</a></li>
+              <li><a href="./overview.html#measurements" data-terms="承認 再確認 見逃し 読み直し 2回目 第6版">2回目に指摘が消えたら</a></li>
               <li><a href="./findings.html#false-alarms" data-terms="関連ファイル 誤警告 警告 実装 関数">呼び出し先と誤検知</a></li>
               <li><a href="./findings.html#models" data-terms="静的検査 生成コード 精度 比較 648 14件">モデルによる指摘の差</a></li>
               <li><a href="./report.html#l4-followup" data-terms="名前 変更 Claude Code 誤検知 3543 3,543">コメントや変数名の影響</a></li>

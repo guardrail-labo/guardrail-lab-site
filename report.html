@@ -6,12 +6,12 @@
   <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="静的検査とAIレビューで、何を見つけ、何を見逃したか。公開の評価テスト、実際の修正履歴、開発チームの記録を使って調べました。">
-  <meta property="og:title" content="AI駆動開発の多層ガードレール（第5版）｜Guardrail Labo">
+  <meta property="og:title" content="AI駆動開発の多層ガードレール（第6版）｜Guardrail Labo">
   <meta property="og:description" content="静的検査とAIレビューで、何を見つけ、何を見逃したか。公開の評価テスト、実際の修正履歴、開発チームの記録を使って調べました。">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://guardrail-labo.github.io/guardrail-lab-site/report.html">
   <link rel="canonical" href="https://guardrail-labo.github.io/guardrail-lab-site/report.html">
-  <title>AI駆動開発の多層ガードレール（第5版）｜Guardrail Labo</title>
+  <title>AI駆動開発の多層ガードレール（第6版）｜Guardrail Labo</title>
   <link rel="stylesheet" href="./assets/style.css">
 </head>
 <body>
@@ -22,10 +22,10 @@
   <main id="main">
     <article class="paper" aria-labelledby="paper-title">
       <header class="paper-header"><div class="shell">
-        <p class="paper-series"><span class="report-edition">第5版</span> エンジニア向け　技術レポート</p>
+        <p class="paper-series"><span class="report-edition">第6版</span> エンジニア向け　技術レポート</p>
         <h1 id="paper-title">AI駆動開発の多層ガードレール</h1>
-        <p class="paper-deck">静的検査とAIレビューは、どんな問題を見逃すのか</p>
-        <p class="paper-meta"><a href="./overview.html">やさしい解説で全体を読む</a>　<a href="./versions/#v5">研究の問いと版の履歴</a></p>
+        <p class="paper-deck">AIが同じ問題をもう一度指摘できるかを確かめる</p>
+        <p class="paper-meta"><a href="./overview.html">やさしい解説で全体を読む</a>　<a href="./versions/#v6">研究の問いと版の履歴</a></p>
       </div></header>
       <div class="shell paper-layout">
         <nav class="paper-toc" aria-label="レポートの目次"><strong>目次</strong>
@@ -43,6 +43,7 @@
             <li><a href="#l4-realworld">6.6　実際の不具合</a></li>
             <li><a href="#generation">　　 AIへの開発指示</a></li>
             <li><a href="#context-repeat">6.7　結果の再現性</a></li>
+            <li><a href="#repeat-breakdown">同じ9回の内訳</a></li>
             <li><a href="#graph-selection">6.8　ファイルの選び方</a></li>
             <li><a href="#reporting">6.9　開発ルールと完了報告</a></li>
             <li><a href="#l4-case">7.1　現場の修正要求</a></li>
@@ -56,6 +57,7 @@
         <div class="paper-content report-body">
           <section class="paper-abstract" id="abstract">
             <h2 id="abstract-title">今回の検証で分かったこと</h2>
+            <p><strong>指摘できた回数が同じでも、2回とも指摘できた欠陥の数は違いました。</strong> Codexで全条件を採点できた10件では、変更ファイルだけでも関連ファイルを加えても、公表された欠陥と一致したのは各20回中9回です。そのうち2回とも一致した欠陥はそれぞれ10件中3件と4件でした。<a href="#repeat-breakdown">6.7節の内訳</a></p>
             <p><strong>開発ルールを渡すと、AIが作業の根拠や未確認の点を報告することが増えました。</strong> 別の実験では、Museが仕様書の誤った説明を信じて、コードの問題を見逃した例がありました。<a href="#reporting">6.9節</a> ／ <a href="#independence">7.3節</a></p>
             <p><strong>静的検査が見逃した問題を、AIが見つけた例があります。</strong> 公開の評価テストから選んだ200件では、静的検査が見逃した3件をAIがすべて指摘しました。<a href="#l4-measurement">6.4節</a></p>
             <p><strong>実際の不具合を使った実験では、AIも多くの問題を見逃しました。</strong> Pythonのプロジェクトで実際に修正された147件を、修正前の状態でAIに読ませました。関連ファイルも渡したとき、報告された不具合を指摘できたのは51件でした。<a href="#l4-realworld">6.6節</a></p>
@@ -64,7 +66,7 @@
 
           <section id="introduction">
             <h2 id="introduction-title">1. 研究の問い</h2>
-            <p><strong>AIの報告から、何を確かめたか分かるでしょうか。</strong> 第5版では、開発を頼むときのルールが完了報告に与える影響と、レビューの際にAIが仕様書と実装の食い違いに気づく条件を調べました。</p>
+            <p><strong>問題を指摘できた回数が同じなら、同じように頼れるでしょうか。</strong> 第6版では、<a href="./versions/v5/report.html#context-repeat">第5版の表4</a>を、レビューの回数と欠陥の件数に分けて読み直します。追加の実験は行っていません。</p>
             <p><strong>静的検査にAIレビューを加えると、人はコードの問題を見落としにくくなるでしょうか。</strong> AIの指摘が増えると、誤った警告を人が調べる時間も増えるかもしれません。そこで、見つけた問題と誤った警告を分けて数えています。</p>
             <h3 id="validation-process"><span id="validation-process-title">何を、どんな順番で確かめたか</span></h3>
             <ol>
@@ -289,7 +291,21 @@
                 </tbody>
               </table>
             </div>
-            <p>関連ファイルを加えた場合にだけ2回とも指摘できた例は、10件中0件でした。逆に、変更ファイルだけの場合に限って2回とも指摘できた例も0件でした。</p>
+            <h4 id="repeat-breakdown">20回中9回を、欠陥ごとに数え直す</h4>
+            <p>Codexが同じ欠陥を2回とも指摘すれば、表4では2回と数えます。そこで、4回すべてを採点できた10件について、各条件で公表された欠陥の箇所と原因が何回一致したかを集計しました。部分一致は含めません。</p>
+            <div class="table-wrap" tabindex="0" role="region" aria-label="表4補足　欠陥ごとの一致回数">
+              <table><caption>表4補足　各条件で同じ10件を2回ずつレビューした内訳</caption>
+                <thead><tr><th scope="col">入力条件</th><th scope="col">2回とも一致</th><th scope="col">1回だけ一致</th><th scope="col">一致なし</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">変更ファイルだけ</th><td>3件</td><td>3件</td><td>4件</td></tr>
+                  <tr><th scope="row">関連ファイルも追加</th><td>4件</td><td>1件</td><td>5件</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>変更ファイルだけなら3件×2回＋3件×1回、関連ファイルも加えると4件×2回＋1件×1回で、ともに9回です。少なくとも1回一致した欠陥は順に6件と5件です。一度でも見つけた件数は変更ファイルだけの方が多く、2回とも見つけた件数は関連ファイルを加えた方が多くなりました。</p>
+            <p>第5版の「0件」は、一方で2回とも一致し、もう一方では一度も一致しなかった欠陥の数です。どちらの方向でも0/10件でした。片方で1回一致した場合との区別を明確にしました。</p>
+            <p>前の実験で結果が分かれた事例を多く含み、各条件で2回しか試していません。この差から関連ファイルを加える効果や、人が見落とす確率は推定できません。次は無作為に選んだ事例で、見つけた欠陥の件数と指摘の再現性を分けて調べます。</p>
+            <p class="paper-note"><a href="./overview.html#measurements">やさしい解説で読む　2回目に指摘が消えたら</a></p>
             <details class="source-details">
               <summary>採点方法と、147件全体に当てはめられない理由</summary>
               <p id="scoring-differences">どのファイルを渡したかを伏せ、レビュー担当とは別の二つのAIが、指摘した箇所と原因を公開報告と照合しました。48回中6回は判定が分かれ、第三の採点者も独立に評価しました。人による採点は行っていません。</p>

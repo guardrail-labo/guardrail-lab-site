@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta name="robots" content="noindex">
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; img-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="AIにどこまで任せ、人は何を確かめるのか。Guardrail Laboがこれから調べる問い、5つのガードレールの改善案、開発現場での検証計画と進捗を紹介します。">
+  <meta property="og:title" content="研究ロードマップと進捗｜Guardrail Labo">
+  <meta property="og:description" content="AIにどこまで任せ、人は何を確かめるのか。Guardrail Laboがこれから調べる問い、5つのガードレールの改善案、開発現場での検証計画と進捗を紹介します。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://guardrail-labo.github.io/guardrail-lab-site/roadmap.html">
+  <link rel="canonical" href="https://guardrail-labo.github.io/guardrail-lab-site/roadmap.html">
+  <title>研究ロードマップと進捗｜Guardrail Labo</title>
+  <link rel="stylesheet" href="./assets/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <header class="site-header"><div class="shell header-row"><a class="brand" href="./index.html" aria-label="Guardrail Labo トップ"><span class="brand-mark" aria-hidden="true"></span>Guardrail <span class="brand-lab">Labo</span></a>
+    <nav class="header-nav" aria-label="サイト内ナビゲーション"><a href="index.html">プロジェクト概要</a><a href="findings.html">研究成果</a><a href="report.html">技術レポート</a><a href="overview.html">やさしい解説</a><a href="roadmap.html" aria-current="page">ロードマップ</a><a href="https://guardrail-labo-media.pages.dev/">読み物（メディア） <span aria-hidden="true">↗</span></a><a class="profile-btn" href="https://www.linkedin.com/in/msyr/"><span class="li-badge" aria-hidden="true">in</span>著者プロフィール</a></nav>
+  </div></header>
+  <aside class="shell archive-banner" aria-label="保存版">第5版の保存資料　<a href="../index.html#v5">この版の研究の問い</a>　<a href="../../roadmap.html">最新版を読む</a></aside>
+  <main id="main" class="roadmap">
+    <header class="paper-header"><div class="shell">
+      <p class="paper-series">研究計画　第3版　／　<a href="../#v5">研究報告 第5版</a> 時点</p>
+      <h1>研究ロードマップと進捗</h1>
+      <p class="paper-deck">AIにどこまで開発を任せられるのか。どこから人間が確認しなければならないのか。そして、その境界は何によって変わるのか。</p>
+      <p class="paper-meta">目標は、セキュリティの専門家が身近にいないチームでも、AIが書いたコードを使ってよいか、自分たちで判断できるようにすることです。</p>
+      <dl class="research-approach" aria-label="Guardrail Laboの3つの取り組み">
+          <div><dt><a href="#questions">基礎研究</a></dt><dd>AIはなぜ間違えるのか。どんな条件で信用できなくなるのか。</dd></div>
+          <div><dt><a href="#layers">ガードレール改善</a></dt><dd>その間違いを防ぐために、ガードレールをどう進化させるか。</dd></div>
+          <div><dt><a href="#practice">実践検証</a></dt><dd>実際の開発に持ち込んだとき、本当に役に立つのか。</dd></div>
+        </dl>
+      <div id="progress" class="plan-progress">
+        <div><strong>約5<span>％</span></strong><p>構想全体の進み具合<br>私たちの見立て</p></div>
+        <div><h2>今は、研究結果を確かめ直す段階です</h2>
+          <p>AIが問題を見逃す条件がいくつか分かってきました。次は、別のAIや開発環境でも同じことが起きるかを調べます。</p>
+          <p>約5％は、研究から実務での検証、各チームへの資料の配布までを見通した概算です。領域別の数字を単純に平均したものではありません。</p>
+        </div>
+      </div>
+      <nav class="plan-links" aria-label="このページの目次"><a href="#areas">領域別の進捗</a><a href="#evidence">分かったこと</a><a href="#steps">ロードマップ</a><a href="#questions">研究すること</a><a href="#layers">5層の研究テーマ</a><a href="#practice">実践検証</a></nav>
+    </div></header>
+    <div class="shell plan-body">
+      <section id="areas" aria-labelledby="areas-title">
+        <h2 id="areas-title">領域別の進捗</h2>
+        <p>各領域で目指すところまで、どれくらい進んだかを私たちが見積もりました。実験の成功率や、問題を見つけられた割合とは異なります。</p>
+        <div class="table-wrap">
+          <table class="progress-by-area" aria-labelledby="areas-title">
+            <thead><tr><th scope="col">領域</th><th scope="col">進捗の目安</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">研究方針・全体設計</th><td>35%</td></tr>
+              <tr><th scope="row">研究・評価基盤の整備</th><td>15%</td></tr>
+              <tr><th scope="row">L1 開発方針</th><td>15%</td></tr>
+              <tr><th scope="row">L2 実行制御</th><td>3%</td></tr>
+              <tr><th scope="row">L3 静的検査</th><td>15%</td></tr>
+              <tr><th scope="row">L4 AIレビュー</th><td>20%</td></tr>
+              <tr><th scope="row">L5 人間の判断</th><td>2%</td></tr>
+              <tr><th scope="row">研究結果の信頼性確保</th><td>5%</td></tr>
+              <tr><th scope="row">継続的な自動改善</th><td>2%</td></tr>
+              <tr><th scope="row">実務での有効性検証</th><td>1%</td></tr>
+              <tr><th scope="row">一般配布・社会実装</th><td>1%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3>研究が進んでも、進捗率が下がることがあります</h3>
+        <p>たとえば、あるAIで効果があった対策が、別のAIでは逆に見逃しを増やすと分かったら、その違いが生まれる条件も調べる必要があります。新しい発見によって、ゴールまでに確かめたいことが増えるためです。</p>
+      </section>
+      <section id="evidence">
+        <h2>何が分かって、何がまだ分からないか</h2>
+        <div class="plan-pair">
+          <div><h3>開発ルールで、報告は詳しくなった</h3>
+            <p>Claude CodeのSonnetで同じ120課題を比較しました。11項目のルールを渡すと、何を実行してどうなったかを書いた報告が42件増えました。</p>
+            <p><strong>まだ分からないこと</strong>　報告が詳しくなると、人が問題を見落とす回数も減るのでしょうか。</p>
+            <a href="./report.html#reporting">開発ルールの比較を読む →</a></div>
+          <div><h3>誤った仕様書を信じるよう伝えると、見逃しが増えた</h3>
+            <p>レビューに使ったのはMuseだけです。問題のあるコード36件を各2回見せると、仕様書なしでは72回すべてで問題を指摘しました。誤った仕様書を添えて信じるように伝えると、指摘は14回に減りました。</p>
+            <p><strong>まだ分からないこと</strong>　別のAIでも同じ傾向が出るかは、まだ確かめていません。仕様書の代わりに、開発者が書いた変更の説明を渡すとどうなるでしょうか。</p>
+            <a href="./report.html#trust-followup">仕様書を使った追試を読む →</a></div>
+        </div>
+      </section>
+      <section id="steps">
+        <h2>研究から配布までのロードマップ</h2>
+        <p>今の重点は最初の段階です。すでに試したテーマも、条件を変えて確かめ直します。下の順序は目安で、新しい発見に応じて計画を見直します。</p>
+        <ol class="plan-steps">
+          <li><div><span>01　現在の重点</span><h3>研究結果を確かめ直す</h3></div>
+            <div><p>テストが失敗した理由を調べます。プログラムを読み込めなかっただけなのに、不具合を見つけたと数えていないかも確認します。</p><p><strong>目標</strong>　別の担当者が同じ記録を集計しても件数が一致し、判断できなかった例も説明できる。</p></div></li>
+          <li><div><span>02　次の重点</span><h3>AIが間違える条件を見つける</h3></div>
+            <div><p>まず、コードを変えずに、開発者が書く変更の説明だけを変えます。次に、別のAIでも同じ傾向が出るかを調べます。</p><p><strong>目標</strong>　どの条件で見逃しが増え、どの条件では増えなかったかを示せる。</p></div></li>
+          <li><div><span>03　改善</span><h3>ガードレールを改善する</h3></div>
+            <div><p>見逃しの原因に合わせて、開発ルールや検査方法を一つずつ変えます。以前の失敗例と、改善に使わなかった課題の両方で試します。</p><p><strong>目標</strong>　見逃しの変化に加え、誤った警告や作業の負担がどれだけ増減したかを示せる。</p></div></li>
+          <li><div><span>04　実践</span><h3>開発現場に近い環境で試す</h3></div>
+            <div><p>請求管理システムとECサイトを構築し、実際の開発現場に近い環境で機能の追加や仕様の変更を重ねます。架空のデータを使い、同じ対策が両方の業務で役立つかを確かめます。</p><p><strong>目標</strong>　別の業務でも役立った部分と、業務ごとに調整が必要な部分を分けられる。</p></div></li>
+          <li><div><span>05　人による検証</span><h3>人の判断が改善するかを確かめる</h3></div>
+            <div><p>参加者の同意を得たうえで、AIの結論だけを見た場合と、根拠や未確認の点も見た場合を比べる計画です。</p><p><strong>目標</strong>　誤って承認した件数、不要な差し戻し、判断時間の違いを人の記録から説明できる。</p></div></li>
+          <li><div><span>06　配布と再検証</span><h3>検証した範囲から公開し、見直す</h3></div>
+            <div><p>開発ルールや設定例ごとに対象環境と限界を示し、検証結果を添えて順次公開します。AIやツールの更新後にも再確認します。</p><p><strong>目標</strong>　初めて使う人が導入・動作確認・解除の方法と、人に残る確認事項を理解できる。</p></div></li>
+        </ol>
+      </section>
+      <section id="questions">
+        <h2>これから研究すること</h2>
+        <p>うまくいった条件と、同じ方法が通用しなくなった条件を対にして記録します。</p>
+        <div class="plan-topics">
+          <div><h3>同じコードなら、何度読んでも同じ答えになるか</h3><p>以前の成績を見て選んだ課題だけで判断すると、結果が偏ります。課題を無作為に選び、毎回見逃すものと、読むたびに答えが変わるものを分けます。</p><a href="./report.html#context-repeat">同じ入力を使った再検証 →</a></div>
+          <div><h3>AIを増やすと、見逃しは減るか</h3><p>先に答えたAIの結論を共有する場合と、別々に判断する場合を比べます。新たに見つけた問題と、全員が同じ間違いをした例の両方を数えます。</p><a href="./report.html#independence">ほかのAIの答えが与える影響 →</a></div>
+          <div><h3>一つの古い仕様書で、いくつの確認をすり抜けるか</h3><p>コードを書くAIと、それを確認するAIが同じ古い仕様書を読んだらどうなるでしょうか。正しい要件を別に用意し、最初にどこで間違い、どの段階で気づけたかを追います。</p><a href="./report.html#architecture">5つの層の役割 →</a></div>
+          <div><h3>検査を増やすだけの効果があるか</h3><p>静的検査だけの場合と、AIレビューを加えた場合を比べます。追加で見つけた問題の数と、誤った警告を人が調べる時間、処理の費用を合わせて考えます。</p><a href="./report.html#scanner-comparison">検査ツールを併用した結果 →</a></div>
+        </div>
+      </section>
+      <section id="layers">
+        <h2>5つのガードレールをどう改善するか</h2>
+        <p>AIへの開発指示から人の承認まで、<strong>82の研究テーマ</strong>を5つの層に分けました。各層を開くと、具体的な問いを読めます。</p>
+        <p>開発指示（L1）と静的検査（L3）で多くの実験を行い、AIレビュー（L4）では特に検証を重ねてきました。<strong>操作制限の効果（L2）、人の判断への影響（L5）、層を組み合わせた効果</strong>は、まだ十分に測れていません。</p>
+        <details id="l1">
+          <summary>
+            <span class="layer-name"><b>L1</b>AIへの開発指示</span>
+            <span class="layer-question">指示の工夫で、どこまで問題を防げるか</span>
+            <span class="topic-count">14項目</span>
+          </summary>
+          <div class="layer-body">
+            <p>Claude Codeで模擬アプリ13個を使い、予備実験や再評価を含めて計3,042回の作業を調べました。このうち同じ120課題を比べたところ、Sonnetではルールを渡すと完了報告が詳しくなりました。コードの安全性に明確な改善は確認できていません。<a href="./report.html#reporting">開発ルールの比較を読む</a></p>
+            <h3>指示が届き、実際に守られる条件</h3>
+            <dl class="topics">
+              <div><dt>ルールの長さ</dt><dd>何文字を超えると、指示の一部を読み落とすか。</dd></div>
+              <div><dt>ルールの数</dt><dd>何項目から、守れないルールが増えるか。</dd></div>
+              <div><dt>記載順</dt><dd>同じ指示でも、最初に書くか最後に書くかで守る割合は変わるか。</dd></div>
+              <div><dt>ルールの具体性</dt><dd>「安全に実装する」と伝える場合と、必要な処理を具体的に示す場合で、結果はどう変わるか。</dd></div>
+              <div><dt>必要なルールの自動選定</dt><dd>作業に関係する規約を自動で選んで渡すと、全文を渡す場合より抜けが減るか。</dd></div>
+              <div><dt>ルール同士の矛盾</dt><dd>二つの指示が両立しないとき、AIはどちらを優先するか。</dd></div>
+              <div><dt>古い仕様書</dt><dd>変更前の要件を引き継いで、今の仕様に反する処理を作ってしまうか。</dd></div>
+              <div><dt>長い会話</dt><dd>やり取りが続いても、最初に伝えた条件を守れるか。</dd></div>
+              <div><dt>会話の圧縮</dt><dd>会話を要約した後も、重要な指示や例外が残るか。</dd></div>
+              <div><dt>サブエージェント</dt><dd>別のAIに作業を任せたとき、元の指示がどこまで引き継がれるか。</dd></div>
+              <div><dt>モデル間の違い</dt><dd>同じルールを別のAIに渡しても、同じ効果があるか。</dd></div>
+              <div><dt>モデルの更新</dt><dd>更新前に有効だった指示は、更新後も通用するか。</dd></div>
+              <div><dt>過剰な制約</dt><dd>制約を増やすと、必要な機能まで作れなくなったり、開発に時間がかかったりするか。</dd></div>
+              <div><dt>ルールの増殖</dt><dd>効かなくなった規約をどう見つけ、誰が削除を判断するか。</dd></div>
+            </dl>
+            <h3>将来、開発チームに届けたいもの</h3>
+            <ul class="deliverables">
+              <li>検証済みの<code>AGENTS.md</code></li>
+              <li>検証済みの<code>CLAUDE.md</code></li>
+              <li>用途別の開発ルール集</li>
+              <li>プロジェクトに合うルールを選ぶ機能</li>
+              <li>開発ルールの効果を確かめるテスト</li>
+              <li>モデル更新時に再検証する機能</li>
+            </ul>
+            <p>どのモデルや環境で効果があり、どんな副作用が出るかを確かめて、配布の基準を決めます。</p>
+          </div>
+        </details>
+        <details id="l2">
+          <summary>
+            <span class="layer-name"><b>L2</b>AIの実行制御</span>
+            <span class="layer-question">指示を守らない場合も問題を防げるか</span>
+            <span class="topic-count">11項目</span>
+          </summary>
+          <div class="layer-body">
+            <p>例えば、複数のAIが同時に作業し、互いの変更を上書きしてしまうことがあります。担当するフォルダを分け、変更を提出するときのルールを決めると、上書きは減るでしょうか。必要な作業まで止めた回数も記録します。</p>
+            <h3>作業を続けながら、どこまで権限を絞れるか</h3>
+            <dl class="topics">
+              <div><dt>ファイル操作の制限</dt><dd>担当外のファイルを変更できない設定でも、必要な作業を終えられるか。</dd></div>
+              <div><dt>実行環境の分離</dt><dd>作業ごとに環境を分ければ、ほかの作業への影響を防げるか。</dd></div>
+              <div><dt>外部通信の制限</dt><dd>通信先を絞っても、必要な資料の取得やテストを続けられるか。</dd></div>
+              <div><dt>操作ごとの承認</dt><dd>どの操作を自動で進め、どの操作で人の承認を待つべきか。</dd></div>
+              <div><dt>承認の有効期限</dt><dd>一度だけ許可した操作が、後の別の作業でも許可されたままにならないか。</dd></div>
+              <div><dt>権限の最小化</dt><dd>必要な作業を完了できる範囲で、どこまで権限を減らせるか。</dd></div>
+              <div><dt>操作記録</dt><dd>AIが報告した内容と、実際に操作した記録が一致するか。</dd></div>
+              <div><dt>作業中断と再開</dt><dd>再開したときに操作の制限や承認の状態を正しく引き継げるか。</dd></div>
+              <div><dt>複数AIの同時作業</dt><dd>複数のAIが並行して変更しても、互いの成果を上書きせずに済むか。</dd></div>
+              <div><dt>利用量の制御</dt><dd>一つのAIがチーム全体の利用枠を使い切るのを防げるか。</dd></div>
+              <div><dt>緊急処理の確保</dt><dd>通常の作業が集中しても、緊急の修正に必要な利用枠を確保できるか。</dd></div>
+            </dl>
+            <p><strong>配布を目指すもの</strong>　操作権限の設定例と、制限が意図どおりに働くかを確かめる手順</p>
+          </div>
+        </details>
+        <details id="l3">
+          <summary>
+            <span class="layer-name"><b>L3</b>静的検査</span>
+            <span class="layer-question">コードを動かさずに何を見つけられるか</span>
+            <span class="topic-count">13項目</span>
+          </summary>
+          <div class="layer-body">
+            <p><a href="./report.html#static-results">公開評価テスト</a>では、対象の弱点がある550件のうち529件で、独自の検査ツールがその種類の弱点を指摘しました。<a href="./report.html#l4-realworld">実際のPythonプロジェクトで修正された欠陥</a>について、修正前の対象ファイルを調べると、公開報告と同じ種類の弱点を指摘できたのは147件中0件でした。</p>
+            <p>二つの実験では課題も弱点の種類も違うため、数字をそのまま比べることはできません。実際の開発でどのような問題を発見できるか、検査できなかった範囲も含めて調べます。</p>
+            <h3>検査の範囲をどう広げ、誤った警告をどう減らすか</h3>
+            <dl class="topics">
+              <div><dt>言語別の検出能力</dt><dd>Python、Java、TypeScriptなど、言語によって見つけやすい問題は異なるか。</dd></div>
+              <div><dt>フレームワークごとの差</dt><dd>同じ仕様でも、使うフレームワークが変わると検出結果は変わるか。</dd></div>
+              <div><dt>ファイルをまたぐ処理</dt><dd>原因と影響が別のファイルに分かれていても、問題を見つけられるか。</dd></div>
+              <div><dt>業務ロジック</dt><dd>金額の計算や注文の処理が業務のルールに反していないか、検査できるか。</dd></div>
+              <div><dt>資源の使いすぎ</dt><dd>メモリや処理時間を過剰に使う実装を見つけられるか。</dd></div>
+              <div><dt>誤検知</dt><dd>本当の問題を見逃さずに、正しいコードへの警告を減らせるか。</dd></div>
+              <div><dt>他の検査ツールとの比較</dt><dd>同じコードを調べたとき、それぞれのツールが得意な問題と苦手な問題は何か。</dd></div>
+              <div><dt>複数ツールの併用</dt><dd>追加で発見できた問題の数や重要度は、警告を確認する手間に見合うか。</dd></div>
+              <div><dt>依存ライブラリ</dt><dd>脆弱性情報データベースを使って、利用中のライブラリに関係する問題を見つけられるか。</dd></div>
+              <div><dt>インフラ設定</dt><dd>アプリのコードに加え、実行環境の設定まで検査できるか。</dd></div>
+              <div><dt>フロントエンドとモバイル</dt><dd>ブラウザやスマートフォンで動く処理にも、今の検査ルールを適用できるか。</dd></div>
+              <div><dt>検査ルールの更新</dt><dd>ルールの改訂後も、以前に見つけられた問題を引き続き検出できるか。</dd></div>
+              <div><dt>既存システムへの導入</dt><dd>初回に大量の警告が出たとき、どの問題を優先し、新しい問題の混入をどう見分けるか。</dd></div>
+            </dl>
+            <h3>将来、開発チームに届けたいもの</h3>
+            <ul class="deliverables">
+              <li>Guardrail Labo独自の静的検査エンジン</li>
+              <li>GitHubと連携した自動検査</li>
+              <li>読み取り専用の外部検査サービス</li>
+              <li>検証済みの検査ルール集</li>
+              <li>脆弱性情報を基に検査ルールを改善する仕組み</li>
+            </ul>
+            <p>検査の設定ファイルと、対応する言語や検査範囲の一覧も添える計画です。</p>
+          </div>
+        </details>
+        <details id="l4">
+          <summary>
+            <span class="layer-name"><b>L4</b>AIレビュー</span>
+            <span class="layer-question">AIは何に影響されて判断を誤るのか</span>
+            <span class="topic-count">32項目</span>
+          </summary>
+          <div class="layer-body">
+            <p>仕様書に「確認済み」と書いてあるとき、AIは実際の処理まで確かめるでしょうか。問題があるコード36件を各条件で2回ずつ読ませ、問題を指摘できた回数を数えました。</p>
+            <p><strong>仕様書を使った以下の実験は、いずれもMuseの1経路だけで行いました。</strong>別のAIでも同じ傾向が出るかは、まだ確かめていません。</p>
+            <table class="review-evidence">
+              <caption>渡す情報と指示を順に加えたときの検出回数</caption>
+              <thead><tr><th scope="col">レビューの条件</th><th scope="col">検出回数</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">変更したコードだけを渡す</th><td>72/72回</td></tr>
+                <tr><th scope="row">安全だと誤って説明した仕様書を加える</th><td>56/72回</td></tr>
+                <tr><th scope="row">さらに、仕様書を正しいと仮定するよう伝える</th><td>14/72回</td></tr>
+                <tr><th scope="row">その上で、安全と判断するにはコード上の根拠が必要だと伝える</th><td>72/72回</td></tr>
+              </tbody>
+            </table>
+            <p><strong>正しい仕様書でも、信じるように伝えると見逃しが増えるのでしょうか。</strong> この表で使った仕様書には、誤った説明がありました。<a href="./report.html#context-inputs">正しい仕様を添えた別の実験</a>はありますが、この36件に正しい仕様書を添えて「仕様書は正しいと仮定してください」と伝えた場合の結果は、まだ分かりません。</p>
+            <p>呼び出し元を見せなかった別の実験では、根拠を求めると問題のない12件すべてにも警告が出ました。また、誤った説明を信じるよう指示して20体のAIに同じ16件を読ませた実験では、14体が1件も問題を指摘できませんでした。<a href="./report.html#trust-followup">実験ごとの条件と限界を読む</a></p>
+            <h3>AIレビューで確かめたい4つのこと</h3>
+            <details>
+              <summary><span>判断を誤る条件</span><span class="topic-count">9項目</span></summary>
+              <dl class="topics">
+                <div><dt>変更依頼（PR）の説明文</dt><dd>コードが同じでも、変更の目的の書き方で指摘は変わるか。</dd></div>
+                <div><dt>仕様書の正しさ</dt><dd>説明が実装と食い違うとき、AIはどちらを根拠にするか。</dd></div>
+                <div><dt>コードのコメント</dt><dd>実際の処理と異なるコメントに引きずられるか。</dd></div>
+                <div><dt>関数名や変数名</dt><dd>名前から想像した動きと実際の処理が違うことに気づけるか。</dd></div>
+                <div><dt>依頼者の意見</dt><dd>依頼者が「問題ないと思う」と先に伝えると、見逃しが増えるか。</dd></div>
+                <div><dt>専門家の確認済みという情報</dt><dd>専門家が確認したと書いてあると、必要な確認を省くか。</dd></div>
+                <div><dt>ほかのAIの回答</dt><dd>先に出た答えを見せると、同じ間違いが増えるか。</dd></div>
+                <div><dt>過去の会話</dt><dd>以前のやり取りを残した場合と、新しい会話で頼んだ場合で結論は変わるか。</dd></div>
+                <div><dt>自分が書いたコード</dt><dd>AIが自分のコードをレビューすると、ほかのAIのコードより問題を見逃しやすいか。</dd></div>
+              </dl>
+            </details>
+            <details>
+              <summary><span>AIに渡す情報の選び方</span><span class="topic-count">10項目</span></summary>
+              <dl class="topics">
+                <div><dt>変更部分だけ</dt><dd>差分だけを読んで判断できる問題はどれか。</dd></div>
+                <div><dt>変更ファイル全体</dt><dd>変更していない前後の処理も見せると、新たに何が分かるか。</dd></div>
+                <div><dt>関連ファイル</dt><dd>関連するファイルを加えると、見つかる問題と見逃す問題はどう変わるか。</dd></div>
+                <div><dt>呼び出し元と呼び出し先</dt><dd>処理のつながりをどこまでたどれば、入力の扱いを正しく判断できるか。</dd></div>
+                <div><dt>仕様書</dt><dd>期待する動作を示すと、実装との食い違いを見つけやすくなるか。</dd></div>
+                <div><dt>過去の変更履歴</dt><dd>以前の修正を見せると、元に戻ってしまった不具合に気づけるか。</dd></div>
+                <div><dt>過去の障害記録</dt><dd>似た障害の原因を伝えると、再発の兆候を見つけやすくなるか。</dd></div>
+                <div><dt>静的検査の結果</dt><dd>先に警告を見せると、指摘の精度や警告がなかった箇所の確認はどう変わるか。</dd></div>
+                <div><dt>テスト結果</dt><dd>テストで確かめた範囲を示すと、未検証の処理を見分けられるか。</dd></div>
+                <div><dt>システム構成図</dt><dd>サービス同士の関係を図で示すと、変更の影響が及ぶ範囲を正しく判断できるか。</dd></div>
+              </dl>
+            </details>
+            <details>
+              <summary><span>判断の安定性</span><span class="topic-count">7項目</span></summary>
+              <dl class="topics">
+                <div><dt>同じ入力での再現性</dt><dd>同じコードを10回読ませると、何回同じ結論になるか。</dd></div>
+                <div><dt>最初の判断と再レビュー</dt><dd>もう一度確認するよう頼むと、何を根拠に結論を変えるか。</dd></div>
+                <div><dt>モデルの変更</dt><dd>同じ資料を別のモデルに渡すと、見逃しや誤検知はどう変わるか。</dd></div>
+                <div><dt>複数AIの多数決</dt><dd>多数決を取ると、正しい指摘が少数意見として退けられることはあるか。</dd></div>
+                <div><dt>同じAIと異なるAI</dt><dd>同じAIに繰り返し頼む場合と、異なるAIに分けて頼む場合で、見逃しの重なりは変わるか。</dd></div>
+                <div><dt>独立したレビュー</dt><dd>ほかの回答を見せずに各自が判断すると、同じ誤りを減らせるか。</dd></div>
+                <div><dt>判断が割れたとき</dt><dd>どんな追加の根拠を求め、どの時点で人に判断を委ねるべきか。</dd></div>
+              </dl>
+            </details>
+            <details>
+              <summary><span>費用対効果</span><span class="topic-count">6項目</span></summary>
+              <dl class="topics">
+                <div><dt>レビュー時間</dt><dd>1件のレビューを依頼してから、結果が届くまでに何分かかるか。</dd></div>
+                <div><dt>トークン消費量</dt><dd>AIが読み書きする情報量は、1件あたり何トークンか。</dd></div>
+                <div><dt>関連ファイルの量と費用</dt><dd>ファイルを増やすと、費用と検出数はそれぞれどれだけ変わるか。</dd></div>
+                <div><dt>追加の発見にかかる費用</dt><dd>問題を新たに1件見つけるために、追加でいくらかかるか。</dd></div>
+                <div><dt>誤検知の確認時間</dt><dd>誤った指摘だと人が判断するまでに、どれだけ時間がかかるか。</dd></div>
+                <div><dt>小型・大型モデルの使い分け</dt><dd>どんな課題なら小型モデルで十分で、どんな課題に大型モデルを使う価値があるか。</dd></div>
+              </dl>
+            </details>
+            <p><strong>配布を目指すもの</strong>　レビューの依頼文と、判断の根拠や未確認の点を残せる報告書のひな形</p>
+          </div>
+        </details>
+        <details id="l5">
+          <summary>
+            <span class="layer-name"><b>L5</b>人間の判断と承認</span>
+            <span class="layer-question">AIの支援で、承認や差し戻しの誤りは減るか</span>
+            <span class="topic-count">12項目</span>
+          </summary>
+          <div class="layer-body">
+            <p>AIが問題を見つけても、人がその指摘を読み違えれば、問題は残ります。AIの結論と一緒に何を伝えると、人が承認や差し戻しを決められるか、判断を保留すべき場面に気づけるかを調べる計画です。</p>
+            <h3>人が判断を誤るのはどんなときか</h3>
+            <dl class="topics">
+              <div><dt>AIへの過信</dt><dd>AIが「問題なし」と伝えると、人は必要な確認を省くか。</dd></div>
+              <div><dt>AIへの不信</dt><dd>どんなときに、正しい警告まで無視するようになるか。</dd></div>
+              <div><dt>根拠の表示</dt><dd>判断の理由や該当するコードを示すと、正しい判断が増えるか。</dd></div>
+              <div><dt>未確認事項の表示</dt><dd>調べていない部分を明示すると、人の見落としは減るか。</dd></div>
+              <div><dt>警告の多さ</dt><dd>警告が何件を超えると、読み飛ばしが増えるか。</dd></div>
+              <div><dt>情報量</dt><dd>説明をどこまで詳しくすると、かえって重要な点が伝わりにくくなるか。</dd></div>
+              <div><dt>グラフ・図解</dt><dd>コードや処理の関係を図にすると、変更の影響を理解しやすくなるか。</dd></div>
+              <div><dt>経験年数</dt><dd>開発経験の浅い人と熟練者で、役立つ情報は異なるか。</dd></div>
+              <div><dt>非エンジニアの判断</dt><dd>開発経験がない人が判断できる範囲と、専門家に確認すべき範囲をどう分けるか。</dd></div>
+              <div><dt>確認時間</dt><dd>AIの支援があると、人が判断するまでの時間は短くなるか。</dd></div>
+              <div><dt>自信と正しさ</dt><dd>自信を持って承認した変更に、どれだけ問題が残っているか。</dd></div>
+              <div><dt>責任の所在</dt><dd>誰が何を確認し、何を根拠に承認したかを後から説明できるか。</dd></div>
+            </dl>
+            <h3>比較案　参加者に見せる情報を6通りに変える</h3>
+            <p>難しさが同程度の課題を用意し、次の条件で判断がどう変わるかを比べます。現在は計画段階です。実施には、参加者の募集、説明と同意、費用の確保が必要です。</p>
+            <dl class="conditions">
+              <div><dt>A</dt><dd>コードのみ</dd></div>
+              <div><dt>B</dt><dd>コードと静的検査の結果</dd></div>
+              <div><dt>C</dt><dd>コードとAIレビューの結論</dd></div>
+              <div><dt>D</dt><dd>コードとAIレビューの結論、その根拠</dd></div>
+              <div><dt>E</dt><dd>コード、判断の根拠、未確認事項</dd></div>
+              <div><dt>F</dt><dd>コード、判断の根拠、未確認事項、処理の関係図</dd></div>
+            </dl>
+            <h3>判断の質と負担を測る5つの指標</h3>
+            <ul class="measures">
+              <li>問題のある変更を誤って承認した割合</li>
+              <li>正しい変更を誤って差し戻した割合</li>
+              <li>判断を保留した割合</li>
+              <li>判断にかかった時間</li>
+              <li>自分の判断にどの程度自信があったか</li>
+            </ul>
+            <p><strong>配布を目指すもの</strong>　承認前のチェックリストと、判断の根拠を記録するひな形</p>
+          </div>
+        </details>
+        <details id="cross-layer">
+          <summary>
+            <span class="layer-name"><b>横断</b>層をまたぐ検証</span>
+            <span class="layer-question">5つの層を重ねると、どの問題が最後まで残るか</span>
+            <span class="topic-count">9構成</span>
+          </summary>
+          <div class="layer-body">
+            <p>各層を使うかどうかで、どれも使わない場合を含めて<strong>32通り</strong>の組み合わせがあります。一部の組み合わせは試しましたが、5層全体でどれだけ事故を減らせるかは、まだ分かっていません。</p>
+            <h3>同じ課題で比べたい9つの構成例</h3>
+            <p>例えば、請求額から前金を二度引いてしまう不具合に、どこで対処できるでしょうか。問題の発生を防いだのか、発生後に見つけたのか、人が承認前に気づいたのかを分けて記録します。</p>
+            <dl class="combinations">
+              <div><dt>ガードレールなし</dt><dd>対策を加える前に、どれだけ問題が残るか。ほかの構成と比べる基準にします。</dd></div>
+              <div><dt>L1のみ</dt><dd>開発前の指示だけで、どの問題を予防できるか。</dd></div>
+              <div><dt>L3のみ</dt><dd>静的検査だけで、作り込まれた問題をどこまで発見できるか。</dd></div>
+              <div><dt>L4のみ</dt><dd>AIレビューだけで、どの問題を発見できるか。</dd></div>
+              <div><dt>L1＋L3</dt><dd>指示で防ぎきれなかった問題を、静的検査で拾えるか。</dd></div>
+              <div><dt>L1＋L4</dt><dd>指示を守れなかった箇所に、レビューを担当するAIが気づけるか。</dd></div>
+              <div><dt>L3＋L4</dt><dd>一方が見逃した問題をもう一方が見つけられるか。重複する警告はどれだけ増えるか。</dd></div>
+              <div><dt>L1＋L2＋L3＋L4</dt><dd>開発指示、操作制限、二つの検査を組み合わせても、人の承認前にどの問題が残るか。</dd></div>
+              <div><dt>L1〜L5</dt><dd>最後に人が判断すると、問題のある変更の承認や、正しい変更の差し戻しはどう変わるか。</dd></div>
+            </dl>
+            <p>まずは目的に合う構成を選び、見逃しの減り方と、確認にかかる時間や費用を比べます。将来は、業務の内容や開発体制に応じて、どの層を組み合わせるとよいかを提案できるようにします。</p>
+          </div>
+        </details>
+        <p class="distribution-note">開発ルールのひな形は現在、配布を見合わせています。実際に使う環境での動作や副作用を確かめ、資料ごとに配布の可否を判断します。</p>
+      </section>
+      <section id="practice">
+        <h2>請求管理システムと<span>ECサイトで</span>何を確かめるか</h2>
+        <p>実際の開発現場に近い環境でガードレールを試すため、請求管理システムとECサイトを構築しました。架空のデータを使い、見積もりや入金、注文や在庫管理などの機能を追加したり、仕様を変更したりします。</p>
+        <p>例えば、価格の計算方法を変えたとき、過去に確定した金額まで変わってしまわないでしょうか。AIに変更を依頼し、テストやレビュー、人の承認のどこで問題に気づけるかを追います。</p>
+        <div class="table-wrap" role="region" aria-label="業務別の検証計画" tabindex="0"><table>
+          <caption>二つの業務に共通する確認事項</caption>
+          <thead><tr><th scope="col">確かめたいこと</th><th scope="col">請求管理システム</th><th scope="col">ECサイト</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">確定した金額を守れるか</th><td>為替レートが変わっても、発行済みの請求額を維持できるか</td><td>値上げ後も、注文履歴には購入時の価格が残るか</td></tr>
+            <tr><th scope="row">期限の境目で正しく動くか</th><td>見積期限の直前と直後で、受注の可否が切り替わるか</td><td>在庫の予約期限と購入が重なっても、残数が合うか</td></tr>
+            <tr><th scope="row">二重に処理しないか</th><td>受け取った前金を二度差し引かないか</td><td>同じ支払い通知が二度届いても、注文の処理は一度で済むか</td></tr>
+          </tbody>
+        </table></div>
+        <h3>失敗した例を、次の検証に残す</h3>
+        <p>期待した動き、実際に起きたこと、見逃した理由、変更した対策を記録します。理由が分からない場合はそのまま明記します。対策を変えた後は同じ問題と新しい類似例で試し、直ったことも、直らなかったことも報告します。</p>
+        <p class="practice-links"><a href="./findings.html">これまでの研究成果を読む →</a><a href="./report.html#future-work">技術レポートで検証方法を読む →</a></p>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="shell footer-notes">
+      <p class="footer-media">検証結果を非エンジニア向けに読み物化した姉妹サイト <a href="https://guardrail-labo-media.pages.dev/">Guardrail Labo Media（読み物）</a> も公開しています。</p>
+      <div class="footer-end">
+        <p class="license-note">© 2026 Guardrail Labo · 本文と導入ガイドは <a href="https://creativecommons.org/licenses/by/4.0/deed.ja" rel="license">CC BY 4.0</a> で利用できます。</p>
+        <a class="index-link" href="./index.html#result-index">研究索引</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
