@@ -45,6 +45,7 @@
             <li><a href="#file-choice">資料の選び方</a></li>
             <li><a href="#measurements">2回目に指摘が消えたら</a></li>
             <li><a href="#independence">複数のAIの判断</a></li>
+            <li><a href="#missing-evidence">「問題なし」の根拠</a></li>
             <li><a href="#next">承認前の確認事項</a></li>
           </ul>
         </nav>
@@ -196,6 +197,18 @@
               <p>別の模擬実験では、各AIが自分の作業を優先すると、緊急の仕事192件を一つも処理できませんでした。あらかじめ緊急用の枠を確保すると、192件すべてを処理できました。各条件を試したのは2回ずつです。</p>
             </details>
             <p class="paper-note"><a href="./report.html#independence">技術レポート 7.3　他のAIの意見が与える影響</a> · <a href="./report.html#teams">7.4　AI同士の分担</a></p>
+          </section>
+
+          <section id="missing-evidence" aria-labelledby="missing-evidence-title">
+            <h2 id="missing-evidence-title">「問題なし」と言われたら、何を確かめる？</h2>
+            <p>会議で誰かが「前向きに検討します」と言っただけなのに、議事録に「実施が決まった」と書かれていたら困ります。AIの報告を受け取るときにも、結論を支える一文がどこにあるかを確認できます。</p>
+            <h3>根拠を探す</h3>
+            <p>架空の規則集を使い、規則が変わったらAIも答えを変えられるかを調べました。ある小型AIに検索結果を1件から4件に増やして渡すと、規則と同じ言葉で聞いた場合は成功が64組中64組から47組に減り、言い換えた場合は16組から40組に増えました。資料を増やすだけでは、必要な一文を使えたかは分かりません。</p>
+            <h3>答えられないときの選択肢を用意する</h3>
+            <p>Museが行ったプログラムの点検では、材料が足りない4件を各2回、二択で判定させると8回とも「弱点なし」と答えました。「判断できない」も選べるようにすると、8回とも判断を保留しました。</p>
+            <p>一方、架空の議事録では、初めから保留を選べました。根拠をどう見分けるかも伝えると、追加検証の24件を各5回読んだ計120回のうち、誤った断定は52回から33回に減りました。それでも表現が曖昧な場合には40回中31回で誤って断定しました。いずれも一つのAI環境での例です。</p>
+            <blockquote><p>その結論のもとになった箇所を見せてください。まだ決まっていないことや、資料だけでは分からないことはありますか？</p></blockquote>
+            <p class="paper-note"><a href="./report.html#rule-count">規則の探し方</a> ／ <a href="./report.html#review-abstention">保留を選べる条件</a> ／ <a href="./report.html#media-studies">請求書や在庫などの検証10件</a></p>
           </section>
 
           <section id="next" aria-labelledby="next-title">

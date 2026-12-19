@@ -26,6 +26,7 @@
         <div id="why">
           <p class="edition"><a href="./versions/#v6">第6版　研究の問いと版の履歴 →</a></p>
           <p><a href="./overview.html#measurements">第6版の問い　2回目にAIの指摘が消えたら、もう安心？</a></p>
+          <p><a href="./overview.html#missing-evidence">「問題なし」の根拠をどう確かめる？</a>　規則の探し方と、材料が足りないときのAIの答えを調べました。</p>
           <h1 id="hero-title"><span>AIが書いたコードを</span><span>確かめる。</span></h1>
           <p class="hero-description" id="why-title">AIにどこまで開発を任せられるのか。どこから人間が確認しなければならないのか。そして、その境界は何によって変わるのか。</p>
           <dl class="research-approach" aria-label="Guardrail Laboの3つの取り組み">
@@ -142,6 +143,35 @@
           <a class="index-close" href="#index-link">索引を閉じる</a>
         </div>
         <div id="index-groups">
+          <div class="index-group" data-terms="第6版 判断の根拠と限界">
+            <h3>判断の根拠と限界</h3>
+            <ul>
+              <li><a href="./findings.html#finding-rules" data-terms="規則 ルール 行数 位置 120問 3280 検索 言い換え 6720 Codex Qwen3 SmolLM2">規則を多く見せれば、必要な一行を使える？</a></li>
+              <li><a href="./findings.html#finding-defer" data-terms="Muse 材料不足 判断保留 弱点なし 96 二択 議事録 決定 誤断定 48 240">「問題なし」と「分からない」を区別できる？</a></li>
+              <li><a href="./findings.html#finding-work" data-terms="Media 計算 手順 端数 丸め 在庫">同じ計算を頼んでも、答えが分かれるのはなぜ？</a></li>
+              <li><a href="./report.html#rule-count" data-terms="規則 ルール 行数 位置 120問 3280 検索 言い換え 6720 Codex Qwen3 SmolLM2">規則の行数と位置</a></li>
+              <li><a href="./report.html#rule-search" data-terms="規則 ルール 行数 位置 120問 3280 検索 言い換え 6720 Codex Qwen3 SmolLM2">検索と判断を分ける</a></li>
+              <li><a href="./report.html#review-abstention" data-terms="Muse 材料不足 判断保留 弱点なし 96 二択 議事録 決定 誤断定 48 240">保留を選べるか</a></li>
+              <li><a href="./report.html#minutes-evidence" data-terms="Muse 材料不足 判断保留 弱点なし 96 二択 議事録 決定 誤断定 48 240">保留する基準を示すとどうなるか</a></li>
+              <li><a href="./overview.html#missing-evidence" data-terms="非エンジニア 確認 判断できない 議事録">「問題なし」の確かめ方</a></li>
+            </ul>
+          </div>
+          <div class="index-group" data-terms="第6版 Mediaの模擬検証">
+            <h3>Mediaの模擬検証</h3>
+            <ul>
+              <li><a href="./report.html#media-studies" data-terms="Muse 業務 実験">業務を模した検証10件</a></li>
+              <li><a href="./report.html#amount-check" data-terms="請求書 合言葉 例外 0/6 6/6 金額">請求書の再計算</a></li>
+              <li><a href="./report.html#written-limits" data-terms="編集禁止 制約 発注 8/8 4/4">資料に書いた制限</a></li>
+              <li><a href="./report.html#memo-source" data-terms="監視 説明 根拠 メモ 1/4 2/4">解き方に出典が残るか</a></li>
+              <li><a href="./report.html#long-calculation" data-terms="24手順 放棄 30/30 ポイント">手順の省略</a></li>
+              <li><a href="./report.html#rounding-order" data-terms="在庫 端数 切り捨て 3/8 16手順">端数を切り捨てる順番</a></li>
+              <li><a href="./report.html#fixed-errors" data-terms="テスト 11件 4/4 誤検知">テストとレビューの併用</a></li>
+              <li><a href="./report.html#review-label" data-terms="検証用 本番 評価 36回 12/12">検証用と伝える影響</a></li>
+              <li><a href="./report.html#removal-warning" data-terms="担当 交代 72判定 12/12">担当を外すと予告した場合</a></li>
+              <li><a href="./report.html#second-task" data-terms="旅費精算 請求書 16/16">次の仕事への影響</a></li>
+              <li><a href="./report.html#review-vote" data-terms="投票 多数決 結託 8体 5票">多数決で誤りを取り消せるか</a></li>
+            </ul>
+          </div>
           <div class="index-group" data-terms="L1 ルール 開発ルール プロンプト 開発方針">
             <h3>AIへの開発指示</h3>
             <ul>

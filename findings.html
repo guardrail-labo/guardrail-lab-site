@@ -41,6 +41,7 @@
       <nav class="paper-toc findings-toc" aria-label="研究テーマ">
         <details open>
           <summary>研究テーマから探す</summary>
+          <a class="group-link" href="#decision-basis">判断の根拠と限界</a>
           <a class="group-link" href="#reviews">AIレビュー</a>
           <ul>
             <li><a href="#related-files">関連ファイルの効果</a></li>
@@ -69,6 +70,67 @@
         </details>
       </nav>
       <div class="paper-content findings">
+          <section id="decision-basis" aria-labelledby="evidence-title">
+            <h2 id="evidence-title">判断の根拠と限界</h2>
+            <article id="finding-rules">
+              <h3>規則を多く見せれば、必要な一行を使える？</h3>
+              <p>規則と同じ言葉で質問したときと、言い換えたときで、検索候補を増やした効果が逆になりました。</p>
+              <details>
+                <summary>検証の経緯と次の問い</summary>
+                <ol class="finding-steps">
+                  <li id="step-rule-count">
+                    <h4>規則の行数と位置</h4>
+                    <p>Codexが小型モデル2種類に同じ120問を出しました。必要な1行だけなら両方とも全問正解。48行では73問と72問でした。必要な行の位置や周囲の内容にも左右されます。</p>
+                    <a class="source-link" href="./report.html#rule-count">技術レポートで条件と結果を読む</a>
+                  </li>
+                  <li id="step-rule-search">
+                    <h4>検索と判断を分ける</h4>
+                    <p>Qwen3 0.6Bで検索候補を1件から4件に増やすと、規則の結論を入れ替えた二つの問いに両方正解したのは、用語が同じなら64組中64組から47組、言い換えると64組中16組から40組でした。他のモデルや実際の規則集でも同じ傾向が出るでしょうか。</p>
+                    <a class="source-link" href="./report.html#rule-search">技術レポートで条件と結果を読む</a>
+                  </li>
+                </ol>
+              </details>
+            </article>
+            <article id="finding-defer">
+              <h3>「問題なし」と「分からない」を区別できる？</h3>
+              <p>Museの模擬レビューで、材料不足のときに二択を求めると「弱点なし」に偏りました。保留できる場合でも、議事録の曖昧な表現には課題が残りました。</p>
+              <details>
+                <summary>検証の経緯と次の問い</summary>
+                <ol class="finding-steps">
+                  <li id="step-review-abstention">
+                    <h4>保留を選べるか</h4>
+                    <p>自作のコード12件を4条件で各2回判定しました。材料不足の4件では二択の2条件で各8回とも「弱点なし」、保留を認めた2条件では各8回とも保留でした。</p>
+                    <a class="source-link" href="./report.html#review-abstention">技術レポートで条件と結果を読む</a>
+                  </li>
+                  <li id="step-minutes-evidence">
+                    <h4>保留する基準を示すとどうなるか</h4>
+                    <p>架空の議事録で、根拠を区別する基準を加えると、誤った断定は初回12件で各24判定中12回から4回、追加24件で各120判定中52回から33回に減りました。曖昧な表現ではなお40回中31回が誤断定でした。人が原文を確認しやすい示し方は何でしょうか。</p>
+                    <a class="source-link" href="./report.html#minutes-evidence">技術レポートで条件と結果を読む</a>
+                  </li>
+                </ol>
+              </details>
+            </article>
+            <article id="finding-work">
+              <h3>同じ計算を頼んでも、答えが分かれるのはなぜ？</h3>
+              <p>Mediaで公開した模擬検証には、長い計算を最後まで解けた例と、端数の扱いで答えが分かれた例があります。</p>
+              <details>
+                <summary>検証の経緯と次の問い</summary>
+                <ol class="finding-steps">
+                  <li id="step-long-calculation">
+                    <h4>計算の長さ</h4>
+                    <p>在庫・ポイント・請求額を最大24手順で計算すると、30回とも予定した最終値に一致しました。</p>
+                    <a class="source-link" href="./report.html#long-calculation">技術レポートで条件と結果を読む</a>
+                  </li>
+                  <li id="step-rounding-order">
+                    <h4>計算の順番</h4>
+                    <p>別の在庫計算では8回中5回で、差し引く量と残りのどちらを切り捨てるかによって結果が分かれました。異なる課題の正答率は直接比べられません。丸める順番を明示すると差は残るでしょうか。</p>
+                    <a class="source-link" href="./report.html#rounding-order">技術レポートで条件と結果を読む</a>
+                  </li>
+                </ol>
+              </details>
+            </article>
+          </section>
+
           <section id="reviews" aria-labelledby="reviews-title">
             <h2 id="reviews-title">AIレビュー</h2>
             <article id="related-files">
