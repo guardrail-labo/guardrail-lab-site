@@ -9,7 +9,7 @@ Guardrail Laboでは、研究原本、成果報告、記事制作、サンプル
 | リポジトリ | 担当 | 何を記録するか |
 | --- | --- | --- |
 | ① 研究原本（非公開） | Claude Code・Codex・Duet・Muse・Gemini・ChatGPT | Claude Codeが基礎研究、Codexがガードレール改善の実装と再検証、Duetが先行研究の調査と独立審査、Museが記事のための検証を担当します。Geminiは作業の重複や、読者が誤解しそうな説明を見つけ、改善案を出します。ChatGPTが各担当の記録を照合して研究結果をまとめ、主宰者が研究の優先順位と公開可否を決めます。 |
-| ② [guardrail-lab-site](https://github.com/guardrail-labo/guardrail-lab-site)（ここ） | ChatGPT | 検証結果を原本と照らし合わせ、公開できる内容を技術レポートとやさしい解説に反映します。 |
+| ② [guardrail-lab-site](https://github.com/guardrail-labo/guardrail-lab-site)（ここ） | ChatGPT・Gemini | Geminiが版更新ごとに公開前の校閲を担当します。ChatGPTは検証結果を原本と照らし合わせ、公開できる内容を技術レポートとやさしい解説に反映します。 |
 | ③ [Guardrail Labo Media](https://guardrail-labo-media.pages.dev/)（記事は公開） | Muse・Gemini | Museが記事の題材を検証して原稿を作り、Geminiが公開前に読者の誤解や条件の抜けを校閲します。Museが指摘を反映し、校閲完了後に公開します。 |
 | ④ 請求書・見積管理のサンプルアプリ（非公開） | Claude Code・Gemini | Claude Codeが固定した要件に沿って実装し、Geminiが仕様への適合を独立に確認します。初版と公開範囲は主宰者が判断します。 |
 | ⑤ ECのサンプルアプリ（非公開） | Claude Code・Gemini | Claude Codeが固定した要件に沿って実装し、Geminiが仕様への適合を独立に確認します。初版と公開範囲は主宰者が判断します。 |
@@ -81,6 +81,14 @@ Guardrail Laboのリポジトリで共通です。下書きやCLI・API経由を
 公開サイトの文章、導入ガイド、HTMLとCSSを管理しています。ビルド手順はなく、GitHub Pagesが `main` を配信します。検査器、共通CLI、CIテンプレート、脆弱性情報DB、評価データと結果の原本は研究用の非公開リポジトリで管理しています。
 
 過去に公開した資料は `versions/` から読めます。初版 `versions/v1/` は公開コミット `a937753` の保存版です。`research.html` は旧レポートURLからの案内に使っています。 [過去の公開資料](https://guardrail-labo.github.io/guardrail-lab-site/versions/) · [初版時点のコミット](https://github.com/guardrail-labo/guardrail-lab-site/commit/a93775334c5e828e2bc377c767b5edc01d4fa729)
+
+## 版更新ごとの校閲
+
+Lab Siteの版を更新するたびに、ChatGPTが旧版を保存し、原稿・導線・研究索引を検査してPRを提出します。Geminiは最新のheadの完全なコミットSHAを記録し、根拠、分母、条件、数値、誤解を招く表現、リンク、保存版と索引を独立に校閲します。判定は「校閲完了」「要修正」「保留」のいずれかとし、理由と指摘を残します。
+
+Geminiは毎回、内容の正確さと日本語表現を別々に確認し、両方の結果を明記します。見出し・本文・要約・図表の説明・索引を通して、主語や指示語が明確か、係り受けが自然か、用語と単位がそろっているか、読者に合う説明か、根拠を超えた断定がないかを点検します。指摘は必須と任意に分け、理由と修正案を添えます。必須の指摘が残る間は校閲未完了です。
+
+修正はChatGPTが担当します。変更のたびに旧判定を無効とし、最新SHAで再検査とGeminiの再校閲を行います。同じSHAで校閲完了・必須指摘の解消・検査合格がそろい、主宰者がその版の公開を承認するまでマージしません。未校閲、要修正、保留の間は公開しません。ChatGPTはマージ直前に対象SHAを再確認し、公開後に実ページ・版の履歴・索引の遷移を確認します。
 
 ## 公開前の確認
 

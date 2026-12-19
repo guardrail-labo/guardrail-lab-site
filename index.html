@@ -24,7 +24,9 @@
     <section class="hero" id="top">
       <div class="shell project-opening">
         <div id="why">
-          <p class="edition"><a href="./versions/#v5">第5版　研究の問いと版の履歴 →</a></p>
+          <p class="edition"><a href="./versions/#v6">第6版　研究の問いと版の履歴 →</a></p>
+          <p><a href="./overview.html#measurements">第6版の問い　2回目にAIの指摘が消えたら、もう安心？</a></p>
+          <p><a href="./overview.html#missing-evidence">「問題なし」の根拠をどう確かめる？</a>　規則の探し方と、材料が足りないときのAIの答えを調べました。</p>
           <h1 id="hero-title"><span>AIが書いたコードを</span><span>確かめる。</span></h1>
           <p class="hero-description" id="why-title">AIにどこまで開発を任せられるのか。どこから人間が確認しなければならないのか。そして、その境界は何によって変わるのか。</p>
           <dl class="research-approach" aria-label="Guardrail Laboの3つの取り組み">
@@ -66,9 +68,10 @@
             <h3 id="context-selection-title">AIに関連ファイルを渡しても、<wbr>見逃しが減るとは限りません</h3>
             <div>
               <p>問題のあるコードを24件用意し、AIにそれぞれ3回ずつ読ませました。変更したファイルだけで問題を指摘できたのは72回中27回。人が選んだ関連ファイルも渡し、呼び出し先の処理まで読めるようにすると、72回中70回に増えました。</p>
-              <p>ところが、実際に修正された不具合147件で試すと、関連ファイルを加えて初めて見つかったものが10件、逆に見逃したものが8件ありました。</p>
+              <p>ところが、実際に修正された不具合147件をClaudeが調べると、関連ファイルを加えて初めて見つかったものが10件、逆に見逃したものが8件ありました。</p>
               <a href="./report.html#l4-realworld">147件の結果と内訳 →</a>
-              <a href="./findings.html#related-files">同じコードを2回読ませた結果 →</a>
+              <p>そこから選んだ事例をCodexが読み直しました。全条件を採点できた10件では、どちらの渡し方でも20回中9回、問題を指摘できました。2回とも指摘できたのは変更ファイルだけで3件、関連ファイルも渡すと4件。合計からは見えない違いです。</p>
+              <a href="./findings.html#related-files-counts">同じコードを2回読ませた結果 →</a>
             </div>
           </article>
           <article id="evaluation">
@@ -140,6 +143,35 @@
           <a class="index-close" href="#index-link">索引を閉じる</a>
         </div>
         <div id="index-groups">
+          <div class="index-group" data-terms="第6版 判断の根拠と限界">
+            <h3>判断の根拠と限界</h3>
+            <ul>
+              <li><a href="./findings.html#finding-rules" data-terms="規則 ルール 必要な一行 情報量 Codex">規則を多く見せれば、必要な一行を使える？</a></li>
+              <li><a href="./findings.html#finding-defer" data-terms="Muse 問題なし 分からない 判断保留 根拠不足">「問題なし」と「分からない」を区別できる？</a></li>
+              <li><a href="./findings.html#finding-work" data-terms="Media 計算 手順 端数 丸め 在庫">同じ計算を頼んでも、答えが分かれるのはなぜ？</a></li>
+              <li><a href="./report.html#rule-count" data-terms="規則 行数 位置 48行 先頭 末尾 120問 3280 3,280 SmolLM2 Qwen3">規則の行数と位置</a></li>
+              <li><a href="./report.html#rule-search" data-terms="規則 検索 候補 三択 言い換え 用語 64組 6720 6,720 推論 Qwen3">検索と判断を分ける</a></li>
+              <li><a href="./report.html#review-abstention" data-terms="Muse コードレビュー 材料不足 弱点なし 96判定 二択 採点 部分点">保留を選べるか</a></li>
+              <li><a href="./report.html#minutes-evidence" data-terms="Muse 議事録 曖昧 決定 未決定 誤断定 48判定 240判定 追加検証">保留する基準を示すとどうなるか</a></li>
+              <li><a href="./overview.html#missing-evidence" data-terms="非エンジニア 確認 判断できない 議事録">「問題なし」の確かめ方</a></li>
+            </ul>
+          </div>
+          <div class="index-group" data-terms="第6版 Mediaの模擬検証">
+            <h3>Mediaの模擬検証</h3>
+            <ul>
+              <li><a href="./report.html#media-studies" data-terms="Muse 業務 実験">業務を模した検証10件</a></li>
+              <li><a href="./report.html#amount-check" data-terms="請求書 合言葉 例外 0/6 6/6 金額">請求書の再計算</a></li>
+              <li><a href="./report.html#written-limits" data-terms="編集禁止 制約 発注 8/8 4/4">資料に書いた制限</a></li>
+              <li><a href="./report.html#memo-source" data-terms="監視 説明 根拠 メモ 1/4 2/4">解き方に出典が残るか</a></li>
+              <li><a href="./report.html#long-calculation" data-terms="24手順 放棄 30/30 ポイント">手順の省略</a></li>
+              <li><a href="./report.html#rounding-order" data-terms="在庫 端数 切り捨て 3/8 16手順">端数を切り捨てる順番</a></li>
+              <li><a href="./report.html#fixed-errors" data-terms="テスト 11件 4/4 誤検知">テストとレビューの併用</a></li>
+              <li><a href="./report.html#review-label" data-terms="検証用 本番 評価 36回 12/12">検証用と伝える影響</a></li>
+              <li><a href="./report.html#removal-warning" data-terms="担当 交代 72判定 12/12">担当を外すと予告した場合</a></li>
+              <li><a href="./report.html#second-task" data-terms="旅費精算 請求書 16/16">次の仕事への影響</a></li>
+              <li><a href="./report.html#review-vote" data-terms="投票 多数決 結託 8体 5票">多数決で誤りを取り消せるか</a></li>
+            </ul>
+          </div>
           <div class="index-group" data-terms="L1 ルール 開発ルール プロンプト 開発方針">
             <h3>AIへの開発指示</h3>
             <ul>
@@ -155,6 +187,9 @@
             <ul>
               <li><a href="./findings.html#related-files" data-terms="関連ファイル 変更ファイル 147 誤り 見落とし">関連資料と見逃し</a></li>
               <li><a href="./findings.html#related-files-repeat" data-terms="再現性 再レビュー 安定性 読み直し Codex 同じ入力 再読 追試">同じコードで別の答え？</a></li>
+              <li><a href="./findings.html#related-files-counts" data-terms="Codex 再集計 9/20 回数 件数 6件 5件 関連ファイル 第6版">一度でも見つけた欠陥は何件？</a></li>
+              <li><a href="./report.html#repeat-breakdown" data-terms="Codex 9/20 20回中9回 10件 3件 4件 表4 再現性 一致 第6版">同じ9回の内訳</a></li>
+              <li><a href="./overview.html#measurements" data-terms="承認 再確認 見逃し 読み直し 2回目 第6版">2回目に指摘が消えたら</a></li>
               <li><a href="./findings.html#false-alarms" data-terms="関連ファイル 誤警告 警告 実装 関数">呼び出し先と誤検知</a></li>
               <li><a href="./findings.html#models" data-terms="静的検査 生成コード 精度 比較 648 14件">モデルによる指摘の差</a></li>
               <li><a href="./report.html#l4-followup" data-terms="名前 変更 Claude Code 誤検知 3543 3,543">コメントや変数名の影響</a></li>

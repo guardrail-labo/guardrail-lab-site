@@ -33,22 +33,32 @@
     </div></header>
     <div class="shell paper-layout">
       <nav class="paper-toc" aria-label="版を選ぶ"><strong>公開資料の版</strong>
-        <ul><li><a href="#v5">第5版　AIの報告と根拠</a></li><li><a href="#v4">第4版　人の判断</a></li><li><a href="#v3">第3版　結果の再現性</a></li><li><a href="#v2">第2版　実際の不具合</a></li><li><a href="#v1">第1版　検査の性能</a></li></ul>
+        <ul><li><a href="#v6">第6版　指摘の回数と判断の根拠</a></li><li><a href="#v5">第5版　AIの報告と根拠</a></li><li><a href="#v4">第4版　人の判断</a></li><li><a href="#v3">第3版　結果の再現性</a></li><li><a href="#v2">第2版　実際の不具合</a></li><li><a href="#v1">第1版　検査の性能</a></li></ul>
       </nav>
       <div class="paper-content">
+        <section id="v6" aria-labelledby="v6-title">
+          <p class="paper-series">研究報告 第6版　最新版</p>
+          <h2 id="v6-title">指摘の回数と判断の根拠</h2>
+          <p>第5版では、報告に根拠が書かれているかを調べました。今回は、報告の合計からは何が読み取れないかを考えました。</p>
+          <p>第5版の表4を読み直すと、Codexのレビューを全条件で採点できた10件で、公表された欠陥と一致したのは両条件とも20回中9回でした。変更ファイルだけの場合と関連ファイルも追加した場合を比べると、1回以上一致した欠陥は6件と5件、2回とも一致した欠陥は3件と4件でした。この再集計には新たな測定を加えていません。</p>
+          <p>さらに、<a href="../report.html#rule-count">規則の数・位置と検索</a>、<a href="../report.html#review-abstention">材料不足のレビュー</a>、<a href="../report.html#minutes-evidence">議事録での誤断定</a>を取り上げました。必要な規則が届いても判断を誤る例や、保留の基準を示しても断定が残る例を紹介します。<a href="../report.html#media-studies">Mediaの模擬検証10件</a>は条件を分けて掲載しました。</p>
+          <p>第5版6.7節の「0件」は、一方が2回とも一致し、他方は一度も一致しない場合を指します。1回だけ一致した場合と区別できるよう表を補いました。無作為に選んだ事例でも同じ差が出るかは未確認です。</p>
+          <p><a href="../report.html#repeat-breakdown">技術レポート</a> ／ <a href="../overview.html#measurements">やさしい解説</a> ／ <a href="../findings.html#related-files-counts">研究成果</a> ／ <a href="../index.html#result-index">研究索引</a></p>
+          <p><a href="../roadmap.html">研究ロードマップは第3版</a>を継続しています。</p>
+        </section>
         <section id="v5" aria-labelledby="current-version-title">
-          <p class="paper-series">第5版　最新版</p>
-          <p><a href="../roadmap.html#layers">研究ロードマップ 第3版</a>では、5層の研究テーマ82項目と、層をまたいで効果を比べる9つの構成例を掲載しました。<a href="../roadmap.html#practice">請求管理システムとECサイトでの検証</a>も具体化しました。研究報告は第5版、全体の進捗の目安は約5％のままです。</p>
-          <p>第3版の補足として、<a href="../roadmap.html#l4">L4の表</a>で使った仕様書に誤りがあったことと、正しい仕様書に同じ指示を加えた場合は未検証であることを明記しました。<a href="https://github.com/guardrail-labo/guardrail-lab-site/blob/1d46d8313424fc6c9c54b9693912967d7d88c9cb/roadmap.html#l4">補足前の第3版</a></p>
+          <p class="paper-series">第5版　保存版　<a href="./v5/source.txt">保存元のコミット</a></p>
+          <p><a href="./v5/roadmap.html#layers">研究ロードマップ 第3版</a>では、5層の研究テーマ82項目と、層をまたいで効果を比べる9つの構成例を掲載しました。<a href="./v5/roadmap.html#practice">請求管理システムとECサイトでの検証</a>も具体化しました。研究報告は第5版、全体の進捗の目安は約5％のままです。</p>
+          <p>第3版の補足として、<a href="./v5/roadmap.html#l4">L4の表</a>で使った仕様書に誤りがあったことと、正しい仕様書に同じ指示を加えた場合は未検証であることを明記しました。<a href="https://github.com/guardrail-labo/guardrail-lab-site/blob/1d46d8313424fc6c9c54b9693912967d7d88c9cb/roadmap.html#l4">補足前の第3版</a></p>
           <p>ロードマップ第2版では、11領域の進み具合を整理し、実務での検証や配布までを含めて全体の目安を見直しました。<a href="https://github.com/guardrail-labo/guardrail-lab-site/blob/2fba7405f73553296ec40fac1ed8e69322cc6c44/roadmap.html">ロードマップ第2版の記録</a> ／ <a href="https://github.com/guardrail-labo/guardrail-lab-site/blob/b05180076b856a7488e7226d16fbaf262537c7fb/roadmap.html">ロードマップ初版の記録</a></p>
           <h2 id="current-version-title">AIの報告から、何を確かめたか分かるか</h2>
           <p>開発ルールを渡すと、AIがテストの結果や未確認の点を報告する機会が増えました。別の実験では、誤った仕様書を信じるように指示すると、Museが実際の問題を見逃すことがありました。</p>
           <p>人が判断する手がかりとして、AIが何を読んだか、どんな根拠を示したかを調べました。人の承認ミスが減るかは引き続き検証課題です。</p>
-          <p><a href="../overview.html#reporting">やさしい解説</a> ／ <a href="../report.html#reporting">開発ルールの比較</a> ／ <a href="../report.html#independence">仕様書の影響</a> ／ <a href="../context-selection.html#review-input">関連ファイルの再分析</a></p>
-          <p><a href="../index.html">トップ</a> ／ <a href="../findings.html">研究成果一覧</a> ／ <a href="../report.html">技術レポート</a></p>
+          <p><a href="./v5/overview.html#reporting">やさしい解説</a> ／ <a href="./v5/report.html#reporting">開発ルールの比較</a> ／ <a href="./v5/report.html#independence">仕様書の影響</a> ／ <a href="./v5/context-selection.html#review-input">関連ファイルの再分析</a></p>
+          <p><a href="./v5/index.html">トップ</a> ／ <a href="./v5/findings.html">研究成果一覧</a> ／ <a href="./v5/report.html">技術レポート</a></p>
           <h3 id="muse-correction">訂正　仕様書を信じるよう指示した実験の検証範囲</h3>
           <p>研究報告の第3版から第5版と、研究ロードマップの初版・第2版で、レビューに使ったAIの説明が不足していました。最初の実験（24回中7回検出）も追試（72回中14回検出）も、Museの1経路だけで行いました。別のAIでも同じ傾向が出るかは、まだ確かめていません。</p>
-          <p>第5版の<a href="../report.html#trust-followup">技術レポート7.3節</a>には、別のAIで追試したように読める記述がありました。新しい課題を使い、追試の各回でMuseのレビュー担当を入れ替えたことが分かるように訂正しました。実験結果の数値と版番号は変えていません。過去の保存版は公開当時のままです。</p>
+          <p>第5版の<a href="./v5/report.html#trust-followup">技術レポート7.3節</a>には、別のAIで追試したように読める記述がありました。新しい課題を使い、追試の各回でMuseのレビュー担当を入れ替えたことが分かるように訂正しました。実験結果の数値と版番号は変えていません。過去の保存版は公開当時のままです。</p>
         </section>
         <section id="v4" aria-labelledby="v4-title">
           <p class="paper-series">第4版　保存版</p>
